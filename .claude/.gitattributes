@@ -1,0 +1,4 @@
+# Le depot n'a pas de .gitattributes et core.autocrlf=true sous Windows : sans cette ligne, un
+# checkout donnerait des scripts .sh en CRLF, que `sh` refuse (\r dans les commandes).
+hooks/*.sh text eol=lf
+hooks/*.py text eol=lf

@@ -1,0 +1,61 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git grep *)",
+      "Bash(tasklist)",
+      "Bash(tasklist *)",
+      "Bash(git check-ignore *)",
+      "Bash(git rev-list *)",
+      "Bash(gh search *)",
+      "mcp__Claude_Browser__read_console_messages",
+      "Bash(ping *)",
+      "Bash(git merge-base *)",
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "Bash(git check-attr *)",
+      "Bash(claude mcp list)",
+      "mcp__Claude_Browser__find",
+      "Bash(where *)",
+      "Bash(where.exe *)",
+      "Bash(nslookup *)",
+      "Bash(ipconfig)",
+      "Bash(ipconfig /all)",
+      "Bash(arp -a)",
+      "Bash(arp -a *)"
+    ]
+  },
+  "hooks": {
+    "StopFailure": [
+      {
+        "matcher": "rate_limit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/reprise_limite.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/verifie_synchro_fork.sh\"",
+            "timeout": 60
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/rappel_apres_compactage.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
