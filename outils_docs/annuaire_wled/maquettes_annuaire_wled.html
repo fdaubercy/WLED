@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquettes : annuaire des outils WLED</title>
+<script>
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("maquette-wled-theme"); } catch (e) {}
+    if (t !== "clair" && t !== "sombre")
+      t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "sombre" : "clair";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+<style>
+  /* Thème repris de l'annuaire Tasmota (annuaire_page.py) */
+  :root{color-scheme:light;--fond:#f6f7f9;--carte:#fff;--bord:#ddd;--texte:#222;--doux:#666;--discret:#777;--bleu:#2563eb;--vert:#2a9d4a;--gris:#aaa;--orange:#c27400;--rouge:#c0392b;
+    --onglet:#e8e8e8;--onglet-bord:#ccc;--btn:#fff;--btn-bord:#888;--reseau-fond:#eef3ff;--reseau-bord:#c9d8ff;--piste:#e9e9ea;--scene:#0d0f12}
+  :root[data-theme="sombre"]{color-scheme:dark;--fond:#121417;--carte:#1d2025;--bord:#33373e;--texte:#e6e6e6;--doux:#a8adb5;--discret:#8b9099;--bleu:#5b93ff;--vert:#3fbf63;--gris:#6b7078;--orange:#f0a020;--rouge:#ff6b5b;
+    --onglet:#262a30;--onglet-bord:#3a3f47;--btn:#262a30;--btn-bord:#555b64;--reseau-fond:#18233a;--reseau-bord:#2c3f66;--piste:#39393d;--scene:#07080a}
+  *{box-sizing:border-box}
+  body{margin:0;font:14px system-ui,sans-serif;color:var(--texte);background:var(--fond)}
+  main{max-width:1200px;margin:0 auto;padding:12px 16px 40px}
+  .bandeau-maquette{background:#fff3cd;color:#664d03;border:1px solid #ffe69c;border-radius:8px;padding:6px 12px;font-size:12px;margin-bottom:8px}
+  :root[data-theme="sombre"] .bandeau-maquette{background:#332701;color:#ffda6a;border-color:#664d03}
+  .entete{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  h1{font-size:20px;margin:6px 0 10px} h2{font-size:15px;margin:0 0 8px}
+  .theme{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--doux);cursor:pointer;user-select:none}
+  .theme input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+  .interrupteur{position:relative;flex:none;width:2.6em;height:1.5em;border-radius:.75em;background:var(--piste);transition:background .2s}
+  .interrupteur::after{content:"";position:absolute;top:.15em;left:.15em;width:1.2em;height:1.2em;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+  .theme input:checked + .interrupteur{background:#34c759}
+  .theme input:checked + .interrupteur::after{transform:translateX(1.1em)}
+  .onglets{display:flex;gap:4px;border-bottom:1px solid var(--onglet-bord);margin-bottom:12px;flex-wrap:wrap}
+  .onglets button{padding:6px 16px;border:1px solid var(--onglet-bord);border-bottom:none;border-radius:6px 6px 0 0;background:var(--onglet);color:var(--texte);font:inherit;cursor:pointer}
+  .onglets button.on{background:var(--carte);font-weight:600}
+  .groupe{font-size:11px;text-transform:uppercase;color:var(--discret);margin:14px 0 6px;letter-spacing:.04em}
+  .tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+  .tuile,.carte{background:var(--carte);border:1px solid var(--bord);border-radius:8px;padding:10px 12px}
+  .tuile{display:flex;flex-direction:column;gap:6px}
+  .tuile h3{margin:0;font-size:15px} .tuile p{margin:0;color:var(--doux);font-size:12px}
+  .pastille{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--gris)}
+  .pastille.marche{background:var(--vert)}.pastille.bloque{background:var(--orange)}
+  .meta,.discret{font-size:11px;color:var(--discret)}
+  .actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .btn{display:inline-block;padding:4px 12px;border-radius:5px;border:1px solid var(--btn-bord);background:var(--btn);color:var(--texte);font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
+  .btn.p{background:var(--bleu);color:#fff;border-color:var(--bleu)} .btn.danger{border-color:var(--rouge);color:var(--rouge)}
+  .ligne-sw{display:flex;align-items:center;gap:8px;margin-top:auto;min-height:32px}.ligne-sw .et{font-size:12px;color:var(--doux);flex:1;text-align:right}
+  .sw{position:relative;width:46px;height:28px;border-radius:14px;border:0;background:var(--gris);padding:0;flex:none;cursor:pointer;transition:background .2s}
+  .sw::after{content:"";position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .2s}
+  .sw[aria-checked=true]{background:var(--vert)}.sw[aria-checked=true]::after{transform:translateX(18px)}
+  .reseau{background:var(--reseau-fond);border:1px solid var(--reseau-bord);border-radius:8px;padding:8px 12px;margin-bottom:10px;font-size:12px}
+  .console{background:#1e1e1e;color:#cfc;font:11px/1.35 Consolas,monospace;padding:8px;border-radius:6px;max-height:180px;overflow:auto;white-space:pre-wrap;margin:6px 0 0}
+  .champ{display:flex;flex-direction:column;gap:3px;margin:6px 0;font-size:13px}
+  .champ select,.champ input{font:inherit;padding:4px 6px;width:100%;background:var(--btn);color:var(--texte);border:1px solid var(--btn-bord);border-radius:4px}
+  .deux{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  table{border-collapse:collapse;width:100%;font-size:12px}
+  th,td{border-bottom:1px solid var(--bord);padding:4px 6px;text-align:left} th{color:var(--discret);font-weight:600}
+  td select{min-width:96px}
+  td select,td input{font:inherit;font-size:12px;padding:2px 4px;background:var(--btn);color:var(--texte);border:1px solid var(--btn-bord);border-radius:4px;width:100%}
+  .vue{display:none}.vue.on{display:block}
+  .grille3{display:grid;grid-template-columns:300px 1fr 280px;gap:10px;align-items:start}
+  .grille2{display:grid;grid-template-columns:1fr 300px;gap:10px;align-items:start}
+  .pile>*+*{margin-top:10px}
+  .scene{background:var(--scene);border-radius:8px;padding:14px;display:flex;justify-content:center}
+  canvas{max-width:100%}
+  .chiffre{font-size:22px;font-weight:600}.chiffre small{font-size:12px;font-weight:400;color:var(--doux)}
+  .ok{color:var(--vert)}.attention{color:var(--orange)}.ko{color:var(--rouge)}
+  .jauge{height:10px;border-radius:5px;background:var(--piste);overflow:hidden;margin:4px 0}
+  .jauge i{display:block;height:100%;background:var(--vert)}
+  .jauge.o i{background:var(--orange)}
+  .seg-tag{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+  .puces{display:flex;gap:6px;flex-wrap:wrap}
+  .puce{padding:3px 10px;border:1px solid var(--btn-bord);border-radius:12px;font-size:12px;cursor:pointer;background:var(--btn)}
+  .puce.on{background:var(--bleu);border-color:var(--bleu);color:#fff}
+  .env{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--bord)}
+  .env:last-child{border-bottom:0}.env .nom{font-weight:600}.env .cible{margin-left:auto;display:flex;gap:6px;align-items:center}
+  .etape{display:flex;gap:8px;align-items:flex-start;font-size:12px;margin:3px 0}
+  .avert{font-size:11px;color:var(--orange);margin-top:6px}
+  input[type=range]{width:100%}
+  @media (max-width:980px){.grille3,.grille2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <div class="bandeau-maquette">Maquette (2026-12-06) : données factices, aucun appel réseau. Les animations de LED imitent le rendu ; le vrai rendu viendra du moteur d'effets WLED compilé en WebAssembly.</div>
+  <div class="entete">
+    <h1>Annuaire des outils WLED</h1>
+    <label class="theme" for="theme"><span>Mode sombre</span><input id="theme" type="checkbox" role="switch"><span class="interrupteur" aria-hidden="true"></span></label>
+  </div>
+  <nav class="onglets" role="tablist">
+    <button class="on" data-vue="annuaire" type="button">1. Annuaire</button>
+    <button data-vue="config" type="button">2. Configurateur et simulateur</button>
+    <button data-vue="controle" type="button">3. Contrôle des LED</button>
+    <button data-vue="build" type="button">4. Compilation et téléversement</button>
+  </nav>
+
+  <!-- 1. ANNUAIRE -->
+  <section id="vue-annuaire" class="vue on">
+    <div class="reseau"><strong>Modules</strong> (liste : <code>outils_wled/modules.json</code>, détection mDNS et <code>/json/nodes</code>)
+      <table style="margin-top:6px">
+        <tr><th>Module</th><th>Carte / env</th><th>Adresse</th><th>Version</th><th>État</th><th></th></tr>
+        <tr><td>LEDs de Cuisine</td><td>wled-slwf03</td><td>192.168.0.87 <span class="discret">(DHCP, détectée)</span></td><td>16.0.0</td><td><span class="pastille marche"></span>en ligne</td><td></td></tr>
+        <tr><td>Ambilight TV</td><td>wled-waveshare-s3-rs485</td><td>192.168.0.91 <span class="discret">(DHCP, détectée)</span></td><td>16.0.0</td><td><span class="pastille marche"></span>en ligne, Hyperion actif</td><td></td></tr>
+        <tr><td>Ambilight Meuble TV</td><td>wled-s3-N16R8</td><td><span class="discret">non trouvée</span></td><td>-</td><td><span class="pastille"></span>hors ligne</td><td></td></tr>
+        <tr><td><em>wled-5f21a0</em></td><td class="discret">inconnu</td><td>192.168.0.103</td><td>15.1.0</td><td><span class="pastille bloque"></span>détecté, pas dans la liste</td><td><button class="btn" type="button">Ajouter à la liste</button></td></tr>
+      </table>
+    </div>
+    <div class="groupe">LED</div>
+    <div class="tuiles">
+      <div class="tuile"><h3><span class="pastille marche"></span>Configurateur et simulateur</h3>
+        <p>Nombre de LED, segments, type de ruban, alimentation. Simulation des effets WLED sans module, envoi au module, projet enregistré, presets.</p>
+        <div class="meta">Port 7610 · en marche</div>
+        <div class="ligne-sw"><button class="sw" role="switch" aria-checked="true" type="button"></button><span class="actions"><a class="btn" href="#">Ouvrir</a></span><span class="et">lancé depuis 12 min</span></div></div>
+      <div class="tuile"><h3><span class="pastille"></span>Contrôle des LED</h3>
+        <p>Allumer, régler luminosité et effets par segment, appliquer un preset, voir le ruban réel et sa consommation.</p>
+        <div class="meta">Port 7620 · arrêté</div>
+        <div class="ligne-sw"><button class="sw" role="switch" aria-checked="false" type="button"></button><span class="et">arrêté</span></div></div>
+    </div>
+    <div class="groupe">Déploiement</div>
+    <div class="tuiles">
+      <div class="tuile"><h3><span class="pastille"></span>Compilation et téléversement</h3>
+        <p>Compile les envs de <code>platformio_wled_cenv.ini</code>, téléverse par câble (COM) ou par le réseau (<code>/update</code>), sauvegarde la config avant.</p>
+        <div class="meta">Port 7630 · arrêté</div>
+        <div class="ligne-sw"><button class="sw" role="switch" aria-checked="false" type="button"></button><span class="et">arrêté</span></div></div>
+    </div>
+    <p class="discret" style="margin-top:14px">Démarrage : tâche VS Code « Outil : annuaire WLED (http://127.0.0.1:7700) », lancée à l'ouverture du dossier (<code>runOn: folderOpen</code>).</p>
+  </section>
+
+  <!-- 2. CONFIGURATEUR -->
+  <section id="vue-config" class="vue">
+    <div class="grille3">
+      <div class="pile">
+        <div class="carte"><h2>Projet</h2>
+          <div class="champ"><label>Projet</label><select><option>ambilight-tv.json</option><option>leds-cuisine.json</option><option>Nouveau projet…</option></select></div>
+          <div class="champ"><label>Module</label><select><option>Ambilight TV (192.168.0.91)</option><option>LEDs de Cuisine</option><option>Ambilight Meuble TV</option><option>Aucun (simulation seule)</option></select></div>
+          <div class="champ"><label>Carte</label><select><option>Waveshare ESP32-S3-RS485-WLED</option><option>SMLIGHT SLWF-03</option><option>ESP32-S3 N16R8 générique</option></select></div>
+        </div>
+        <div class="carte"><h2>Ruban</h2>
+          <div class="champ"><label>Type</label><select><option>WS2812B (5 V, RGB)</option><option>WS2811 (12 V, groupes de 3)</option><option>WS2815 (12 V, RGB)</option><option>SK6812 (5 V, RGBW)</option><option>APA102 / SK9822 (5 V, horloge)</option><option>Analogique RGB / CCT (PWM)</option></select></div>
+          <div class="deux"><div class="champ"><label>Densité (LED/m)</label><input value="60"></div><div class="champ"><label>Sortie / GPIO</label><select><option>1 · GPIO2</option><option>2 · GPIO16</option></select></div></div>
+          <div class="champ"><label>Disposition</label>
+            <div class="puces"><span class="puce">Ligne</span><span class="puce on">Cadre TV</span><span class="puce">Bande</span></div></div>
+          <div class="deux"><div class="champ"><label>Haut</label><input value="38"></div><div class="champ"><label>Bas</label><input value="38"></div>
+            <div class="champ"><label>Gauche</label><input value="22"></div><div class="champ"><label>Droite</label><input value="22"></div></div>
+          <div class="deux"><div class="champ"><label>Départ</label><select><option>Bas gauche</option><option>Bas droite</option><option>Haut gauche</option></select></div>
+            <div class="champ"><label>Sens</label><select><option>Horaire</option><option>Anti-horaire</option></select></div></div>
+          <div class="discret">Total : 120 LED · 2,0 m</div>
+        </div>
+        <div class="carte"><h2>Alimentation</h2>
+          <div class="deux"><div class="champ"><label>Tension</label><select><option>5 V</option><option>12 V</option><option>24 V</option></select></div><div class="champ"><label>Puissance</label><input value="40 W"></div></div>
+        </div>
+      </div>
+
+      <div class="pile">
+        <div class="carte"><h2>Simulation <span class="discret">(moteur d'effets WLED, WebAssembly)</span></h2>
+          <div class="puces" style="margin-bottom:8px"><span class="puce on">Effets WLED</span><span class="puce">Image TV (imitation Hyperion)</span></div>
+          <div class="scene"><canvas id="cadre" width="560" height="340" aria-label="Simulation du cadre TV"></canvas></div>
+          <div class="discret" style="margin-top:6px">Segment 1 « Haut » : Rainbow · palette Default · vitesse 128 · intensité 128 · courant simulé 1,9 A</div>
+        </div>
+        <div class="carte"><h2>Segments</h2>
+          <table>
+            <tr><th></th><th>Nom</th><th>LED</th><th>Effet</th><th>Palette</th><th>Vitesse</th><th>Intensité</th></tr>
+            <tr><td><span class="seg-tag" style="background:#e74c3c"></span></td><td>Bas</td><td>0 à 37</td><td><select><option>Rainbow</option></select></td><td><select><option>Default</option></select></td><td><input type="range" value="128" max="255"></td><td><input type="range" value="128" max="255"></td></tr>
+            <tr><td><span class="seg-tag" style="background:#2ecc71"></span></td><td>Droite</td><td>38 à 59</td><td><select><option>Breathe</option></select></td><td><select><option>Ocean</option></select></td><td><input type="range" value="90" max="255"></td><td><input type="range" value="200" max="255"></td></tr>
+            <tr><td><span class="seg-tag" style="background:#3498db"></span></td><td>Haut</td><td>60 à 97</td><td><select><option>Rainbow</option></select></td><td><select><option>Default</option></select></td><td><input type="range" value="128" max="255"></td><td><input type="range" value="128" max="255"></td></tr>
+            <tr><td><span class="seg-tag" style="background:#f1c40f"></span></td><td>Gauche</td><td>98 à 119</td><td><select><option>Breathe</option></select></td><td><select><option>Ocean</option></select></td><td><input type="range" value="90" max="255"></td><td><input type="range" value="200" max="255"></td></tr>
+          </table>
+          <div class="actions" style="margin-top:6px"><button class="btn" type="button">Ajouter un segment</button><button class="btn" type="button">Un segment par côté</button></div>
+        </div>
+      </div>
+
+      <div class="pile">
+        <div class="carte"><h2>Alimentation et consommation</h2>
+          <div class="chiffre">7,2 A <small>maximum (blanc 100 %)</small></div>
+          <div class="discret">120 LED × 60 mA · 36 W à 5 V</div>
+          <div class="jauge o"><i style="width:90%"></i></div>
+          <div class="attention" style="font-size:12px">Alimentation 40 W : marge 10 %, trop juste. Conseillée : 5 V 50 W (10 A).</div>
+          <hr style="border:0;border-top:1px solid var(--bord)">
+          <div style="font-size:12px">Limite WLED (ABL) proposée : <strong>6 500 mA</strong></div>
+          <div style="font-size:12px">Limite de la carte : 8 A <span class="ok">✓</span></div>
+          <div style="font-size:12px">Chute de tension : injection conseillée <strong>au milieu (LED 60)</strong> au-delà de 1,5 m en 5 V</div>
+          <div style="font-size:12px">Effet simulé : <strong>1,9 A</strong> en moyenne</div>
+        </div>
+        <div class="carte"><h2>Hyperion</h2>
+          <div style="font-size:12px">Disposition à recopier dans Hyperion (LED Layout) :<br>Haut 38 · Bas 38 · Gauche 22 · Droite 22 · départ bas gauche · horaire</div>
+          <div style="font-size:12px;margin-top:4px">WLED : réception DDP, reprise des effets après 2,5 s sans données.</div>
+          <div class="actions" style="margin-top:6px"><button class="btn" type="button">Copier la disposition</button></div>
+        </div>
+        <div class="carte pile"><h2>Terminer</h2>
+          <button class="btn p" type="button">Envoyer au module</button>
+          <button class="btn" type="button">Enregistrer le projet</button>
+          <button class="btn" type="button">Créer les presets (presets.json)</button>
+          <div class="discret">Envoi : <code>/json/cfg</code> (LED, ABL, temps réel) puis <code>/json/state</code> (segments). Une sauvegarde de <code>cfg.json</code> est prise avant.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CONTROLE -->
+  <section id="vue-controle" class="vue">
+    <div class="grille2">
+      <div class="pile">
+        <div class="carte"><div class="actions" style="justify-content:space-between">
+          <div class="champ" style="margin:0;min-width:260px"><select><option>Ambilight TV (192.168.0.91)</option><option>LEDs de Cuisine</option></select></div>
+          <span class="discret">16.0.0 · ESP32-S3 · RSSI -58 dBm · uptime 3 j 4 h</span>
+          <span><button class="sw" role="switch" aria-checked="true" type="button"></button></span></div>
+          <div class="champ"><label>Luminosité générale : 180</label><input type="range" value="180" max="255"></div>
+        </div>
+        <div class="carte"><h2>Ruban réel <span class="discret">(aperçu en direct /json/live)</span></h2>
+          <div class="scene"><canvas id="direct" width="760" height="40" aria-label="Aperçu en direct"></canvas></div>
+          <div class="reseau" style="margin:8px 0 0">Hyperion envoie des couleurs (DDP) : les réglages d'effets sont ignorés tant que le flux arrive. <button class="btn" type="button">Couper le temps réel</button></div>
+        </div>
+        <div class="carte"><h2>Segments</h2>
+          <table>
+            <tr><th>Seg.</th><th>On</th><th>Effet</th><th>Palette</th><th>Vitesse</th><th>Intensité</th><th>Couleur</th></tr>
+            <tr><td>Bas</td><td><input type="checkbox" checked></td><td><select><option>Rainbow</option></select></td><td><select><option>Default</option></select></td><td><input type="range" value="128" max="255"></td><td><input type="range" value="128" max="255"></td><td><input type="color" value="#ff8800"></td></tr>
+            <tr><td>Droite</td><td><input type="checkbox" checked></td><td><select><option>Breathe</option></select></td><td><select><option>Ocean</option></select></td><td><input type="range" value="90" max="255"></td><td><input type="range" value="200" max="255"></td><td><input type="color" value="#0088ff"></td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="pile">
+        <div class="carte"><h2>Consommation mesurée</h2>
+          <div class="chiffre">2,4 A <small>/ limite 6,5 A</small></div><div class="jauge"><i style="width:37%"></i></div>
+          <div class="discret">Valeurs <code>pwr</code> et <code>maxpwr</code> de <code>/json/info</code></div></div>
+        <div class="carte"><h2>Presets</h2>
+          <div class="puces"><span class="puce on">Hyperion</span><span class="puce">Cinéma doux</span><span class="puce">Arc-en-ciel</span><span class="puce">Veilleuse</span></div></div>
+        <div class="carte"><h2>Actions</h2>
+          <div class="actions"><button class="btn" type="button">Ouvrir l'interface WLED du module</button><button class="btn" type="button">Redémarrer</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BUILD -->
+  <section id="vue-build" class="vue">
+    <nav class="onglets sous"><button class="on" data-sous="b-build" type="button">Build</button><button data-sous="b-memoire" type="button">Mémoire et partitions</button><button type="button">Sauvegarde configuration</button><button type="button">Aide</button></nav>
+    <div id="b-memoire" class="sousvue" style="display:none">
+      <div class="grille2">
+        <div class="pile">
+          <div class="carte"><div class="actions" style="justify-content:space-between">
+            <div class="champ" style="margin:0;min-width:280px"><select><option>wled-waveshare-s3-rs485 (16 Mo)</option><option>wled-slwf03 (4 Mo ?)</option><option>wled-s3-N16R8 (16 Mo)</option></select></div>
+            <span class="actions"><button class="btn p" type="button">Analyser le dernier build</button><button class="btn" type="button">Lire sur le module</button></span></div>
+            <div class="discret" style="margin-top:6px">Table actuelle : <code>tools/WLED_ESP32_16MB_9MB_FS.csv</code> (héritée de <code>esp32s3dev_16MB_opi</code>)</div>
+          </div>
+          <div class="carte"><h2>Occupation de la flash (16 Mo)</h2>
+            <div style="display:flex;height:34px;border-radius:6px;overflow:hidden;font-size:11px;color:#fff;text-align:center;line-height:34px">
+              <div style="width:1%;background:#777" title="nvs, otadata"></div>
+              <div style="width:19%;background:#2563eb">app0 3 Mo</div>
+              <div style="width:19%;background:#5b93ff">app1 3 Mo</div>
+              <div style="width:60.5%;background:#2a9d4a">FS (LittleFS) 9,9 Mo</div>
+              <div style="width:.5%;background:#c27400" title="coredump 64 Ko"></div>
+            </div>
+            <table style="margin-top:8px">
+              <tr><th>Partition</th><th>Type</th><th>Début</th><th>Taille</th><th>Utilisé</th><th></th></tr>
+              <tr><td>nvs</td><td>data/nvs</td><td>0x9000</td><td>20 Ko</td><td>-</td><td></td></tr>
+              <tr><td>otadata</td><td>data/ota</td><td>0xe000</td><td>8 Ko</td><td>-</td><td></td></tr>
+              <tr><td>app0</td><td>app/ota_0</td><td>0x10000</td><td><input value="3 Mo" style="width:80px"></td><td>1,42 Mo (47 %) <span class="ok">✓</span></td><td></td></tr>
+              <tr><td>app1</td><td>app/ota_1</td><td>0x310000</td><td>= app0</td><td>mise à jour réseau</td><td></td></tr>
+              <tr><td>spiffs</td><td>data/spiffs</td><td>0x610000</td><td><input value="9,9 Mo" style="width:80px"></td><td>48 Ko (cfg, presets, ledmaps)</td><td></td></tr>
+              <tr><td>coredump</td><td>data/coredump</td><td>auto</td><td>64 Ko</td><td>-</td><td></td></tr>
+            </table>
+            <div class="actions" style="margin-top:8px"><button class="btn" type="button">Partir d'une table WLED…</button><button class="btn" type="button">Importer un CSV</button><button class="btn" type="button">Exporter en CSV</button></div>
+          </div>
+        </div>
+        <div class="pile">
+          <div class="carte"><h2>Contrôles</h2>
+            <div class="etape"><span class="ok">✓</span> Alignement 64 Ko des partitions app</div>
+            <div class="etape"><span class="ok">✓</span> app0 = app1 (mise à jour réseau possible)</div>
+            <div class="etape"><span class="ok">✓</span> Firmware 1,42 Mo &lt; app 3 Mo (marge 53 %)</div>
+            <div class="etape"><span class="ok">✓</span> Fin de table 16 Mo &lt;= flash 16 Mo</div>
+            <div class="etape"><span class="attention">●</span><span>SLWF-03 : flash inconnue. Si 2 Mo, table <code>WLED_ESP32_2MB_noOTA.csv</code> (sans mise à jour réseau).</span></div></div>
+          <div class="carte pile"><button class="btn" type="button">Voir le diff</button>
+            <button class="btn p" type="button" disabled>Écrire la table de l'env</button>
+            <div class="avert">Changer la table impose un téléversement par câble (pas par le réseau) et efface le système de fichiers : cfg.json et presets.json sont sauvegardés avant, puis restaurés.</div>
+            <div class="discret">La table écrite va dans <code>tools/partitions_perso/&lt;env&gt;.csv</code> et la ligne <code>board_build.partitions</code> de l'env dans <code>platformio_wled_cenv.ini</code>.</div></div>
+        </div>
+      </div>
+    </div>
+    <div id="b-build" class="sousvue">
+    <div class="grille2">
+      <div class="carte" style="padding:0">
+        <div class="env"><input type="checkbox" checked><div><div class="nom">wled-waveshare-s3-rs485</div><div class="discret">Ambilight TV · ESP32-S3 16 Mo · dernier build 1,42 Mo (OK, 23 h 12)</div></div>
+          <div class="cible"><select><option>Réseau : 192.168.0.91</option><option>COM11</option><option>COM12</option></select></div></div>
+        <div class="env"><input type="checkbox"><div><div class="nom">wled-slwf03</div><div class="discret">LEDs de Cuisine · ESP32 4 Mo (flash à confirmer : esptool flash_id)</div></div>
+          <div class="cible"><select><option>Réseau : 192.168.0.87</option><option>COM12</option></select></div></div>
+        <div class="env"><input type="checkbox"><div><div class="nom">wled-s3-N16R8</div><div class="discret">Ambilight Meuble TV · ESP32-S3 16 Mo · module hors ligne</div></div>
+          <div class="cible"><select><option>COM11</option><option>Réseau : non trouvé</option></select></div></div>
+      </div>
+      <div class="pile">
+        <div class="carte"><h2>Actions</h2>
+          <label class="etape"><input type="checkbox" checked> Compiler le firmware</label>
+          <label class="etape"><input type="checkbox" checked> Sauvegarder cfg.json et presets.json</label>
+          <label class="etape"><input type="checkbox" checked> Téléverser le firmware</label>
+          <label class="etape"><input type="checkbox"> Effacer puis téléverser (câble seulement)</label>
+          <label class="etape"><input type="checkbox" checked> Vérifier la version (/json/info)</label>
+          <p class="discret">Ordre dans un env : compiler → sauvegarder → téléverser → vérifier. Un échec arrête cet env, les suivants continuent.</p></div>
+        <div class="carte pile"><button class="btn p" type="button">Lancer (1 env)</button><button class="btn" type="button">Arrêter après cet env</button><button class="btn danger" type="button">Arrêt immédiat</button>
+          <div class="avert">Compilation lancée depuis PowerShell (Git Bash refusé par idf_tools).</div></div>
+      </div>
+    </div>
+    <div class="carte" style="margin-top:10px"><h2>Suivi</h2>
+      <div class="etape"><span class="ok">✓</span> wled-waveshare-s3-rs485 : compilation (1 min 48 s) · RAM 22 % · Flash 1,42 Mo / 2,5 Mo</div>
+      <div class="etape"><span class="ok">✓</span> sauvegarde : outils_wled/sauvegardes/ambilight-tv/2026-12-06_2318_cfg.json</div>
+      <div class="etape"><span class="attention">●</span> téléversement réseau (POST /update) : 64 %</div>
+      <div class="jauge"><i style="width:64%"></i></div>
+      <pre class="console">Processing wled-waveshare-s3-rs485 (board: esp32-s3-devkitc-1; platform: espressif32 2026.05.50)
+RAM:   [==        ]  22.1% (used 72412 bytes from 327680 bytes)
+Flash: [=====     ]  56.8% (used 1489231 bytes from 2621440 bytes)
+========================= [SUCCESS] Took 108.41 seconds =========================
+Envoi de firmware.bin vers http://192.168.0.91/update ... 954 Ko / 1 454 Ko</pre>
+    </div>
+    </div>
+  </section>
+</main>
+<script>
+"use strict";
+var racine = document.documentElement, caseTheme = document.getElementById("theme");
+caseTheme.checked = racine.getAttribute("data-theme") === "sombre";
+caseTheme.addEventListener("change", function () {
+  var t = caseTheme.checked ? "sombre" : "clair";
+  racine.setAttribute("data-theme", t);
+  try { localStorage.setItem("maquette-wled-theme", t); } catch (e) {}
+});
+document.querySelectorAll("main > .onglets button").forEach(function (b) {
+  b.addEventListener("click", function () {
+    document.querySelectorAll("main > .onglets button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    document.querySelectorAll(".vue").forEach(function (v) { v.classList.toggle("on", v.id === "vue-" + b.dataset.vue); });
+  });
+});
+function sousOnglet(id) {
+  document.querySelectorAll(".onglets.sous button[data-sous]").forEach(function (x) { x.classList.toggle("on", x.dataset.sous === id); });
+  document.querySelectorAll(".sousvue").forEach(function (v) { v.style.display = v.id === id ? "" : "none"; });
+}
+document.querySelectorAll(".onglets.sous button[data-sous]").forEach(function (b) {
+  b.addEventListener("click", function () { sousOnglet(b.dataset.sous); });
+});
+// Ouverture directe : #annuaire, #config, #controle, #build, #partitions (pour les captures).
+(function () {
+  var h = location.hash.slice(1);
+  if (h === "partitions") { h = "build"; sousOnglet("b-memoire"); }
+  var b = document.querySelector('main > .onglets button[data-vue="' + h + '"]');
+  if (b) b.click();
+})();
+document.querySelectorAll(".puces").forEach(function (g) {
+  g.addEventListener("click", function (e) {
+    if (!e.target.classList.contains("puce")) return;
+    g.querySelectorAll(".puce").forEach(function (p) { p.classList.toggle("on", p === e.target); });
+  });
+});
+document.querySelectorAll(".sw").forEach(function (s) {
+  s.addEventListener("click", function () { s.setAttribute("aria-checked", s.getAttribute("aria-checked") === "true" ? "false" : "true"); });
+});
+
+// Animation factice : arc-en-ciel (bas, haut) et respiration (côtés) sur un cadre TV de 38/22/38/22 LED.
+function hsl(h, l) { return "hsl(" + h + ",100%," + l + "%)"; }
+var cadre = document.getElementById("cadre").getContext("2d");
+var direct = document.getElementById("direct").getContext("2d");
+var cotes = { bas: 38, droite: 22, haut: 38, gauche: 22 };
+function positions(W, H, m) {
+  var p = [], i, x0 = m, y0 = m, x1 = W - m, y1 = H - m;
+  for (i = 0; i < cotes.bas; i++) p.push([x0 + (x1 - x0) * i / (cotes.bas - 1), y1, "bas"]);
+  for (i = 0; i < cotes.droite; i++) p.push([x1, y1 - (y1 - y0) * (i + 1) / (cotes.droite + 1), "droite"]);
+  for (i = 0; i < cotes.haut; i++) p.push([x1 - (x1 - x0) * i / (cotes.haut - 1), y0, "haut"]);
+  for (i = 0; i < cotes.gauche; i++) p.push([x0, y0 + (y1 - y0) * (i + 1) / (cotes.gauche + 1), "gauche"]);
+  return p;
+}
+var pts = positions(560, 340, 18);
+function couleur(i, n, t, cote) {
+  if (cote === "droite" || cote === "gauche") { var l = 25 + 30 * (0.5 + 0.5 * Math.sin(t / 700)); return hsl(205, l); }
+  return hsl((i * 360 / n + t / 15) % 360, 50);
+}
+function image(t) {
+  cadre.fillStyle = getComputedStyle(racine).getPropertyValue("--scene"); cadre.fillRect(0, 0, 560, 340);
+  cadre.fillStyle = "#1b1e24"; cadre.fillRect(40, 40, 480, 260);
+  cadre.fillStyle = "#555"; cadre.font = "13px system-ui"; cadre.fillText("TV 55\"", 260, 175);
+  pts.forEach(function (p, i) {
+    var c = couleur(i, pts.length, t, p[2]);
+    cadre.shadowColor = c; cadre.shadowBlur = 10; cadre.fillStyle = c;
+    cadre.beginPath(); cadre.arc(p[0], p[1], 4, 0, 6.29); cadre.fill();
+  });
+  cadre.shadowBlur = 0;
+  direct.fillStyle = "#000"; direct.fillRect(0, 0, 760, 40);
+  for (var i = 0; i < 120; i++) {
+    var c = hsl((i * 3 + t / 25) % 360, 45);
+    direct.fillStyle = c; direct.fillRect(4 + i * 6.3, 12, 5, 16);
+  }
+  if (!/[?&]capture/.test(location.search)) requestAnimationFrame(image);
+}
+// ?capture : une seule image fixe (captures Chrome sans fenêtre, qui sinon ne s'arrête pas).
+if (/[?&]capture/.test(location.search)) image(4200); else requestAnimationFrame(image);
+</script>
+</body>
+</html>
