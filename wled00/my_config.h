@@ -1,0 +1,50 @@
+#pragma once
+
+/*
+ * Configuration personnelle du fork (suivie par git ; l'amont ignore ce fichier et le génère depuis my_config_sample.h).
+ * Même rôle que user_config_override.h dans le fork Tasmota.
+ *
+ * - Inclus dans tous les builds : -DWLED_USE_MY_CONFIG (platformio.ini, [common] build_flags) et wled.h:127.
+ *   Inclus AVANT const.h : écrire les types en valeur numérique (BTN_TYPE_*, TYPE_* n'existent pas encore ici).
+ * - Une section par carte, choisie par le -D WLED_CARTE_<NOM> de son env dans platformio_wled_cenv.ini.
+ * - Les broches (DATA_PINS, BTNPIN, IRPIN, I2S_*) ne servent qu'au PREMIER démarrage, tant que cfg.json
+ *   n'existe pas (wled00/cfg.cpp:296-330). Ensuite cfg.json fait foi (interface web, ou Backup/Restore).
+ * - Aucun secret ici : CLIENT_SSID / CLIENT_PASS / DEFAULT_OTA_PASS vont dans my_config_secrets.h (ignoré par git).
+ * - Brochages et sources : outils_docs/materiel/CONTROLEURS_LED_WLED.md §5.
+ */
+
+#if __has_include("my_config_secrets.h")
+  #include "my_config_secrets.h"
+#endif
+
+#if defined(WLED_CARTE_S3_N16R8)
+  // ESP32-S3 N16R8 générique (Ambilight Meuble TV) : ruban sur la broche par défaut de WLED, pas de micro.
+  #define SR_DMTYPE 254   // SR_DMTYPE_NETWORK_ONLY : son reçu d'un autre WLED (Audio Sync)
+  // Défauts 32/15/14 de l'usermod visent l'ESP32 classique ; sur S3, GPIO32 = flash/PSRAM.
+  #define I2S_SDPIN -1
+  #define I2S_WSPIN -1
+  #define I2S_CKPIN -1
+
+#elif defined(WLED_CARTE_WAVESHARE_S3_RS485)
+  // Waveshare ESP32-S3-RS485-WLED : rubans GPIO2 et GPIO16 (sorties converties en 5 V), bouton BOOT GPIO0.
+  // RS485 (TX 17, RX 18, DE 21) : utilisable en entrée DMX, à régler dans l'interface.
+  #define DATA_PINS 2,16
+  #define BTNPIN 0
+  // Micro : codecs ES7210/ES8389 non gérés par l'usermod audioreactive (seulement ES7243 et ES8388).
+  // Micro local désactivé ; le son vient d'un autre WLED par le réseau (Audio Sync).
+  #define SR_DMTYPE 254   // SR_DMTYPE_NETWORK_ONLY (usermods/audioreactive_v1/audio_reactive.cpp)
+  // Les défauts 32/15/14 de l'usermod visent l'ESP32 classique ; sur S3, GPIO32 = flash/PSRAM.
+  #define I2S_SDPIN -1
+  #define I2S_WSPIN -1
+  #define I2S_CKPIN -1
+
+#elif defined(WLED_CARTE_SLWF03)
+  // SMLIGHT SLWF-03 : brochage de la FAQ SMLIGHT.
+  #define DATA_PINS 16
+  #define BTNPIN 26
+  #define BTNTYPE 3       // BTN_TYPE_PUSH_ACT_HIGH : TTP223 à l'état haut au toucher (réglage d'usine supposé, non vérifié)
+  #define IRPIN 4
+  #define IRTYPE 1        // shortcut: télécommande 24 touches supposée ; à changer dans Config > Sync si autre modèle
+  // Micro I2S ICS-43432 sur WS 15 / SCK 14 / SD 32 : ce sont déjà les défauts de l'usermod audioreactive.
+
+#endif

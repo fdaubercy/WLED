@@ -17,7 +17,7 @@ __pycache__/
 /docs/ignore/
 
 esp01-update.sh
-platformio_override.ini
+# platformio_override.ini   (fork fdaubercy : suivi par git depuis le 2026-12-07, sans secret)
 AGENTS.local.md
 platformio_release.ini
 replace_fs.py
@@ -29,8 +29,22 @@ wled-update.sh
 
 /wled00/extLibs
 /wled00/LittleFS
-/wled00/my_config.h
+# fork fdaubercy : my_config.h est suivi (sections par carte) ; seuls les secrets restent hors du dépôt.
+/wled00/my_config_secrets.h
 /wled00/Release
 /wled00/wled00.ino.cpp
 /wled00/html_*.h
 /wled00/js_*.h
+
+# Claude Code : .claude/ EST suivi (agents, commandes, hooks, reglages partages).
+# Seuls les reglages locaux et l'etat machine restent hors du depot.
+/.claude/settings.local.json
+/.claude/agent-memory-local/
+/.claude/.derniere-verif-synchro
+
+# graphify : la carte (graph.json, rapport, html, manifest) EST suivie ; cache et chemins du poste non.
+/graphify-out/cache/
+/graphify-out/.graphify_python
+/graphify-out/.graphify_root
+/graphify-out/.graphify_*.json
+!/graphify-out/.graphify_labels.json
