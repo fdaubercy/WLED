@@ -1,7 +1,8 @@
 # Annuaire des outils WLED : conception
 
 Date : 2026-12-07. Statut : maquettes validées ; relecture « constructeur » faite, ses questions tranchées
-(choix du constructeur signalés dans le texte, presets décidés par l'utilisateur). En attente d'approbation.
+(choix du constructeur signalés dans le texte, presets décidés par l'utilisateur). Approuvé le 2026-12-07.
+Plan du lot 1 : `docs/superpowers/plans/2026-12-07-annuaire-wled-lot1-socle.md`.
 Maquettes : `outils_docs/annuaire_wled/maquettes_annuaire_wled.html` et `outils_docs/annuaire_wled/apercu-*.png`.
 
 ## 1. Intention
@@ -116,11 +117,17 @@ outils_wled/                       outillage PC du fork (suivi par git)
   sauvegardes/                     cfg.json / presets.json horodatés (ignorés par git)
   tests/                           test_*.py autonomes (convention Tasmota : verifie(), sortie 0 si vert)
 tools/partitions_perso/<env>.csv   tables écrites par l'outil de partitions (suivies)
-.vscode/tasks.json                 tâche « Outil : annuaire WLED (http://127.0.0.1:7700) », runOn folderOpen
+.vscode/tasks.json                 tâche « Outil : annuaire WLED (http://127.0.0.1:7810) », runOn folderOpen
 ```
 
-Ports proposés : annuaire 7700, configurateur 7710, contrôle 7720, build 7730 (plage distincte de celle de
-Tasmota, 7600 et suivants, pour que les deux annuaires tournent ensemble).
+Ports : annuaire 7810, configurateur 7811, contrôle 7812, build 7813, faux module 7819. Corrigé le 2026-12-07 :
+la plage 7700 prévue d'abord est prise par l'outil de build Tasmota ; 7801 à 7830 est libre dans le registre Tasmota
+(seul 7800 est pris), et les deux annuaires tournent ensemble.
+
+Code Python en paquet : `outils_wled/` et ses sous-dossiers ont un `__init__.py`, les outils se lancent par
+`python -m outils_wled.<dossier>.<module>` depuis la racine du dépôt (pas de bricolage de `sys.path`). Dossier de
+données et variables propres à WLED (`%LOCALAPPDATA%\outils_wled`, `OUTILS_WLED_DOSSIER`, `OUTILS_WLED_JETON`,
+`OUTILS_WLED_LANCE_PAR`) : avec les noms Tasmota, l'annuaire WLED écraserait le jeton commun de Tasmota.
 
 ### 6.2 Annuaire
 
@@ -130,7 +137,9 @@ Tasmota, 7600 et suivants, pour que les deux annuaires tournent ensemble).
   fusionnée avec la détection ; état en ligne/hors ligne, version (`/json/info`), « Hyperion actif » quand le module
   reçoit un flux temps réel ; bouton « Ajouter à la liste » pour un module détecté inconnu (écriture après accord).
 - Format de `modules.json` (proposition) :
-  `[{"nom":"Ambilight TV","env":"wled-waveshare-s3-rs485","mdns":"","ip":"","projet":"ambilight-tv"}]`.
+  `[{"nom":"Ambilight TV","env":"wled-waveshare-s3-rs485","mdns":"","ip":"","mac":"","projet":"ambilight-tv"}]`.
+  Le champ `mac` (12 chiffres hexadécimaux, forme de `/json/info`) est la clé de fusion avec la détection (6.3) ;
+  vide tant que le module n'a pas été vu, rempli par « Ajouter à la liste ».
 
 ### 6.3 Détection des modules
 
@@ -259,7 +268,8 @@ ouvert).
 
 ### 6.9 Sécurité
 
-Reprise de `acces_web.py` : écoute sur 127.0.0.1 par défaut ; jeton et cookie si ouvert au réseau ; contrôle
+Reprise de `acces_web.py` : comme Tasmota, ouvert au réseau par défaut (0.0.0.0) avec jeton et cookie pour tout
+client distant, `--local` pour n'écouter que sur 127.0.0.1 (décision du 2026-12-08) ; contrôle
 d'origine et d'en-tête Host ; aucun secret dans les fichiers suivis (le mot de passe OTA éventuel de WLED reste dans
 `wled00/my_config_secrets.h` ou est demandé dans la page sans être enregistré).
 

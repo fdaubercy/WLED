@@ -64,3 +64,39 @@ erreur. Remède probable, non essayé : supprimer ce dossier `packages/toolchain
 - Juger sur la ligne `[SUCCESS]` / `[FAILED]` de PlatformIO, pas sur le code de sortie d'une commande suivie de
   `| tail` (qui renvoie 0 même après un échec).
 - `npm ci` est nécessaire une fois avant le premier build (interface web générée par `pio-scripts`).
+
+## Annuaire des outils (paquet `outils_wled/`)
+
+Les outils PC du fork sont en Python, bibliothèque standard seule. L'annuaire en est la page d'entrée : il lance et
+arrête les autres outils et liste les modules WLED du réseau.
+
+Lancement à la main, depuis PowerShell, à la racine du dépôt (`-m` ne trouve le paquet que de là) :
+
+```powershell
+& "$env:USERPROFILE\.platformio\penv\Scripts\python.exe" -u -m outils_wled.annuaire.annuaire_outils
+```
+
+Options : `--http <port>` change le port, `--local` n'écoute que sur 127.0.0.1, `--sans-navigateur` n'ouvre pas la page.
+
+À l'ouverture du dossier dans VS Code, la tâche « Outil : annuaire WLED (http://127.0.0.1:7810) » (`.vscode/tasks.json`)
+démarre l'annuaire et ouvre la page. VS Code ne lance une tâche automatique qu'après autorisation : la première fois,
+« Tasks: Manage Automatic Tasks » puis Allow. Dans une seconde fenêtre, la tâche trouve l'annuaire déjà actif et
+ouvre seulement sa page.
+
+Ports : annuaire 7810, configurateur 7811, contrôle 7812, build 7813, faux module 7819 (module WLED simulé, utilisé
+par les tests). Seuls l'annuaire et le faux module existent après le lot 1. L'annuaire Tasmota occupe le 7600 : les
+deux annuaires tournent en même temps, chacun avec ses données et son jeton.
+
+Données : `%LOCALAPPDATA%\outils_wled`, hors du dépôt. On y trouve les fiches de présence (`presence/`), les icônes
+(`icones/`), la console de chaque outil lancé par l'annuaire (`consoles/<id>.log`), les derniers paramètres choisis
+(`derniers.json`) et le jeton que l'annuaire partage avec ses outils (`jeton_commun.json`, effacé à sa sortie). La
+variable `OUTILS_WLED_DOSSIER` déplace ce dossier : les tests qui écrivent des données la posent sur un dossier
+temporaire.
+
+Écoute sur 0.0.0.0 par défaut. Depuis ce PC, aucun jeton. Depuis un autre appareil, le jeton est obligatoire : il figure
+dans le lien « réseau » que la console affiche, puis le serveur le pose en cookie. `--local` coupe l'accès réseau. Ce
+jeton ouvre tous les outils lancés par l'annuaire, lancement et arrêt de processus compris : à réserver au réseau
+privé de la maison.
+
+Tests, depuis la racine : `-m outils_wled.tests.test_tout` lance chaque `test_*.py` du dossier l'un après l'autre
+(plusieurs minutes) et finit par `VERT` ou `ROUGE : n echec(s)`. Un seul banc : `-m outils_wled.tests.<nom>`.

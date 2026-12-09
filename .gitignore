@@ -48,3 +48,12 @@ wled-update.sh
 /graphify-out/.graphify_root
 /graphify-out/.graphify_*.json
 !/graphify-out/.graphify_labels.json
+
+# fork fdaubercy : sauvegardes de modules faites par les outils PC (données du poste).
+/outils_wled/sauvegardes/
+# fork fdaubercy : sortie de compilation des effets WASM (régénérable).
+/outils_wled/fx_wasm/dist/
+# fork fdaubercy : export de configuration d'un module WLED (contient des mots de passe Wi-Fi et OTA).
+cfg.json
+# fork fdaubercy : export des secrets d'un module WLED (mots de passe Wi-Fi et OTA).
+wsec.json

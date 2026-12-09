@@ -37,6 +37,17 @@
       "presentation": {
         "panel": "shared"
       }
+    },
+    {
+      "label": "Outil : annuaire WLED (http://127.0.0.1:7810)",
+      "type": "process",
+      "command": "${env:USERPROFILE}\\.platformio\\penv\\Scripts\\python.exe",
+      "args": ["-u", "-m", "outils_wled.annuaire.annuaire_outils"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "runOptions": { "runOn": "folderOpen" },
+      "presentation": { "reveal": "never", "panel": "dedicated" },
+      "problemMatcher": []
     }
   ]
 }

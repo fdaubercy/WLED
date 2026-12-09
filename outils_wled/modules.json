@@ -1,0 +1,26 @@
+[
+  {
+    "nom": "LEDs de Cuisine",
+    "env": "wled-slwf03",
+    "mdns": "",
+    "ip": "",
+    "mac": "",
+    "projet": "leds-cuisine"
+  },
+  {
+    "nom": "Ambilight TV",
+    "env": "wled-waveshare-s3-rs485",
+    "mdns": "",
+    "ip": "",
+    "mac": "",
+    "projet": "ambilight-tv"
+  },
+  {
+    "nom": "Ambilight Meuble TV",
+    "env": "wled-s3-N16R8",
+    "mdns": "",
+    "ip": "",
+    "mac": "",
+    "projet": "ambilight-meuble-tv"
+  }
+]
