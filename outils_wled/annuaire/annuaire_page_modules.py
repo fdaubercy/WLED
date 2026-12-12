@@ -38,7 +38,7 @@ HTML = r"""<section id="modules" class="modules" aria-label="Modules WLED">
       <form id="ajout-form" class="modale" role="dialog" aria-modal="true" aria-labelledby="ajout-titre">
         <h2 id="ajout-titre">Ajouter à la liste</h2>
         <label class="champ"><span>Nom du module</span><input id="ajout-nom" type="text" autocomplete="off" required></label>
-        <label class="champ"><span>Env PlatformIO (carte, facultatif)</span><input id="ajout-env" type="text" autocomplete="off" placeholder="par exemple wled-slwf03"></label>
+        <label class="champ"><span>Env PlatformIO (carte, facultatif)</span><input id="ajout-env" type="text" autocomplete="off" placeholder="par exemple wled-esp32-cuisine"></label>
         <div id="ajout-resume"></div>
         <div class="groupe">Aperçu des changements de modules.json</div>
         <pre id="ajout-diff" class="console"></pre>

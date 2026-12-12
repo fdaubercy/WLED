@@ -1,0 +1,117 @@
+---
+chantier: annuaire-wled-lot2
+titre: Annuaire WLED, lot 2 (compilation, téléversement, sauvegardes)
+objectif: Outil de build WLED sur le port 7813 qui compile, téléverse par câble ou par le réseau après sauvegarde, vérifie le redémarrage et restaure les sauvegardes, validé sur le faux module
+statut: actif
+cree: 2026-12-09
+maj: 2026-12-12
+famille: outils
+parent: annuaire-wled-lot1
+spec: 2026-12-07-annuaire-outils-wled-design.md
+source: docs/superpowers/plans/2026-12-09-annuaire-wled-lot2-build.md
+---
+# Annuaire WLED, lot 2 (compilation, téléversement, sauvegardes)
+
+## Contexte
+Plan détaillé (interfaces, tests, valeurs) : `docs/superpowers/plans/2026-12-09-annuaire-wled-lot2-build.md`.
+Une action ici = une tâche là-bas. Décisions de l'utilisateur du 2026-12-09 : l'arrêt immédiat coupe aussi un envoi
+réseau ; seuls les builds d'envs de ce dépôt bloquent l'outil ; port COM proposé par pyserial et gardé par l'outil,
+sans réécrire `platformio_wled_cenv.ini`. Écarts de la spec démentis par le firmware (version, PIN, dossier des
+sauvegardes) corrigés en A12.
+
+## A1 — Reports du lot 1
+- [x] Tests (serveur exclusif, port validé, fiche corrompue, fiche morte, marge de détection, route / du faux module) — preuve : commit 464bf064, outils_wled/tests/test_serveur_commun.py, ROUGE puis VERT (task-1-report.md)
+- [x] `commun/serveur.py` et corrections ; `test_annuaire_serveur` découpé — preuve : 464bf064 (test_annuaire_routes.py créé), 8b3e9413 (lit_fiches rattrape OSError, relecture : corrigé)
+- [x] `test_tout` vert — preuve : 12 bancs VERT (task-1-report.md), test_modules VERT après le renommage d'env
+- [x] Commit — preuve : 464bf064 et 8b3e9413
+
+## A2 — Métadonnées du firmware
+- [x] Test `test_build_metadonnees` — preuve : f13267ca, outils_wled/tests/test_build_metadonnees.py, ROUGE puis VERT (task-2-report.md)
+- [x] `build_metadonnees.py` (structure WSTS, release normalisée) — preuve : f13267ca ; firmware réel wled-esp32-cuisine lu : release ESP32 (relecture : approuvée)
+- [x] Test vert — preuve : test_tout 13 bancs VERT (task-2-report.md)
+- [x] Commit — preuve : f13267ca
+
+## A3 — Faux module étendu
+- [x] Tests (OTA, PIN, upload, redémarrage, skipValidation avant le fichier) — preuve : 00351dea et 063652b7, test_faux_module 102 OK, ROUGE puis VERT (task-3-report.md)
+- [x] `faux_module_routes.py` et options du faux module — preuve : 00351dea, corrigé en 063652b7 (envoi tronqué ignoré, type JSON exigé), re-relecture : approuvée
+- [x] Test vert — preuve : test_tout 13 bancs VERT (task-3-report.md, rapport de correction)
+- [x] Commit — preuve : 00351dea, 063652b7
+
+## A4 — Client HTTP vers un module
+- [x] Test `test_build_http` — preuve : d83c492d, 55 contrôles OK, ROUGE (ImportError) plus 6 mutations (task-4-report.md)
+- [x] `build_http.py` (requête, multipart, refus précoce, PIN, état OTA) — preuve : d83c492d, relecture : approuvée
+- [x] Test vert — preuve : test_tout 14 bancs VERT (task-4-report.md)
+- [x] Commit — preuve : d83c492d
+
+## A5 — Envs, ports COM, builds en cours
+- [x] Test `test_build_envs` — preuve : 6306c4d2, 43 contrôles, ROUGE sur squelette (31 KO) puis VERT, 9 mutations (task-5-report.md)
+- [x] `build_envs.py` — preuve : 6306c4d2 ; vrai dépôt : cuisine ESP32, deux S3 ESP32-S3_16MB_opi ; relecture : approuvée
+- [x] Test vert — preuve : test_tout 15 bancs VERT (task-5-report.md)
+- [x] Commit — preuve : 6306c4d2
+
+## A6 — Suivi de la sortie de pio et faux pio
+- [x] Test `test_build_progression` — preuve : 7fc858ab puis 2762bb46, 109 contrôles, ROUGE avant chaque correction, 12 mutations tuées (task-6-report.md)
+- [x] `build_progression.py` et `tests/faux_pio.py` — preuve : 7fc858ab et 2762bb46 ; journal réel cuisine : 309 fichiers, Flash 1334963/1572864 ; sortie esptool 5.2.0 comparée au vrai progress_bar ; relecture et re-relecture approuvées
+- [x] Test vert — preuve : test_tout 16 bancs VERT (task-6-report.md, correction tour 1)
+- [x] Commit — preuve : 7fc858ab, correction 2762bb46
+
+## A7 — Sauvegardes de configuration
+- [x] Test `test_build_sauvegarde` — preuve : c761d294 puis 8a072ba5 et 80ab65c1, 99 contrôles, ROUGE avant chaque correction, 21/22 puis 10/10 mutations tuées (task-7-report.md)
+- [x] `build_sauvegarde.py` — preuve : c761d294, corrections 8a072ba5 (purge pendant restauration, PinRefuse) et 80ab65c1 (purge manquée) ; relecture, re-relecture puis vérification du diff du tour 2 par le contrôleur
+- [x] Test vert — preuve : test_tout 17 bancs VERT ; banc relancé par le contrôleur sur 80ab65c1 : VERT
+- [x] Commit — preuve : c761d294, corrections 8a072ba5 et 80ab65c1
+
+## A8 — Téléversement par le réseau
+- [x] Test `test_build_ota` — preuve : 194a9fc3 puis 9c8dda0b, 56 contrôles, ROUGE avant, 29 puis 6 mutations tuées (task-8-report.md)
+- [x] `build_ota.py` — preuve : 194a9fc3 (attente du retour partagée dans build_http), correction 9c8dda0b (preuve d'uptime avec temps écoulé, arrêt tardif documenté) ; relecture approuvée, diff de correction vérifié par le contrôleur
+- [x] Test vert — preuve : test_tout 18 bancs VERT (task-8-report.md, correction tour 1)
+- [x] Commit — preuve : 194a9fc3, correction 9c8dda0b
+
+## A9 — Série d'actions par env
+- [x] Test `test_build_serie` — preuve : 6d03053c puis 16140b3f, 3 bancs (serie 123, reseau 38, arret 41 contrôles), ROUGE avant, 31 + 3 mutations tuées (task-9-report.md)
+- [x] `build_serie.py` — preuve : 6d03053c, correction 16140b3f (pins/forcer validés avant le verrou, liste blanche des cibles du faux pio, journal avant Popen, tue_arbre avec repli) ; nobuild erase_upload ratifié, à mesurer en recette ; diff de correction vérifié par le contrôleur
+- [x] Test vert — preuve : test_tout 21 bancs VERT ; bancs serie, reseau, arret et progression relancés VERT par le contrôleur le 2026-12-12
+- [x] Commit — preuve : 6d03053c, correction 16140b3f
+
+## A10 — Serveur de l'outil et tuile de l'annuaire
+- [x] Test `test_build_web`, bancs du registre mis à jour — preuve : 0eb64931 puis b04d8d80 (test_build_web, test_build_web_sauvegarde, test_serveur_commun +23, bancs de l'annuaire), ROUGE avant (task-10-report.md)
+- [x] `build_web.py` et entrée du registre — preuve : 0eb64931, 7d14a6d7 (arret_refuse), correction b04d8d80 (aides longueur_corps/jette communes, exclusion lancement/sauvegarde), c747ca7a (refus 403/404 de l'annuaire sans RST) ; diffs de correction vérifiés par le contrôleur
+- [x] `test_tout` vert — preuve : 23 bancs VERT sur poste calme le 2026-12-12 (contrôleur) ; après c747ca7a, test_annuaire_routes 10/10 et robustesse 4/4 VERT
+- [x] Commit — preuve : 0eb64931, 7d14a6d7, b04d8d80, c747ca7a
+
+## A11 — Page de l'outil
+- [x] Test `test_build_page` — preuve : cabf3e3a ; ROUGE initial non conservé (implémenteur coupé), banc prouvé par 2 mutations tuées (innerHTML, mot interdit) par le contrôleur (task-11-report.md)
+- [x] `build_page.py`, `build_page_sauvegarde.py`, `build_page_aide.py` — preuve : cabf3e3a (plus build_page_suivi.py), 482/264/99/268 lignes
+- [x] Test vert, capture comparée à `apercu-build.png` — preuve : test_build_page et test_build_web VERT, test_tout 22/23 puis test_build_http VERT seul ; capture pilotée au clic (lancement réseau avec PIN, suivi, fin, sauvegardes, comparaison, restauration), écarts listés dans task-11-report.md
+- [x] Commit — preuve : cabf3e3a
+
+## A12 — Documentation, spec et recette
+- [x] Spec 6.7 corrigée, section dans `VIGILANCES_BUILD.md` — preuve : spec 6.7 (vérification par uptime et release, routes protégées par le PIN, sauvegardes par env), VIGILANCES_BUILD.md section « Outil Build et téléversement (port 7813) » (contrôleur, 2026-12-12)
+- [x] `test_tout` vert deux fois de suite — preuve : passes 1 et 2 VERT le 2026-12-12 après cabf3e3a (contrôleur)
+- [x] Recette avec l'utilisateur (vrai build de `wled-s3-N16R8`, envoi au faux module) — preuve : recette du 2026-12-12 ; journaux `%LOCALAPPDATA%/outils_wled/build/journaux/20261212-092807-…-compiler.log` (vrai build réussi en 19 min, étapes et pastilles Flash/RAM vues par l'utilisateur), `20261212-095541-…` (arrêt immédiat de l'utilisateur sur un vrai pio : arbre tué, aucun pio WLED restant), `20261212-095720-…-upload.log` puis envoi réseau au faux module (release identique, uptime reparti de zéro, « réussi »), sauvegarde `outils_wled/sauvegardes/wled-s3-N16R8/20261212-100531_avant-flash_*` listée dans l'onglet
+- [x] Commit — preuve : cdba2d02 (docs), plus 6a614f42 (option --env du faux module, demandée à la recette : annuaire et outil de build le rattachent à un env) ; rattachement vérifié par l'utilisateur sur son poste le 2026-12-12
+
+## Améliorations restantes
+- [ ] [projet] Marge de récolte de la détection appliquée, à revoir sur un vrai module à la livraison des cartes
+- [ ] [projet] Chaque envoi recompile d'abord : même sans changement, 4 à 6 min mesurées en recette (290 s et 379 s) ; envisager une option « envoyer sans compiler » quand le firmware est à jour (vu en recette le 2026-12-12)
+- [ ] [projet] L'outil de build ne détecte que les `pio` des envs WLED : un build Tasmota en parallèle (paquets PlatformIO partagés) n'est pas refusé ; envisager de refuser tant qu'un `pio run` tourne sur le poste (vu en recette le 2026-12-12)
+- [ ] [projet] Premier flash d'une vraie carte : vérifier les réponses de `/update` et le retour après redémarrage
+- [ ] [projet] Envoi par câble : le comptage des zones d'esptool (pourcentage qui redescend) est écrit pour esptool 5.2.0, le poste a la 5.6.0 ; à mesurer sur un vrai envoi par câble (relecture finale du 2026-12-12)
+- [ ] [projet] Arrêt d'une série : le motif s'affiche environ 150 ms précédé de « Échec : » avant l'événement d'arrêt ; sans gravité, à reprendre avec la page (relecture finale du 2026-12-12)
+- [ ] [projet] Envoi par câble cassé (recette réelle du 2026-12-12, session « Module wled de TV ») : avec `-t nobuild` (build_serie.py:370), la plateforme tasmota 2026.05.50 n'ajoute ni l'adresse 0x10000 ni bootloader, partitions et boot_app0 ; esptool répond « Must be pairs of an address and the binary filename », et erase_upload efface la flash avant l'échec. Correctif en cours par la session TV (retrait de `nobuild`) ; accord du 2026-12-12 : le commiter sur la branche avant la fusion squash, sinon le reporter sur main. Vérifié sur le module TV : write-flash écrit 0x1000, 0x8000, 0xe000 et 0x10000
+- [ ] [projet] Restauration sur un module fraîchement effacé (recette réelle du 2026-12-12) : la prise « avant-restauration » fait GET /cfg.json et reçoit 404 tant que le module n'a rien écrit, et /sauvegarde/restaurer échoue. Contournement manuel : POST /json/cfg {} sur le module
+- [ ] [projet] Restauration qui change l'IP (DHCP vers IP fixe, recette réelle du 2026-12-12) : l'attente du retour se fait sur l'ancienne adresse et finit par « le module n'est pas revenu en 90 s » alors que la restauration a réussi
+- [ ] [projet] Chantier suivant, plan séparé après ce lot (décisions de l'utilisateur du 2026-12-09) : un profil de
+  réglages par env, rangé dans un dossier par env (fichiers de type `cfg.json` et `presets.json`), retrouvé par un
+  pré ou post-script PlatformIO à partir du nom d'env, comme dans Tasmota ; nomenclature choisie le 2026-12-09 :
+  `wled-<puce>-<zone>-<piece>-<fonction>`, séparateur `-`, puce en un seul mot (`esp32`, `esp32s3`, `esp32c3`,
+  `esp32s2`, `esp32c6`, `esp8266`), zones de Tasmota (`rdc`, `etage2`, `cave`, `jardin`, `garage`, `bureau`), cartes
+  génériques en `wled-<puce>-base-<variante>` ; dossier du profil sans la puce (`outils_wled/profils/<zone>/<piece>/<fonction>/`),
+  pour qu'un changement de carte garde le profil ; modules WLED classés par zone et par pièce. Le profil sert aux deux usages :
+  génération de la section de `my_config.h` pour le premier flash, et envoi au module (`POST /json/cfg`, fusion de
+  `presets.json`, diff et sauvegarde avant). Édition dans un onglet « Réglages du module » de l'outil Build (7813).
+  Périmètre : bouton et actions ; identité et réseau (nom, mDNS, Alexa, MQTT, fuseau) ; LED et alimentation
+  (broches, nombre, type, ordre des couleurs, relais, limite de courant) ; presets, minuteries, veilleuse, preset au
+  démarrage. Point de départ : les deux fichiers relevés sur le module de la cuisine
+  (`outils_wled/sauvegardes/wled-esp32-cuisine/20261209-211542_manuelle_*.json`). Le nom `wled-esp32-cuisine`
+  pourra changer avec la nomenclature.

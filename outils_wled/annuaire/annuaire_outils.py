@@ -23,14 +23,13 @@ import argparse
 import http.client
 import json
 import os
-import socket
 import subprocess
 import sys
 import threading
 import time
 import urllib.request
 import webbrowser
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -39,7 +38,7 @@ from outils_wled.annuaire import annuaire_registre as reg
 from outils_wled.annuaire.annuaire_lanceur import (CREATE_BREAKAWAY_FROM_JOB, CREATE_NO_WINDOW, ERROR_ACCESS_DENIED,
                                                    Lanceur, rattache_au_job)
 from outils_wled.annuaire.annuaire_page import PAGE
-from outils_wled.commun import acces_web, detection, modules
+from outils_wled.commun import acces_web, detection, modules, serveur
 
 PORT_DEFAUT = acces_web.PORT_ANNUAIRE
 NOM_ACCES = "Annuaire WLED"
@@ -49,21 +48,9 @@ SANS_PROXY = urllib.request.build_opener(urllib.request.ProxyHandler({}))   # 12
 TAILLE_MAX = 64 * 1024
 DUREE_CACHE = 10                # s : GET /modules relance la detection au-dela, ou si modules.json a change
 MSG_SYNCHRO = "Une opération de l'outil est en cours : arrêt refusé"
-# Refus d'arret propre a l'outil (route_occupe repond en_cours), par id ; a defaut, MSG_SYNCHRO.
+# Refus d'arret propre a l'outil (route_occupe repond en_cours), par id ; a defaut, `arret_refuse` du registre, puis MSG_SYNCHRO.
 MSG_OCCUPE = {}
 MSG_ARRET = "Arret non confirme : le processus vit encore"
-
-
-class Serveur(ThreadingHTTPServer):
-    daemon_threads = True
-    allow_reuse_address = False
-
-    def server_bind(self):
-        # Windows : adresse exclusive. Sans elle, un autre programme lie a 127.0.0.1:port n'empeche pas
-        # ce bind sur 0.0.0.0, et SO_REUSEADDR laisserait deux annuaires sur le meme port.
-        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
-            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-        super().server_bind()
 
 
 def operation_git_en_cours(git=None):
@@ -72,25 +59,17 @@ def operation_git_en_cours(git=None):
     return (git / "MERGE_HEAD").exists() or (git / "rebase-merge").is_dir() or (git / "rebase-apply").is_dir()
 
 
-def route_occupee(port, route, git=None):
+def route_occupee(port, route, git=None, muet_occupe=False):
     """True si GET 127.0.0.1:port+route repond en_cours: true.
 
     Si l'outil ne repond pas utilement (delai, erreur, reponse non JSON), on ne laisse pas arreter a
-    l'aveugle : le depot tranche (operation_git_en_cours).
+    l'aveugle : occupe si `muet_occupe` (champ du registre, outil build), sinon le depot tranche (operation_git_en_cours).
     """
     try:
         with SANS_PROXY.open(f"http://127.0.0.1:{int(port)}{route}", timeout=2) as r:
             return bool(json.loads(r.read().decode("utf-8")).get("en_cours"))
     except (OSError, ValueError, TypeError, AttributeError, http.client.HTTPException):
-        return operation_git_en_cours(git)
-
-
-def hote_autorise(handler, port):
-    """Client de ce PC : Host doit nommer la boucle locale et notre port. Autre appareil : True (jeton)."""
-    if not acces_web.est_local(handler.client_address):
-        return True
-    hote = (handler.headers.get("Host", "") or "").strip().lower()
-    return hote in {f"127.0.0.1:{port}", f"localhost:{port}", f"[::1]:{port}"}
+        return muet_occupe or operation_git_en_cours(git)
 
 
 def ouvre_navigateur(url, popen=subprocess.Popen):
@@ -125,27 +104,30 @@ def fabrique_gestionnaire(lanceur, acces, git=None, detecte=detection.detecte, f
                 empreinte = modules.empreinte(fichier)
             except OSError:              # verrou d'un editeur, ACL, repertoire : lit() en donne le message
                 empreinte = ""
-            # Faux module de ce PC : ni mDNS ni modules.json (IPv4 sans port) ne le trouvent, sa fiche donne son port.
-            fiche = pre.lit_fiches().get(reg.par_id("faux_module").nom_acces)
-            en_plus = (f"127.0.0.1:{fiche['port']}",) if fiche else ()
-            # Cle = empreinte et hotes en plus : apres une ecriture (ou une retouche a la main) la liste relue est
+            # Faux modules de ce PC : ni mDNS ni modules.json (IPv4 sans port) ne les trouvent, leurs fiches donnent leur port
+            # et l'env de leur option --env.
+            faux = pre.faux_modules()
+            en_plus = tuple(f["hote"] for f in faux)
+            # Cle = empreinte et faux modules : apres une ecriture (ou une retouche a la main) la liste relue est
             # refusionnee ; un faux module qui demarre ou s'arrete est vu sans attendre la fin du cache.
-            if cache.get("cle") == (empreinte, en_plus) and time.monotonic() - cache["t"] < DUREE_CACHE:
+            cle = (empreinte, tuple((f["hote"], f["env"]) for f in faux))
+            if cache.get("cle") == cle and time.monotonic() - cache["t"] < DUREE_CACHE:
                 return cache["reponse"]
             try:
                 liste, erreur = modules.lit(fichier), ""
             except ValueError as e:
                 liste, erreur = [], str(e)
             try:
-                trouves = detecte(liste, hotes_en_plus=en_plus)
+                trouves = detection.rattache(detecte(liste, hotes_en_plus=en_plus), faux)
             except Exception as e:       # la detection ne doit jamais faire tomber l'annuaire
                 trouves, erreur = detection.fusionne(liste, []), erreur or f"Détection impossible : {e}"
-            cache.update(t=time.monotonic(), cle=(empreinte, en_plus),
+            cache.update(t=time.monotonic(), cle=cle,
                          reponse={"modules": trouves, "empreinte": empreinte, "erreur": erreur})
             return cache["reponse"]
 
     class Gestionnaire(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
+        timeout = serveur.DELAI_SOCKET      # un client muet ne garde pas son fil
 
         def log_message(self, *args):
             pass
@@ -164,11 +146,17 @@ def fabrique_gestionnaire(lanceur, acces, git=None, detecte=detection.detecte, f
         def _erreur(self, statut, message):
             self._json({"erreur": message}, statut)
 
+        def _refuse(self, statut, message):
+            """Refus d'un POST avant son corps : reponse, puis corps borne vide (sinon la fermeture envoie un RST qui efface la reponse)."""
+            self.close_connection = True
+            self._erreur(statut, message)
+            serveur.jette(self.rfile, min(serveur.longueur_corps(self.headers, TAILLE_MAX), 4 * TAILLE_MAX))
+
         def _controle(self):
             """acces.controle, puis le Host d'un client local (DNS rebinding). False : reponse envoyee."""
             if not acces.controle(self):
                 return False
-            if not hote_autorise(self, acces.port):
+            if not acces_web.hote_autorise(self, acces.port):
                 self.close_connection = True
                 self._erreur(403, "Hote refuse")
                 return False
@@ -210,19 +198,15 @@ def fabrique_gestionnaire(lanceur, acces, git=None, detecte=detection.detecte, f
             if not self._controle():
                 return
             if self.headers.get("X-Annuaire") != "1" or not acces.origine_autorisee(self):
-                self.close_connection = True
-                return self._erreur(403, "Refuse")
+                return self._refuse(403, "Refuse")
             chemin = urlsplit(self.path).path
             if chemin not in ("/lance", "/arrete", "/modules/apercu", "/modules/ecrit"):
-                self.close_connection = True         # corps non lu : il serait pris pour la requete suivante
-                return self._erreur(404, "introuvable")
-            try:
-                longueur = int(self.headers.get("Content-Length", ""))
-            except ValueError:
-                longueur = -1
+                return self._refuse(404, "introuvable")
+            # absent : -1 (400), pas le 0 de longueur_corps
+            longueur = serveur.longueur_corps(self.headers, TAILLE_MAX) if "Content-Length" in self.headers else -1
             # Ecart assume avec Tasmota : read(-1) lirait jusqu'a la fin de connexion (fil bloque), d'ou le refus.
             if not 0 <= longueur <= TAILLE_MAX:
-                self.close_connection = True         # corps non lu : la connexion ne doit pas resservir
+                self.close_connection = True         # corps non lu, sans l'attendre (banc de robustesse) : la connexion ne doit pas resservir
                 if longueur > TAILLE_MAX:
                     return self._erreur(413, f"Corps trop grand (plus de {TAILLE_MAX} octets)")
                 return self._erreur(400, "Content-Length absent ou invalide")
@@ -300,8 +284,8 @@ def fabrique_gestionnaire(lanceur, acces, git=None, detecte=detection.detecte, f
             if not etat["peut_arreter"]:
                 return self._erreur(409, f"{outil.nom} n'a pas ete lance par l'annuaire : "
                                          "l'arreter depuis son terminal")
-            if outil.route_occupe and route_occupee(etat["port"], outil.route_occupe, git):
-                return self._erreur(409, MSG_OCCUPE.get(outil.id, MSG_SYNCHRO))
+            if outil.route_occupe and route_occupee(etat["port"], outil.route_occupe, git, outil.muet_occupe):
+                return self._erreur(409, MSG_OCCUPE.get(outil.id) or outil.arret_refuse or MSG_SYNCHRO)
             connu = lanceur.lances.get(outil.id)
             fiche = pre.lit_fiches().get(outil.nom_acces)
             pid = connu["pid"] if connu else (fiche or {}).get("pid")
@@ -326,7 +310,7 @@ def annuaire_deja_actif(port):
 
 def principal():
     options = argparse.ArgumentParser(description="Annuaire des outils WLED : lance et arrete les outils, liste les modules.")
-    options.add_argument("--http", type=int, default=PORT_DEFAUT, help=f"port de la page (defaut {PORT_DEFAUT})")
+    options.add_argument("--http", type=serveur.port_valide, default=PORT_DEFAUT, help=f"port de la page (defaut {PORT_DEFAUT})")
     acces_web.ajoute_options(options)
     args = options.parse_args()
 
@@ -335,7 +319,7 @@ def principal():
     lanceur.jeton = acces.jeton          # transmis aux outils lances (acces_web.VAR_JETON)
     rattache_au_job()                    # la mort de l'annuaire, meme brutale, tue les outils lances dans le job
     try:
-        serveur = Serveur((acces.hote, args.http), fabrique_gestionnaire(lanceur, acces))
+        srv = serveur.cree(acces.hote, args.http, fabrique_gestionnaire(lanceur, acces))
     except OSError:
         if annuaire_deja_actif(args.http):
             # Deja demarre (tache VS Code) : sans --sans-navigateur (lancement a la main), on ouvre sa page
@@ -353,11 +337,11 @@ def principal():
         ouvre_navigateur(acces.lien_local())
     print("Ctrl+C pour arreter (les outils lances par l'annuaire s'arretent avec lui).", flush=True)
     try:
-        serveur.serve_forever()
+        srv.serve_forever()
     except KeyboardInterrupt:
         pass
     finally:
-        serveur.server_close()
+        srv.server_close()
     return 0
 
 

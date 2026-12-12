@@ -65,15 +65,34 @@ def port_repond(port, delai=0.3):
 
 
 def lit_fiches():
-    """Fiches valides et vivantes, par nom ; supprime celles dont le PID est mort."""
+    """Fiches valides et vivantes, par nom (la premiere par ordre des noms de fichier, <port>.json) ; supprime celles dont le PID est mort."""
     fiches = {}
-    dossier = acces_web.dossier_presence()
+    for fiche in _fiches():
+        fiches.setdefault(fiche["nom"], fiche)
+    return fiches
+
+
+def faux_modules():
+    """[{hote, env}] des faux modules lances sur ce PC (toutes leurs fiches, pas seulement la premiere) : ni mDNS ni
+    modules.json (IPv4 sans port) ne les trouvent ; `env` vient de l'option --env du faux module ("" sans elle)."""
+    nom = reg.par_id("faux_module").nom_acces
+    return [{"hote": f"127.0.0.1:{f['port']}", "env": f["env"] if isinstance(f.get("env"), str) else ""}
+            for f in _fiches() if f["nom"] == nom]
+
+
+def _fiches():
+    """Fiches valides au PID vivant, par ordre de nom de fichier ; supprime celles dont le PID est mort."""
+    fiches = []
+    try:
+        dossier = acces_web.dossier_presence()
+    except OSError:                      # dossier impossible a creer (un fichier a sa place, ACL) : aucune fiche
+        return fiches
     for chemin in sorted(dossier.glob("*.json")):
         try:
             with open(chemin, encoding="utf-8") as f:
                 fiche = json.load(f)
             nom, port, pid = fiche["nom"], int(fiche["port"]), int(fiche["pid"])
-        except (OSError, ValueError, KeyError, TypeError):
+        except (OSError, ValueError, KeyError, TypeError, OverflowError):    # OverflowError : "port": Infinity
             continue
         if not isinstance(nom, str):
             continue
@@ -84,7 +103,7 @@ def lit_fiches():
                 pass
             continue
         fiche["port"] = port
-        fiches.setdefault(nom, fiche)
+        fiches.append(fiche)
     return fiches
 
 

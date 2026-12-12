@@ -1,5 +1,6 @@
 """Banc de robustesse du serveur de l'annuaire WLED : modules.json inaccessible, Content-Length invalide, POST vers un
-chemin inconnu, faux module de ce PC dans le bloc Modules.
+chemin inconnu, faux module de ce PC dans le bloc Modules, fiches de presence invalides (port infini, PID mort, dossier
+impossible a creer).
 
 Lancement depuis la racine du depot : python -m outils_wled.tests.test_annuaire_robustesse ; code de sortie 0 = vert.
 Reprend le banc de test_annuaire_serveur (son import pose OUTILS_WLED_DOSSIER sur un dossier temporaire, efface a la fin).
@@ -15,7 +16,7 @@ from http.server import ThreadingHTTPServer
 from pathlib import Path
 
 from outils_wled.tests.test_annuaire_serveur import (AJOUT, DOSSIER, ECHECS, Banc, FauxDetecte, appel, ecrit_fiche,
-                                                     verifie, vide_presence)
+                                                     pid_mort, port_libre, verifie, vide_presence)
 from outils_wled.commun import acces_web, detection
 from outils_wled.outils.faux_module import faux_module
 
@@ -87,6 +88,8 @@ def section_content_length():
         for chemin in ("/modules/ecrit", "/modules/apercu", "/lance", "/arrete"):
             verifie(brut(banc.port, chemin, "-1"), "400", f"{chemin}, Content-Length -1 -> 400 sans lire le corps")
         verifie(brut(banc.port, "/lance", "abc"), "400", "Content-Length non entier -> 400")
+        for libelle, longueur in (("signe (+2)", "+2"), ("avec un souligne (0_2)", "0_2")):
+            verifie(brut(banc.port, "/lance", longueur), "400", f"Content-Length {libelle} -> 400 (chiffres ASCII seulement, serveur.longueur_corps)")
         verifie(brut(banc.port, "/lance", None, b""), "400", "Content-Length absent -> 400")
         verifie(brut(banc.port, "/modules/ecrit", str(64 * 1024 + 1), b""), "413", "Content-Length > 64 Ko -> 413, corps non attendu")
         verifie(brut(banc.port, "/lance", "2"), "404", "TEMOIN Content-Length juste : corps lu, id inconnu -> 404")
@@ -105,6 +108,8 @@ def section_faux_module():
     # vraie detection sans mDNS : aucun paquet sur le reseau reel
     detecte = functools.partial(detection.detecte, delai=0.1, cherche=lambda d: [])
     banc = Banc(detecte=detecte, fichier_modules=Path(DOSSIER) / "absent.json")
+    garde = detection.DELAI_INFO
+    detection.DELAI_INFO = 5          # poste charge : la reponse du faux module ne doit pas etre ecartee a l'echeance du tour
     try:
         s, j = banc.get("/modules")
         verifie((s, j["modules"]), (200, []), "TEMOIN sans fiche du faux module : aucun module")
@@ -114,16 +119,99 @@ def section_faux_module():
                 [("Faux WLED", False, True, f"127.0.0.1:{port}")],
                 "fiche du faux module : inconnu, en ligne, 127.0.0.1:<port>, sans attendre la fin du cache")
     finally:
+        detection.DELAI_INFO = garde
         banc.ferme()
         faux.shutdown()
         faux.server_close()
         vide_presence()
 
 
+def section_fiche_port_infini():
+    """Fiche {"port": Infinity} (JSON l'accepte) : int() leve OverflowError ; /modules repond, sans hote en plus."""
+    print("== fiche de presence au port infini ==")
+    detecte = FauxDetecte()
+    banc = Banc(detecte=detecte, fichier_modules=Path(DOSSIER) / "absent.json")
+    try:
+        ecrit_fiche(float("inf"), os.getpid())               # apres Banc() : son vide_presence() l'effacerait
+        s, j = banc.get("/modules")
+        verifie((s, [m["nom"] for m in (j or {}).get("modules", [])], detecte.hotes), (200, ["WLED-Faux"], [()]),
+                "GET /modules : 200, modules detectes, aucun hote en plus")
+        port = port_libre()
+        ecrit_fiche(port, os.getpid())
+        banc.get("/modules")
+        verifie(detecte.hotes[-1], (f"127.0.0.1:{port}",), "TEMOIN fiche valide : son hote est ajoute")
+    finally:
+        banc.ferme()
+        vide_presence()
+
+
+def section_fiche_pid_mort():
+    print("== fiche de presence au PID mort ==")
+    detecte = FauxDetecte()
+    banc = Banc(detecte=detecte, fichier_modules=Path(DOSSIER) / "absent.json")
+    try:
+        port = port_libre()
+        ecrit_fiche(port, pid_mort())
+        s, _ = banc.get("/modules")
+        verifie((s, detecte.hotes, (acces_web.dossier_presence() / f"{port}.json").exists()), (200, [()], False),
+                "PID mort : aucun hote en plus, fiche supprimee")
+    finally:
+        banc.ferme()
+        vide_presence()
+
+
+def section_faux_modules_rattaches():
+    """Deux faux modules lances (deux fiches) : les deux sont interroges ; celui lance avec --env est rattache a cet env."""
+    print("== faux modules rattaches a un env ==")
+    hotes = []
+
+    def detecte(liste, delai=2.0, hotes_en_plus=()):
+        hotes.append(tuple(sorted(hotes_en_plus)))
+        return detection.fusionne(liste, [{"name": f"Faux {h}", "mac": f"0a0b0c0d{h[-4:].zfill(4)}", "ver": "0", "hote": h}
+                                          for h in hotes_en_plus])
+    banc = Banc(detecte=detecte, fichier_modules=Path(DOSSIER) / "absent.json")
+    try:
+        p1, p2 = port_libre(), port_libre()
+        ecrit_fiche(p1, os.getpid(), env="wled-s3-N16R8")
+        ecrit_fiche(p2, os.getpid())
+        s, j = banc.get("/modules")
+        verifie(hotes[-1], tuple(sorted((f"127.0.0.1:{p1}", f"127.0.0.1:{p2}"))), "deux faux modules lances : les deux sont interroges")
+        vu = sorted((m["hote"], m["env"]) for m in (j or {}).get("modules", []))
+        verifie((s, vu), (200, sorted([(f"127.0.0.1:{p1}", "wled-s3-N16R8"), (f"127.0.0.1:{p2}", "")])),
+                "GET /modules : le faux module lance avec --env porte cet env, l'autre aucun")
+    finally:
+        banc.ferme()
+        vide_presence()
+
+
+def section_dossier_presence_impossible():
+    """Un fichier a la place du dossier presence : mkdir leve FileExistsError (OSError) dans lit_fiches (/modules, /etat)."""
+    print("== dossier de presence impossible a creer ==")
+    detecte = FauxDetecte()
+    banc = Banc(detecte=detecte, fichier_modules=Path(DOSSIER) / "absent.json")
+    presence = acces_web.dossier_presence()
+    try:
+        shutil.rmtree(presence)
+        presence.write_text("pas un dossier", encoding="utf-8")
+        s, j = banc.get("/modules")
+        verifie((s, [m["nom"] for m in (j or {}).get("modules", [])], detecte.hotes), (200, ["WLED-Faux"], [()]),
+                "GET /modules : 200, modules detectes, aucun hote en plus")
+        s, j = banc.get("/etat")            # etat_outils lit aussi les fiches (POST /arrete passe par la meme lecture)
+        verifie((s, [(o["id"], o["etat"]) for o in (j or {}).get("outils", [])]), (200, [("faux_module", "arrete"), ("build", "arrete")]),
+                "GET /etat : 200, outils a l'etat arrete")
+        verifie(banc.get("/registre")[0], 200, "TEMOIN le serveur repond toujours")
+    finally:
+        if presence.is_file():
+            presence.unlink()
+        presence.mkdir(exist_ok=True)
+        banc.ferme()
+
+
 def principal():
     try:
         for section in (section_modules_inaccessible, section_content_length, section_post_inconnu,
-                        section_faux_module):
+                        section_faux_module, section_fiche_port_infini, section_fiche_pid_mort,
+                        section_faux_modules_rattaches, section_dossier_presence_impossible):
             try:
                 section()
             except Exception as e:          # une section cassee ne doit pas empecher le nettoyage

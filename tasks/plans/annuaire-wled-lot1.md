@@ -2,9 +2,9 @@
 chantier: annuaire-wled-lot1
 titre: Annuaire WLED, lot 1 (socle, modules, détection)
 objectif: Annuaire d'outils WLED sur le port 7810, lancé par VS Code, avec les modules listés et détectés, et un faux module pour les essais
-statut: actif
+statut: clos
 cree: 2026-12-07
-maj: 2026-12-08
+maj: 2026-12-09
 famille: outils
 spec: 2026-12-07-annuaire-outils-wled-design.md
 source: docs/superpowers/plans/2026-12-07-annuaire-wled-lot1-socle.md
@@ -15,6 +15,13 @@ source: docs/superpowers/plans/2026-12-07-annuaire-wled-lot1-socle.md
 Plan détaillé (interfaces, tests, valeurs) : `docs/superpowers/plans/2026-12-07-annuaire-wled-lot1-socle.md`.
 Une action ici = une tâche là-bas. Document de conception approuvé le 2026-12-07. Ports 7810 à 7813 et 7819 (7700 est
 pris par l'outil de build Tasmota). Lots 2 à 5 : un plan suivi chacun, créé à la fin du lot précédent.
+
+Intégration (2026-12-09) : la branche `annuaire-wled-lot1` est fusionnée dans `main` en un seul commit squash,
+`b049d5e8` (pour retirer de l'historique une adresse réelle recopiée des tests Tasmota), puis supprimée. Les hash
+cités dans les preuves ci-dessous sont ceux de la branche : leur contenu est entièrement dans `b049d5e8`. Corrections
+de la relecture finale : `2948c0fa` (faux module visible dans le bloc Modules) et `ae76370d` (test_detection stable,
+adresses de documentation, finitions), eux aussi dans `b049d5e8`. Rapports `task-N-*` : supprimés avec l'espace de
+travail `.superpowers/` après la relecture finale.
 
 ## A1 — Paquet et contrôle d'accès commun
 - [x] Test `test_acces_web` porté, section isolation de Tasmota ajoutée — preuve : commit 564e4e78, outils_wled/tests/test_acces_web.py
@@ -62,9 +69,23 @@ pris par l'outil de build Tasmota). Lots 2 à 5 : un plan suivi chacun, créé �
 - [x] Tâche VS Code `runOn: folderOpen` — preuve : 7e045a6a, tâche identique au JSON du brief (relecture : JSON valide, autres tâches intactes)
 - [x] `.gitignore` (sauvegardes, wasm, cfg.json, wsec.json) — preuve : 7e045a6a, 4 motifs avec commentaire fork fdaubercy
 - [x] `test_tout` vert — preuve : test_tout VERT 10/10 code 0 (task-8-green.txt) ; un passage ROUGE intermittent (test_detection, test_annuaire_lanceur sous charge) porté à la relecture finale
-- [ ] Recette : ouverture du dossier, seconde fenêtre, annuaire Tasmota en parallèle
+- [x] Recette : ouverture du dossier, seconde fenêtre, annuaire Tasmota en parallèle — preuve : 2026-12-09 19:56 : redémarrage de VS Code, annuaire lancé par Code.exe (python -u -m outils_wled.annuaire.annuaire_outils), page ouverte seule (utilisateur), une seule instance et une seule fiche 7810.json, annuaire Tasmota 7600 en même temps (les deux répondent 200) ; seconde instance testée en tâche 8 (rend la main sans prendre le port)
 - [x] Section « Annuaire des outils » dans `VIGILANCES_BUILD.md` — preuve : 7e045a6a, outils_docs/environnement/VIGILANCES_BUILD.md, relu contre le code
 - [x] Commit — preuve : 7e045a6a feat(outils): lancement de l'annuaire WLED a l'ouverture du dossier
 
 ## Améliorations restantes
 - [ ] [projet] Plans suivis des lots 2 à 5 (build, partitions, contrôle, moteur WASM et configurateur)
+
+## Bilan
+- Ce qui a marché : exécution par un agent par tâche avec relecture après chacune ; les relectures ont attrapé deux
+  défauts réels (relecture des modules perdue après écriture, `Content-Length` négatif) et la relecture finale un
+  troisième (faux module jamais visible dans le bloc Modules). Recette VS Code réussie du premier coup.
+- Ce qui a raté : une adresse réelle du réseau recopiée des tests Tasmota s'est retrouvée dans deux commits de la
+  branche (rattrapé par la fusion squash) ; un jugement « critère atteint par un essai hors dépôt » s'est révélé faux ;
+  la liste des remarques mineures a été supprimée avec l'espace de travail `.superpowers/` (reprise de mémoire dans le
+  lot 2) ; `test_detection` était instable sous charge.
+- Règle retenue : en portant des tests d'un autre dépôt, remplacer toute adresse IP ou MAC par une plage de
+  documentation (192.0.2.x) avant le premier commit ; recopier les remarques reportées dans le plan suivi avant de
+  supprimer un espace de travail.
+- Cases ouvertes : « Plans suivis des lots 2 à 5 » reportée : le lot 2 a son plan (`annuaire-wled-lot2`), les lots 3
+  à 5 seront créés à la fin du lot précédent.

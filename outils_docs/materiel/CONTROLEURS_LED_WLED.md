@@ -166,7 +166,10 @@ modification de ce fichier de l'amont). Flash : `npm ci` une fois, puis `pio run
 |---|---|---|
 | `wled-s3-N16R8` | `esp32s3dev_16MB_opi`, COM11 | `WLED_CARTE_S3_N16R8` : micro désactivé, son par le réseau |
 | `wled-waveshare-s3-rs485` | `esp32s3dev_16MB_opi` | `DATA_PINS 2,16`, `BTNPIN 0`, `SR_DMTYPE 254` (son reçu par le réseau), `I2S_SDPIN/WSPIN/CKPIN -1` |
-| `wled-slwf03` | `esp32dev` (4 Mo) | `DATA_PINS 16`, `BTNPIN 26`, `BTNTYPE 3` (actif haut), `IRPIN 4`, `IRTYPE 1` (télécommande 24 touches supposée) |
+| `wled-esp32-cuisine` | `esp32dev` (4 Mo) | `WLED_CARTE_ESP32_CUISINE`, relevé le 2026-12-09 sur le module en service (WLED 0.13.0-b6, 192.168.0.11, mDNS `wled-cuisine`) : `DATA_PINS 2`, `PIXEL_COUNTS 42`, `RLYPIN 12`, bouton GPIO0 et pas d'IR (défauts), `SERVERNAME`, `MDNS_NAME` |
+| `wled-esp32-tv` | `esp32dev` (4 Mo) | `WLED_CARTE_ESP32_TV`, module actuel de l'Ambilight TV (avant la carte Waveshare), relevé le 2026-12-12 sur le module en service (WLED 0.13.0-b6, 192.168.0.7, mDNS `wled-tv`) : `DATA_PINS 2`, `PIXEL_COUNTS 204`, `BTNPIN -1`, `ABL_MILLIAMPS_DEFAULT 0`, `SERVERNAME`, `MDNS_NAME`. Table de partitions Arduino par défaut sur le module (app 1,25 Mo) : premier flash par câble |
+
+Renommage du 2026-12-09 : l'env `wled-slwf03` est devenu `wled-esp32-cuisine` ; le module de la cuisine est un ESP32 classique, pas une SLWF-03. Brochage de la SLWF-03, si une carte est achetée : section 4 (FAQ SMLIGHT : LED 16, bouton 26 actif haut, IR 4).
 
 Équivalent WLED de l'`autoexec.bat` de Tasmota : il n'y en a pas d'exact.
 - Les `-D` de broches (`DATA_PINS`, `BTNPIN`, `IRPIN`, `I2S_*`…) ne servent qu'au premier démarrage, tant que
@@ -193,7 +196,7 @@ Vigilances :
   |---|---|---|---|
   | `wled-s3-N16R8` | 15,0 % | 1 276 591 o / 3 Mo (40,6 %) | 1 277 136 o |
   | `wled-waveshare-s3-rs485` | 15,0 % | 1 276 631 o / 3 Mo (40,6 %) | 1 277 168 o |
-  | `wled-slwf03` | 26,2 % | 1 334 963 o / 1,5 Mo (84,9 %) | 1 335 504 o |
+  | `wled-slwf03` (devenu `wled-esp32-cuisine`) | 26,2 % | 1 334 963 o / 1,5 Mo (84,9 %) | 1 335 504 o |
 
 ## Sources
 

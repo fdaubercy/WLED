@@ -84,7 +84,7 @@ démarre l'annuaire et ouvre la page. VS Code ne lance une tâche automatique qu
 ouvre seulement sa page.
 
 Ports : annuaire 7810, configurateur 7811, contrôle 7812, build 7813, faux module 7819 (module WLED simulé, utilisé
-par les tests). Seuls l'annuaire et le faux module existent après le lot 1. L'annuaire Tasmota occupe le 7600 : les
+par les tests). Après le lot 2 existent l'annuaire, l'outil de build et le faux module. L'annuaire Tasmota occupe le 7600 : les
 deux annuaires tournent en même temps, chacun avec ses données et son jeton.
 
 Données : `%LOCALAPPDATA%\outils_wled`, hors du dépôt. On y trouve les fiches de présence (`presence/`), les icônes
@@ -100,3 +100,39 @@ privé de la maison.
 
 Tests, depuis la racine : `-m outils_wled.tests.test_tout` lance chaque `test_*.py` du dossier l'un après l'autre
 (plusieurs minutes) et finit par `VERT` ou `ROUGE : n echec(s)`. Un seul banc : `-m outils_wled.tests.<nom>`.
+
+## Outil « Build et téléversement » (port 7813)
+
+Tuile « Build et téléversement » de l'annuaire, ou à la main depuis PowerShell, à la racine du dépôt :
+
+```powershell
+& "$env:USERPROFILE\.platformio\penv\Scripts\python.exe" -u -m outils_wled.outils.build.build_web
+```
+
+Mêmes options que l'annuaire (`--http`, `--local`, `--sans-navigateur`). L'annuaire refuse d'arrêter l'outil tant
+qu'une série tourne : l'arrêter depuis la page de l'outil.
+
+- Lancement : l'outil lance lui-même `pio` (le `pio.exe` du penv), sans `MSYSTEM` dans l'environnement, donc sans le
+  piège de Git Bash décrit plus haut. Un lancement interroge d'abord les builds en cours sur le poste (requête Windows
+  de 50 s environ) : le bouton reste grisé sur « vérification en cours… » pendant ce temps, c'est normal.
+- Ordre par env : compiler, sauvegarder `cfg.json` et `presets.json` du module (s'il répond), téléverser, vérifier
+  (module redémarré, `uptime` reparti de zéro, `release` égale à celle du binaire). Un échec arrête l'env, les suivants
+  continuent.
+- PIN du module : saisi dans la page pour un lancement ou une restauration, vidé ensuite, jamais écrit dans un
+  fichier, un journal, `derniers.json` ni le navigateur. Le module le redemande après chaque redémarrage.
+- Premier flash d'une carte neuve : par câble. Le firmware d'usine peut porter un autre nom de release, que le module
+  refuse par le réseau ; la page propose alors « Forcer malgré la release », après confirmation.
+- « Effacer puis téléverser » (câble seulement) efface toute la flash : le module perd ses réglages et son Wi-Fi, sauf
+  identifiants compilés (`wled00/my_config_secrets.h`). Il n'est pas vérifié après l'envoi.
+- Arrêt immédiat : le `pio` en cours est tué. Par câble, une carte peut rester à moitié flashée (la reflasher par
+  câble) ; par le réseau, l'état du module n'est pas garanti : contrôler sa release.
+- Sauvegardes : `outils_wled/sauvegardes/<env>/<AAAAMMJJ-HHMMSS>_<origine>_cfg.json` et `_presets.json` (origines
+  `manuelle`, `avant-flash`, `avant-restauration`). Les mots de passe et le PIN ne sont pas dans `cfg.json` : une
+  restauration ne les rétablit pas.
+- Journaux de chaque `pio` lancé : dossier `build/journaux/` des données de l'outil (`%LOCALAPPDATA%\outils_wled`).
+- Essais sans matériel : le faux module (port 7819) simule un module WLED protégé ou non par un PIN ; les bancs
+  `test_build_*` utilisent aussi un faux `pio` (`outils_wled/tests/faux_pio.py`). Un faux module de plus se lance à la
+  main, à la racine du dépôt, par exemple pour simuler un refus de release et un PIN :
+  `-m outils_wled.outils.faux_module.faux_module --http 7820 --release ESP32 --pin 1234 --env wled-s3-N16R8 --mac 0a0b0c0d0e20`.
+  `--env` le rattache à cet env : l'annuaire le montre comme un module de l'env et l'outil de build remplit son
+  adresse. Donner une `--mac` différente à chaque faux module : deux modules de même MAC n'en font qu'un.

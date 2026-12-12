@@ -43,10 +43,13 @@ def main():
         verifie((reel.name, reel.parent.name), ("modules.json", "outils_wled"), "chemin_defaut : outils_wled/modules.json")
         liste = modules.lit(reel)
         verifie([(m["nom"], m["env"], m["projet"]) for m in liste],
-                [("LEDs de Cuisine", "wled-slwf03", "leds-cuisine"),
-                 ("Ambilight TV", "wled-waveshare-s3-rs485", "ambilight-tv"),
+                [("LEDs de Cuisine", "wled-esp32-cuisine", "leds-cuisine"),
+                 ("Ambilight TV", "wled-esp32-tv", "ambilight-tv"),
                  ("Ambilight Meuble TV", "wled-s3-N16R8", "ambilight-meuble-tv")], "modules.json : les trois modules, dans l'ordre")
-        verifie([(m["mdns"], m["ip"], m["mac"]) for m in liste], [("", "", "")] * 3, "modules.json : mdns, ip, mac vides")
+        # adresses des modules en service non recopiees ici : seule leur presence est verifiee
+        verifie([(m["mdns"], bool(m["ip"]), bool(m["mac"])) for m in liste],
+                [("wled-cuisine", True, True), ("wled-tv", True, True), ("", False, False)],
+                "modules.json : cuisine et Ambilight TV relevés sur les modules, Meuble TV vide")
         # octet pour octet : outils_wled/.gitattributes garde ce fichier en LF meme avec core.autocrlf
         verifie(modules.texte(liste).encode("utf-8"), reel.read_bytes(), "lit puis texte rend le fichier octet pour octet")
         verifie(modules.texte(liste).endswith("]\n"), True, "texte : saut de ligne final")

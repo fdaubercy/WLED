@@ -146,6 +146,12 @@ def cas_presence():
         acces_web.Acces(7997, True, "y").annonce(False)
         verifie((lit_fiche(dossier, 7997) or {}).get("lance_par"), "annuaire", "lance_par depuis l'environnement")
         os.environ.pop("OUTILS_WLED_LANCE_PAR")
+        b = acces_web.Acces(7994, True, "w")
+        b.presence_en_plus = {"nom": "intrus", "port": 1, "pid": 2, "env": "wled-x"}
+        b.annonce(False)
+        f = lit_fiche(dossier, 7994) or {}
+        verifie((f.get("nom"), f.get("port"), f.get("pid"), f.get("env")), ("w", 7994, os.getpid(), "wled-x"),
+                "presence_en_plus : ses cles s'ajoutent sans ecraser nom, port ni pid")
 
         a.efface_presence()
         verifie(lit_fiche(dossier, 7999), None, "efface_presence : fiche supprimee")

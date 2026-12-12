@@ -1,442 +1,489 @@
-# Graph Report - WLED  (2026-12-09)
+# Graph Report - WLED  (2026-12-12)
 
 ## Corpus Check
-- 23 files · ~625,384 words
+- 520 files · ~668,674 words
 - Verdict: corpus is large enough that graph structure adds value.
+- Unclassified: 104 file(s) not represented in the graph (top: .htm 29, .csv 14, (none) 13)
 
 ## Summary
-- 9648 nodes · 16959 edges · 457 communities (387 shown, 70 thin omitted)
-- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 2240 edges (avg confidence: 0.85)
+- 10405 nodes · 18953 edges · 498 communities (416 shown, 82 thin omitted)
+- Extraction: 87% EXTRACTED · 13% INFERRED · 0% AMBIGUOUS · INFERRED: 2421 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
+## Graph Freshness
+- Built from commit: `914de1e5`
+- Run `git rev-parse HEAD` and compare to check if the graph is stale.
+- Run `graphify update .` after code changes (no API cost).
+
 ## Community Hubs (Navigation)
+- Segment et donnees FX
 - ArduinoJson noyau
-- ArduinoJson variantes
+- AsyncWebServerRequest
+- CollectionData
+- FORCE_INLINE
 - ArduinoJson tableaux
 - Effets FX classiques
-- Usermod BME68X
-- BusHub75Matrix
-- EspalexaDevice
-- Gestion des segments WS2812FX
-- Segment et donnees FX
-- principal
-- ArduinoJson comparaisons
 - ArduinoJson chaines
-- Systeme de particules 1D
-- Usermod Animartrix
-- ArduinoJson iterateurs
-- Bus DMA ESP8266
-- Bus parallele pixels
-- hooks/reprise_limite.py
-- test_annuaire_lanceur.py
+- BME68X_v2/BME68X_v2.cpp
+- fabrique_gestionnaire
+- VariantSlot
 - Classe Bus
-- ADC et efuse util
-- modules.py
-- AsyncWebServerRequest
-- Effets particules et aleatoire
-- test_annuaire_serveur.py
-- Changelog WLED
-- ShtUsermod
-- En-tetes ADC et DMA
-- Usermod QuinLED An-Penta
-- bus_wrapper.h
-- wled00/bus_config.h
-- seven_segment_display_reloaded/seven_segment_displ
-- Pilotes de bus LED
-- Capteur BME680 doc
-- delay
-- PARLIO et I2S
-- Usermod afficheur 4 lignes
-- externe
+- os
+- BusHub75Matrix
+- faux_module_routes.py
+- ArduinoJson comparaisons
+- test_build_http.py
 - MemoryPool
-- Boutons, telecommande, LED
-- Gestionnaire de polices
+- adaptString
+- Systeme de particules 1D
+- BusHub75Matrix
+- AsyncWebServerRequest
+- FXparticleSystem.cpp
+- workflows/build.yml
+- re
+- ArduinoJson iterateurs
+- BME280_v2/BME280_v2.cpp
 - Usermod batterie
-- Usermod escalier anime
+- fastled_slim.h
+- handleSettingsSet
+- Capteur BME680 doc
+- ShtUsermod
+- delay
+- .c_str
+- Waveshare ESP32-S3-RS485-WLED (SKU 35580)
+- UsermodSSDR
+- EspalexaDevice
+- test_annuaire_lanceur.py
+- Effets particules et aleatoire
+- externe
+- Battery/Battery.cpp
 - seven_segment_display/seven_segment_display.cpp
+- principal
+- bus_wrapper.h
 - UI index.js
 - Selecteur couleur iro.js
-- test_detection.py
+- seven_segment_display_reloaded/seven_segment_displ
 - Usermod MPU6050
-- BasicJsonDocument
 - WLEDpixelBus/WLEDpixelBus_ParallelSpi.h
-- CCT des segments
-- workflows/build.yml
-- PIR_sensor_switch/PIR_sensor_switch.cpp
-- WLEDpixelBus/RmtHiDriver.cpp
-- WLEDpixelBus/WLEDpixelBus_I2S.h
-- Usermod encodeur rotatif
-- wled00/FXparticleSystem.h
-- Analog_Clock/Analog_Clock.cpp
-- workflows/usermods.yml
-- boblight/boblight.cpp
-- CRGB
-- rgb-rotary-encoder/rgb-rotary-encoder.cpp
-- pio-scripts/load_usermods.py
-- ArduinoJson tableaux
-- BME280_v2/BME280_v2.cpp
-- getAudioData
-- PWM_fan/PWM_fan.cpp
-- rgb-rotary-encoder/readme.md
-- wled00/bus_manager.h
-- icons-ui/demo.html
-- extractModeName
-- MAX17048_v2/MAX17048_v2.cpp
-- wled.cpp
-- multi_relay/multi_relay.cpp
-- WLEDpixelBus/WLEDpixelBus.h
-- wled00/FX.cpp
-- ntp.cpp
-- audioreactive_v1/readme.md
-- data/index.js
-- acces_web.py
-- WLEDpixelBus/WLEDpixelBus_RMT.h
 - ArduinoJson iterateurs
-- test_mdns.py
+- AsyncCallbackJsonWebHandler
+- ArduinoJson iterateurs
+- CRGB
+- Pilotes de bus LED
+- stateUpdated
+- BME280_v2/BME280_v2.cpp
+- RmtHiDriver.cpp
+- with
+- WLEDpixelBus/WLEDpixelBus_I2S.h
+- INA226_v2/INA226_v2.cpp
+- PIR_sensor_switch/PIR_sensor_switch.cpp
+- CollectionData
+- ADC et efuse util
+- Analog_Clock/Analog_Clock.cpp
+- PixelBus
+- rgb-rotary-encoder/rgb-rotary-encoder.cpp
+- Agents et commande de commit
 - wled00/FX.h
-- wled00/pin_manager.h
-- delay
-- HTTP pull et SHA1
-- assets/battery_info_screen.png
+- PWM_fan/PWM_fan.cpp
+- CRGB
+- UsermodBME280
+- icons-ui/demo.html
+- PWMFanUsermod
+- Temperature/UsermodTemperature.h
+- ntp.cpp
+- Police d'icones wled122 (26 glyphes)
+- MAX17048_v2/MAX17048_v2.cpp
 - user_fx/user_fx.cpp
+- data/index.js
+- WLEDpixelBus/WLEDpixelBus.h
+- ArduinoJson iterateurs
+- Bus parallele pixels
+- audioreactive_v1/readme.md
+- WLEDpixelBus/WLEDpixelBus_RMT.h
+- wled.cpp
+- Community 95
+- wled00/pin_manager.h
+- usermod_rotary_brightness_color/usermod_rotary_bri
 - wled00/FX.cpp
-- ADS1115_v2/ADS1115_v2.cpp
-- workflows/nightly.yml
+- HTTP pull et SHA1
+- test_faux_module.py
 - WLEDpixelBus/WLEDpixelBus_SPI.h
 - LD2410_v2/LD2410_v2.cpp
+- Usermod encodeur rotatif
 - data/common.js
-- AHT10_v2/AHT10_v2.cpp
+- workflows/usermods.yml
+- ota_update.cpp
+- ADS1115_v2/ADS1115_v2.cpp
+- wled00/FX.cpp
+- BusHub75Matrix
 - wled00/fcn_declare.h
-- .coderabbit.yaml
-- EXAMPLE/usermod_v2_example.cpp
-- pwm_outputs/pwm_outputs.cpp
+- BME68X_v2.cpp
 - data/index.js
+- .setup
+- .coderabbit.yaml
+- Usermod MPU6050
+- EspalexaDevice
+- annuaire_registre.py
 - e131/ESPAsyncE131.h
-- BME68X_v2/BME68X_v2.cpp
 - wled00/dmx_input.h
 - EleksTube_IPS/TFTs.h
-- Si7021_MQTT_HA/Si7021_MQTT_HA.cpp
-- ST7789_display/ST7789_display.cpp
-- Temperature/UsermodTemperature.h
+- test_build_sauvegarde.py
 - usermod_v2_word_clock/usermod_v2_word_clock.cpp
-- fastled_slim.h
-- Annuaire des outils WLED
-- wled00/bus_manager.h
-- multi_relay/multi_relay.cpp
-- .loop
-- workflows/release.yml
-- WebSocket et JSON API
+- Systeme de particules 1D
+- AGENTS.md (consignes amont)
+- boblight/boblight.cpp
+- bus_wrapper.h
+- SN_Photoresistor/SN_Photoresistor.h
 - deep_sleep/deep_sleep.cpp
-- usermod_v2_auto_save/usermod_v2_auto_save.cpp
-- wled00/bus_config.h
-- CONTRIBUTING.md WLED Contribution Guide
-- WLEDpixelBus/WLEDpixelBus_BitBang.h
-- principal
-- INA226_v2/INA226_v2.cpp
-- timezone/ReadMe.md
-- CONTRIBUTING.md WLED Contribution Guide
-- AsyncCallbackJsonWebHandler
-- toki/Toki.h
+- sht.cpp
+- JackState
 - colors.cpp
-- assets/pcb.png
+- shutil
+- test_build_web_sauvegarde.py
+- Plan annuaire WLED lot 2 (compilation, téléversement, sauvegardes)
+- timezone/ReadMe.md
+- wled00/bus_manager.h
+- Effets FX classiques
+- timezone/Timezone.h
+- month_t
+- toki/Toki.h
+- BasicJsonDocument
 - user_fx/README.md
 - mpu6050_imu/usermod_gyro_surge.h
-- wled00/playlist.cpp
 - wled00/um_manager.cpp
-- AGENTS.md (consignes amont)
-- timezone/Timezone.h
-- workflows/pr-merge.yaml
-- Battery/UMBattery.h
-- fastled_slim.h
+- SN_Photoresistor/SN_Photoresistor.h
+- WizMoteMessageStructure
+- um_manager.cpp
+- modules.py
 - wled00/ir.cpp
 - audioreactive_v1/audio_source.h
+- handleSettingsSet
 - EleksTube_IPS/ChipSelect.h
-- sensors_to_mqtt/sensors_to_mqtt.cpp
-- usermod_v2_ping_pong_clock/usermod_v2_ping_pong_cl
-- FXparticleSystem.h
+- I2SSource
+- ChipSelect
+- wled00/improv.cpp
+- WireguardUsermod
 - Wire
-- Internal_Temperature_v2/Internal_Temperature_v2.cp
-- LDR_Dusk_Dawn_v2/LDR_Dusk_Dawn_v2.cpp
 - pixels_dice_tray/pixels_dice_tray.cpp
-- usermod_v2_klipper_percentage/usermod_v2_klipper_p
+- time_t
 - wireguard/wireguard.cpp
-- wled00/colors.cpp
 - data/index.js
-- wled_ADCmanager/wled_ADCmanager.h
-- annuaire_registre.py
-- ArduinoJson iterateurs
-- wled00/image_loader.cpp
-- workflows/stale.yml
-- usermod_v2_four_line_display_ALT/usermod_v2_four_l
-- MY9291/MY92xx.h
-- TTGO-T-Display/README.md
-- pixelforge/omggif.js
-- Contraintes du lot 1 de l'annuaire
-- wled_espnow/wled_espnow.h
-- package.json
-- UM_Data_Types
-- Cronixie/Cronixie.cpp
-- multi_relay/readme.md
-- Temperature/Temperature.cpp
+- Annuaire des outils WLED
 - wled00/bus_manager.h
-- externe
+- Systeme de particules 1D
+- wled00/FX.h
+- sht.cpp
+- attributes
+- wled_ADCmanager/wled_ADCmanager.h
+- BootloaderImageSizer
+- workflows/stale.yml
+- .loop
+- delay
+- wled00/FX.cpp
+- timezone/Timezone.h
+- strcmp_P
+- cdata.js
+- fastled_slim.h
+- Barre d'accès de l'annuaire
+- principal
+- package.json
+- Cronixie/Cronixie.cpp
+- validate_modules.py
+- Multi Relay usermod
+- Temperature.cpp
+- wled_math.cpp
+- fastled_slim.h
+- Gestion des segments WS2812FX
 - audioreactive_v1/audio_source.h
-- pixels_dice_tray/tft_menu.h
-- strncmp_P
 - Fix_unreachable_netservices_v2/usermod_Fix_unreach
-- BH1750_v2/BH1750_v2.h
-- pov_display/bmpimage.h
-- PIR_sensor_switch/PIR_sensor_switch.cpp
-- usermod_rotary_brightness_color/usermod_rotary_bri
-- usermod_v2_rotary_encoder_ui_ALT/usermod_v2_rotary
-- Segment et donnees FX
+- Usermod_BH1750
+- pixelforge/omggif.js
 - docs/securecode.instructions.md
-- IMPORTANT Rules 13 to 28
 - espalexa/Espalexa.h
+- load_usermods.py
 - Artemis_reciever/usermod.cpp
-- acces_icone.py
-- tools/cdata-test.js
-- tools/cdata.js
-- sd_card/sd_card.cpp
-- wled00/asyncDNS.h
+- AGENTS.md WLED AI Coding Agent Reference
+- .getLengthTotal
+- Usermod escalier anime
 - BME68X_v2/BME68X_v2.cpp
 - EleksTube_IPS/EleksTube_IPS.cpp
+- wled00/FX.h
 - pixels_dice_tray/tft_menu.h
-- usermod_v2_brightness_follow_sun/usermod_v2_bright
-- wled00/FX.cpp
-- ota_update.cpp
+- values_t
+- usermod_v2_rotary_encoder_ui_ALT/usermod_v2_rotary
+- fastled_slim.h
+- Effets FX classiques
+- JsonObject
+- CONTRIBUTING.md WLED Contribution Guide
+- C++ Coding Conventions
 - attributes
-- BME68X_v2/BME68X_v2.cpp
-- SN_Photoresistor/SN_Photoresistor.h
-- usermod_v2_four_line_display_ALT/usermod_v2_four_l
-- wled00/FX.cpp
-- json/ArduinoJson-v6.h
-- AsyncJsonResponse
-- Annuaire des outils WLED
-- MY9291/MY92xx.h
 - seven_segment_display_reloaded/readme.md
-- Smartnest
-- usermod_v2_RF433/usermod_v2_RF433.cpp
+- colors.cpp
+- Usermod_SN_Photoresistor
+- LegacyField
+- IteratorReader
 - word-clock-matrix/word-clock-matrix.cpp
-- pixart/pixart.js
-- serializeInfo
-- bufferPrint
-- src/core_esp8266_waveform_phase.cpp
-- Annuaire des outils WLED
-- Annuaire des outils WLED
+- SMLIGHT SLWF-03
+- IMPORTANT Rules 13 to 28
+- fastled_slim.cpp
+- CONTRIBUTING.md WLED Contribution Guide
+- pixels_dice_tray/tft_menu.h
+- multi_relay/multi_relay.cpp
+- ESPDMX.cpp
 - annuaire_wled/apercu-build.png
-- ota_update.h
-- BH1750_v2/readme.md
+- assets/bat-key-ctrl-1.jpg
+- TTGO-T-Display/usermod.cpp
+- os
+- Annuaire WLED, lot 1 (socle, modules, détection)
+- BH1750 ambient light sensor
+- test_build_serie_reseau.py
+- CRGBPalette16
 - Transition
-- time_t
-- TimeLib.h
-- PWM_fan/readme.md
+- Tâche 7 : page de l'annuaire et bloc Modules
 - Battery/readme.md
 - Fix_unreachable_netservices_v2/readme.md
+- test_detection.py
 - mpu6050_imu/readme.md
+- MY9291/MY92xx.h
+- PIR_sensor_switch/PIR_sensor_switch.cpp
 - pov_display/pov.h
-- wled00/pin_manager.cpp
+- my92xx
+- UM_Data_Types
+- JsonObject
 - CONTRIBUTING.md
-- DHT/DHT.cpp
-- BootloaderImageSizer
-- Format des plans suivis
-- LD2410_v2/readme.md
-- Battery/Battery.cpp
+- ArduinoJson comparaisons
 - assets/bat-key-ctrl-1.jpg
+- MY9291/MY92xx.h
+- time_t
+- test_detection.py
+- wled00/FX.h
 - photoresistor_sensor_mqtt_v1/README.md
-- pixels_dice_tray/tft_menu.h
+- E131Priority
 - stairway_wipe_basic/stairway_wipe_basic.cpp
-- usermod_v2_four_line_display_ALT/usermod_v2_four_l
 - usermod_v2_HttpPullLightControl/readme.md
-- RotaryEncoderUIUsermod::loop
-- wled00/improv.cpp
+- StairwayWipeUsermod
+- PIRsensorSwitch::updatePIRsensorState
+- HttpPullLightControl usermod readme
+- JackMaterial
 - pixels_dice_tray/tft_menu.h
-- Plan : page et bloc Modules
-- workflows/test.yaml
-- dmx/SparkFunDMX.h
-- annuaire_wled/apercu-annuaire.png
-- TimeLib.h
-- sensors_to_mqtt/library.json
+- test_mdns.py
+- modules.py
+- DiceStatusMenu
+- workflows/build.yml
+- usermod_rotary_brightness_color/usermod_rotary_bri
+- Format des plans suivis
 - pov_display/pov_display.cpp
-- quinled-an-penta/quinled-an-penta.cpp
+- En-tetes ADC et DMA
+- C++ Coding Conventions
 - quinled-an-penta/readme.md
 - sensors_to_mqtt/readme.md
-- usermod_v2_four_line_display_ALT/usermod_v2_four_l
-- TimeLib.h
-- wled_ADCmanager/wled_ADCmanager.cpp
-- Configuration personnelle du fork (override, cenv, my_config.h)
-- HTTP pull et SHA1
-- Annuaire WLED, lot 1 (socle, modules, détection)
+- .readFromConfig
+- test_build_web.py
+- Send sensor data to Home Assistant readme
+- EspalexaDevice
+- _overlayAnalogClock
+- playlist.cpp
+- PIRsensorSwitch::loop
+- wled00/bus_config.h
+- MenuBase
 - tools/wbf-to-header-bidirectional-fontconverter.ht
-- DHT/readme.md
-- Battery/Battery.cpp
+- Temperature usermod (DS18B20)
+- test_detection.py
 - BME68X_v2/BME68X_v2.cpp
 - BME68X_v2/README.md
-- deep_sleep/readme.md
+- pio run -e <env>
+- BusNetwork
 - images/roll_plot.png
-- Temperature/readme.md
-- user_fx/user_fx.cpp
-- VL53L0X_gestures/VL53L0X_gestures.cpp
-- wled00/FX.cpp
-- wled_math.cpp
-- FloatTraits<T, 8 /*64bits*/>
-- audioreactive_v1/audio_source.h
-- wled.cpp
-- pixels_dice_tray/tft_menu.h
-- BuzzerUsermod
-- Enclosure_with_OLED_temp_ESP07/readme.md
+- FontHeader
+- Deep Sleep usermod
+- MenuBase
+- Roll Report bar chart (roll value vs game time, colored by label)
+- serializeInfo
+- IMPORTANT Rules 13 to 28
+- FloatTraits<T, 4 /*32bits*/>
+- build_serie.Serie et build_serie.Ligne
+- Button
 - pixels_dice_tray/README.md
-- udp_name_sync/udp_name_sync.cpp
-- Boutons, telecommande, LED
+- HTTP pull et SHA1
+- quinled-an-penta/quinled-an-penta.cpp
+- RotaryEncoderUIUsermod::loop
+- pixels_dice_tray usermod (Pixels Dice on ESP32-S3)
+- FourLineDisplayUsermod::readFromConfig
 - wled00/wled.h
-- .doc_for_ai/WLED_BUILD_ENVIRONNEMENTS.md
-- Plan : détection des modules WLED
-- images/macbook-pro-space-gray-on-the-wooden-table.
-- tools/wled-tools
+- CONTRIBUTING.md WLED Contribution Guide
+- wled00/bus_manager.h
+- ChannelSettings
+- Community 291
+- BH1750_v2.cpp
+- pixels_dice_tray BLE_REQUIREMENT notice
 - BH1750_v2/BH1750_v2.h
 - pixels_dice_tray/BLE_REQUIREMENT.md
-- Wemos_D1_mini+Wemos32_mini_shield/readme.md
+- Systeme de particules 1D
+- Configurateur et simulateur (port 7811)
 - data/index.js
-- data/index.js
-- CRGBPalette16
-- wled00/pin_manager.h
 - ArduinoJson noyau
-- workflows/wled-ci.yml
+- network.cpp
+- Animated_Staircase/Animated_Staircase.cpp
+- FauxSocket
 - ADS1115_v2/library.json
-- quinled-an-penta/library.json
-- Battery/Battery.cpp
 - EleksTube_IPS/readme.md
 - PIR_sensor_switch/readme.md
 - pixels_dice_tray/tft_menu.h
-- network/Network.h
-- docs/securecode.instructions.md
-- annuaire_wled/apercu-controle.png
+- pixels_dice_tray/README.md
+- Controleurs ESP32 / ESP32-S3 pour WLED et rubans LED 5 V ou 12 V
 - images/wled_logo_akemi.png
+- Attentes pour les pull requests
 - INA226_v2.cpp
-- annuaire_wled/apercu-annuaire.png
-- BME280_v2/README.md
-- INA226_v2/INA226_v2.cpp
+- generate_roll_info.py
+- usermod_rotary_brightness_color/usermod_rotary_bri
+- platformio_wled_cenv.ini (un env par carte)
+- ChunkPrint
+- timezone/Timezone.h
 - INA226_v2/README.md
 - pixels_dice_tray/roll_info.h
-- pixels_dice_tray/tft_menu.h
 - PS_Comet/README.md
 - wled00/FX.cpp
-- wled00/FX.cpp
-- wled00/FX.cpp
-- wled00/prng.h
-- ESPDMX.cpp
-- ArduinoJson chaines
+- oscillator
+- MorseData
+- PRNG
+- ChunkPrint
+- Boutons, telecommande, LED
+- TimeLib.h
 - MAX17048_v2/library.json
 - usermod_v2_animartrix/library.json
-- BME68X_v2/library.json
+- dow_t
 - BH1750_v2/library.json
-- DHT/library.json
+- xml.cpp
 - mpu6050_imu/library.json
-- AHT10_v2/library.json
 - rgb-rotary-encoder/library.json
-- LD2410_v2/library.json
+- ota_update.h
 - Temperature/library.json
-- VL53L0X_gestures/library.json
+- my92xx_model_t
 - usermod_v2_RF433/library.json
 - usermod_v2_four_line_display_ALT/library.json
-- wireguard/library.json
+- usermod_v2_RF433/library.json
 - INA226_v2/library.json
-- BME280_v2/library.json
+- wireguard/library.json
 - boblight/readme.md
 - assets/screenshot_settings.png
 - MAX17048_v2/readme.md
+- Internal Temperature reading (51.4 C) in Info panel
 - mqtt_client/requirements.txt
-- MY9291/MY9291.cpp
+- VL53L0X_gestures/library.json
+- JsonObject
 - RelayBlinds/readme.md
-- RTCUsermod
 - sd_card/readme.md
-- sht/library.json
+- MY9291Usermod
+- BME280_v2/library.json
 - VL53L0X_gestures/readme.md
-- data/index.js
-- data/index.js
-- wled00/FX.cpp
-- CRGB
-- wled00/FX.cpp
-- wled00/FX.cpp
-- wled00/FX.cpp
-- wled00/NodeStruct.h
-- En-tetes ADC et DMA
+- Internal Temperature reading (51.4 C) in Info panel
+- workflows/usermods.yml
+- sht/library.json
+- MY9291Usermod
 - ISSUE_TEMPLATE/config.yml
-- .gitpod.yml
-- INA226_v2.cpp
-- INA226_v2.cpp
-- WaveformMode
-- ADS1115_v2/readme.md
+- SD-card mod readme
+- populateSegments
+- Annuaire WLED, lot 1 (socle, modules, détection)
+- particle
 - audioreactive_v1/library.json
 - battery_keypad_controller/README.md
-- types/UnkownUMBattery.h
-- pixels_dice_tray/led_effects.h
-- SN_Photoresistor/SN_Photoresistor.h
-- UsermodTemperature::loop
-- RotaryEncoderUIUsermod::sortModesAndPalettes
+- tetris
+- PWM_fan/PWM_fan.cpp
+- .gitpod.yml
+- Si7021_MQTT_HA/Si7021_MQTT_HA.cpp
+- ShtUsermod
+- ShtUsermod::addToJsonInfo
+- ADS1115 16-bit ADC
+- audioreactive_v1/library.json
+- Battery powered controller with keypad
+- TimeLib.h
+- assets/bat-key-ctrl-1.jpg
+- InaSettingLookup
+- Plan du lot 2 : serveur de l'outil de build
+- StaticJsonDocument
+- ADS1115 16-bit ADC
+- audioreactive_v1/library.json
+- WLED Font Factory (by @dedehai, WLED-Tools)
+- UnkownUMBattery
+- week_t
+- config_t
+- SegmentFontMetadata
+- Theiere
 - mapping1D2D
-- old fonts/console_font_4x6_showcase.png
-- WebSocket et JSON API
-- principal
-- Format des plans suivis (`tasks/plans/<chantier>.md`)
-- Artemis_reciever/readme.md
-- types/LionUMBattery.h
-- types/LipoUMBattery.h
-- BME68X_v2/BME68X_v2.cpp
-- EXAMPLE/library.json
-- MY9291/MY92xx.h
-- MY9291/MY92xx.h
-- photoresistor_sensor_mqtt_v1/usermod.cpp
-- RelayBlinds/usermod.cpp
-- smartnest/readme.md
+- LipoUMBattery
+- flags_t
 - stairway_wipe_basic/readme.md
-- udp_name_sync/library.json
-- usermod_v2_klipper_percentage/readme.md
-- word-clock-matrix/word clock stencil.svg
-- wled00/FX.cpp
-- wled00/improv.cpp
-- wled00/improv.cpp
-- json/ArduinoJson-v6.h
+- config_t
+- my92xx_cmd_bit_width_t
+- Artemis / RGB.NET UDP receiver usermod
 - ws2812fx/readme.txt
+- Annuaire des outils WLED
+- EleksTube_IPS/TFTs.h
+- test_detection.py
+- boblight/boblight.cpp
 - rdmAddressChangedCb
+- Annuaire : socle, accès et lanceur
 - package.json
-- tools/stress_test.sh
-- BME68X_v2/BME68X_v2.cpp
+- Bibliotheque WS2812FX (fortement modifiee dans WLED)
+- HTTP pull et SHA1
+- Lots 1 et 2 : tâches, tests et leçons
+- Effets FX classiques
+- UM_Data_Types
 - EleksTube_IPS/EleksTube_IPS.cpp
 - MY9291/MY92xx.h
-- RTC/readme.md
-- usermod_v2_brightness_follow_sun/README.md
+- Leçon 2026-12-09 : adresse réelle recopiée dans des tests portés
 - RotaryEncoderUIUsermod::readFromConfig
-- wizlights/readme.md
-- wled00/FX.cpp
-- wled00/FX.cpp
-- wled00/FX.cpp
-- wled00/FX.cpp
-- dmx/LICENSE.md
+- RotaryEncoderUIUsermod::sortModesAndPalettes
+- ball
+- Plan d'implémentation : annuaire WLED lot 1 (socle, modules, détection)
+- PWM_fan.cpp
 - AGENTS.md
-- .github/FUNDING.yml
 - package.json
-- package.json
-- tools/all_xml.sh
-- tools/multi-update.sh
+- stress_test.sh
+- UsermodBME68X::loop
+- essai_tue_arbre
+- my92xx::_set_cmd
+- PWM_fan/PWM_fan.cpp
 - BME68X_v2/BME68X_v2.cpp
 - BME68X_v2/BME68X_v2.cpp
-- BME68X_v2/BME68X_v2.cpp
-- MY9291/MY92xx.h
-- usermods/readme.md
+- cvalues_t
+- my92xx_cmd_reaction_t
+- ripple
+- ShtUsermod::getTemperature
 - usermod_v2_ping_pong_clock/readme.md
+- DEBUG_PRINT Macros and No-Exception Error Handling
 - RotaryEncoderUIUsermod::setup
-- wireguard/readme.md
-- pixart/favicon-16x16.png
+- timer_t
+- UsermodBME68X::setup
+- all_xml.sh
+- multi-update.sh
 - fastled_slim/LICENSE.txt
-- hooks/rappel_apres_compactage.sh
-- hooks/verifie_synchro_fork.sh
-- fonts/wled122.svg
+- RotaryEncoderUIUsermod::setup
+- Configuration personnelle du fork (override, cenv, my_config.h)
+- CONTRIBUTING.md WLED Contribution Guide
+- favicon 16x16 (red ghost)
+- Usermods folder readme
+- Ping Pong LED Clock usermod readme
+- pixart/getPixelValues.js
+- outils_wled/__init__.py
+- tests/__init__.py
+- obj-dump.py
 - Annuaire des outils WLED
+- Contrôles avant de terminer (npm test, pio run esp32dev)
 - Annuaire des outils WLED
-- Annuaire des outils WLED
-- Annuaire des outils WLED
+- Plan du lot 2 : envs, sortie de pio et série
+- Lots 1 et 2 : tâches, tests et leçons
+- Plan du lot 2 : page, sauvegardes et contraintes
 - pics/GeoGab.svg
+- wled00/my_config_sample.h
+- old fonts/console_font_4x6.h
+- old fonts/console_font_5x12.h
+- old fonts/console_font_5x8.h
+- old fonts/console_font_6x8.h
+- GeoGab logo banner (white glyph lettering in a rounded gray pill, vector SVG)
+- statics.js
+- dynarray.h
+- console_font_4x6.h
 
 ## God Nodes (most connected - your core abstractions)
 1. `Segment` - 119 edges
@@ -445,31 +492,33 @@
 4. `WS2812FX` - 89 edges
 5. `Usermod` - 87 edges
 6. `FourLineDisplayUsermod` - 85 edges
-7. `Bus` - 81 edges
-8. `QuinLEDAnPentaUsermod` - 81 edges
+7. `QuinLEDAnPentaUsermod` - 81 edges
+8. `Bus` - 81 edges
 9. `UsermodBattery` - 79 edges
 10. `ParticleSystem2D` - 76 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Task 6 : serveur de l'annuaire et routes des modules` --references--> `Serveur`  [INFERRED]
-  docs/superpowers/plans/2026-12-07-annuaire-wled-lot1-socle.md → outils_wled/annuaire/annuaire_outils.py
-- `Task 5 : registre, présence et lanceur` --references--> `valide()`  [INFERRED]
-  docs/superpowers/plans/2026-12-07-annuaire-wled-lot1-socle.md → outils_wled/annuaire/annuaire_registre.py
-- `Task 4 : client WLED, liste des modules et fusion` --references--> `info()`  [INFERRED]
-  docs/superpowers/plans/2026-12-07-annuaire-wled-lot1-socle.md → outils_wled/commun/client_wled.py
-- `Task 4 : client WLED, liste des modules et fusion` --references--> `cherche()`  [INFERRED]
-  docs/superpowers/plans/2026-12-07-annuaire-wled-lot1-socle.md → outils_wled/commun/mdns.py
 - `Task 4 : client WLED, liste des modules et fusion` --references--> `nom()`  [INFERRED]
   docs/superpowers/plans/2026-12-07-annuaire-wled-lot1-socle.md → outils_wled/tests/test_mdns.py
+- `Web UI Code Style` --semantically_similar_to--> `Web UI Coding Conventions`  [INFERRED] [semantically similar]
+  AGENTS.md → docs/web.instructions.md
+- `Task 5 : registre, présence et lanceur` --references--> `valide()`  [INFERRED]
+  docs/superpowers/plans/2026-12-07-annuaire-wled-lot1-socle.md → outils_wled/annuaire/annuaire_registre.py
+- `Task 2 : faux module WLED` --references--> `ajoute_options()`  [INFERRED]
+  docs/superpowers/plans/2026-12-07-annuaire-wled-lot1-socle.md → outils_wled/commun/acces_web.py
+- `Task 2 : faux module WLED` --references--> `Acces`  [INFERRED]
+  docs/superpowers/plans/2026-12-07-annuaire-wled-lot1-socle.md → outils_wled/commun/acces_web.py
 
 ## Import Cycles
 - 2-file cycle: `outils_wled/commun/acces_icone.py -> outils_wled/commun/acces_web.py -> outils_wled/commun/acces_icone.py`
-- 2-file cycle: `outils_wled/commun/acces_repli.py -> outils_wled/commun/acces_web.py -> outils_wled/commun/acces_repli.py`
 - 2-file cycle: `outils_wled/commun/acces_barre.py -> outils_wled/commun/acces_web.py -> outils_wled/commun/acces_barre.py`
+- 2-file cycle: `outils_wled/commun/acces_repli.py -> outils_wled/commun/acces_web.py -> outils_wled/commun/acces_repli.py`
 
 ## Hyperedges (group relationships)
 - **Chaîne de détection et de fusion des modules WLED** — docs_superpowers_plans_2026_12_07_annuaire_wled_lot1_socle_mdns, docs_superpowers_plans_2026_12_07_annuaire_wled_lot1_socle_client_wled, docs_superpowers_plans_2026_12_07_annuaire_wled_lot1_socle_detection, docs_superpowers_plans_2026_12_07_annuaire_wled_lot1_socle_modules_py, docs_superpowers_plans_2026_12_07_annuaire_wled_lot1_socle_fusion_regles [EXTRACTED 0.95]
 - **Modules du socle portés depuis le dépôt Tasmota** — docs_superpowers_plans_2026_12_07_annuaire_wled_lot1_socle_acces_web, docs_superpowers_plans_2026_12_07_annuaire_wled_lot1_socle_acces_barre, docs_superpowers_plans_2026_12_07_annuaire_wled_lot1_socle_acces_repli, docs_superpowers_plans_2026_12_07_annuaire_wled_lot1_socle_annuaire_registre, docs_superpowers_plans_2026_12_07_annuaire_wled_lot1_socle_annuaire_presence, docs_superpowers_plans_2026_12_07_annuaire_wled_lot1_socle_annuaire_lanceur, docs_superpowers_plans_2026_12_07_annuaire_wled_lot1_socle_annuaire_outils, docs_superpowers_plans_2026_12_07_annuaire_wled_lot1_socle_annuaire_page [EXTRACTED 0.95]
+- **Chaine audio Waveshare (codecs, ampli, I2C, I2S)** — outils_docs_materiel_controleurs_led_wled_es8389_codec, outils_docs_materiel_controleurs_led_wled_es7210_codec, outils_docs_materiel_controleurs_led_wled_ns4150b_amp, outils_docs_materiel_controleurs_led_wled_i2c_codec_gpio15_14, outils_docs_materiel_controleurs_led_wled_i2s_audio_pins [EXTRACTED 0.95]
+- **Jeu de fichiers de configuration de build WLED par carte** — outils_docs_materiel_controleurs_led_wled_platformio_wled_cenv_ini, outils_docs_materiel_controleurs_led_wled_my_config_h, outils_docs_materiel_controleurs_led_wled_my_config_secrets_h, outils_docs_materiel_controleurs_led_wled_platformio_override_ini, outils_docs_materiel_controleurs_led_wled_wled_carte_macro [EXTRACTED 0.95]
 - **Raw gas resistance to IAQ index via BSEC** — usermods_bme68x_v2_bme680_gas_sensor, usermods_bme68x_v2_bme680_bsec, usermods_bme68x_v2_bme680_bsec_outputs, usermods_bme68x_v2_bme680_iaq_index [EXTRACTED 1.00]
 - **BME680 forced-mode configuration sequence** — usermods_bme68x_v2_bme680_sensor_configuration_flow, usermods_bme68x_v2_bme680_oversampling_settings, usermods_bme68x_v2_bme680_iir_filter, usermods_bme68x_v2_bme680_gas_heater_setpoints, usermods_bme68x_v2_bme680_sensor_modes [EXTRACTED 1.00]
 - **Chaîne de contrôle avant commit et push** — claude_commands_commite, claude_agents_controleur_secrets, claude_agents_preparateur_push, claude_agents_relecteur_docs [EXTRACTED 1.00]
@@ -477,10 +526,13 @@
 - **Console font specimen sheets rendered by WLED Font Factory** — wled00_src_font_old_fonts_console_font_4x6_showcase, wled00_src_font_old_fonts_console_font_5x12_showcase, wled00_src_font_old_fonts_console_font_5x8_showcase, wled00_src_font_old_fonts_console_font_6x8_showcase, wled00_src_font_old_fonts_console_font_7x9_showcase [EXTRACTED 1.00]
 - **Usermods installed by adding their name to custom_usermods** — usermods_temperature_readme_install, usermods_mpu6050_imu_readme_install, usermods_boblight_readme_install, usermods_deep_sleep_readme_install, usermods_multi_relay_readme_install, usermods_si7021_mqtt_ha_readme_install [EXTRACTED 1.00]
 - **custom_usermods installation pattern in platformio_override.ini** — usermods_user_fx_readme_installation, usermods_usermod_v2_animartrix_readme_custom_usermods_install, usermods_sht_readme_custom_usermods_build, usermods_wizlights_readme_custom_usermods_git_url [EXTRACTED 1.00]
-- **Envs personnels du fork, un par carte** — outils_docs_materiel_controleurs_led_wled_env_wled_s3_n16r8, outils_docs_materiel_controleurs_led_wled_env_wled_waveshare_s3_rs485, outils_docs_materiel_controleurs_led_wled_env_wled_slwf03, doc_for_ai_wled_build_environnements_config_perso_fork [EXTRACTED 1.00]
 - **Flux de mise a jour de la police d'icones (IcoMoon vers index.css)** — wled00_data_icons_ui_howto_addnewicons_icomoon_io, wled00_data_icons_ui_howto_addnewicons_selection_json, wled00_data_icons_ui_howto_addnewicons_woff2_base64, wled00_data_icons_ui_howto_addnewicons_index_css_font_string [EXTRACTED 1.00]
+- **Modules Python de l'outil Build et téléversement WLED** — docs_superpowers_plans_2026_12_09_annuaire_wled_lot2_build_build_http_py, docs_superpowers_plans_2026_12_09_annuaire_wled_lot2_build_build_envs_py, docs_superpowers_plans_2026_12_09_annuaire_wled_lot2_build_build_progression_py, docs_superpowers_plans_2026_12_09_annuaire_wled_lot2_build_build_sauvegarde_py, docs_superpowers_plans_2026_12_09_annuaire_wled_lot2_build_build_ota_py, docs_superpowers_plans_2026_12_09_annuaire_wled_lot2_build_build_serie_py, docs_superpowers_plans_2026_12_09_annuaire_wled_lot2_build_build_web_py, docs_superpowers_plans_2026_12_09_annuaire_wled_lot2_build_build_page_py [EXTRACTED 1.00]
+- **Chaîne de compilation du moteur d'effets WASM** — docs_superpowers_specs_2026_12_07_annuaire_outils_wled_design_roofline, docs_superpowers_specs_2026_12_07_annuaire_outils_wled_design_shim_glue, docs_superpowers_specs_2026_12_07_annuaire_outils_wled_design_docker_emsdk, docs_superpowers_specs_2026_12_07_annuaire_outils_wled_design_moteur_wasm, docs_superpowers_specs_2026_12_07_annuaire_outils_wled_design_fx_wasm_dist [EXTRACTED 1.00]
+- **Séquence de build : compiler, sauvegarder, téléverser, vérifier** — docs_superpowers_specs_2026_12_07_annuaire_outils_wled_design_sequence_build, docs_superpowers_specs_2026_12_07_annuaire_outils_wled_design_sauvegardes, docs_superpowers_specs_2026_12_07_annuaire_outils_wled_design_televersement_cable, docs_superpowers_specs_2026_12_07_annuaire_outils_wled_design_televersement_reseau, docs_superpowers_specs_2026_12_07_annuaire_outils_wled_design_verification_uptime [EXTRACTED 1.00]
 - **Sinelon effect variants sharing sinelon_base** — usermods_user_fx_readme_sinelon_base, usermods_user_fx_readme_mode_sinelon, usermods_user_fx_readme_mode_sinelon_dual, usermods_user_fx_readme_mode_sinelon_rainbow [EXTRACTED 1.00]
 - **Display usermods built on the Bodmer/TFT_eSPI library** — usermods_st7789_display_readme_tft_espi, usermods_ttgo_t_display_readme_tft_espi, usermods_pixels_dice_tray_readme_tft_espi [EXTRACTED 1.00]
+- **Les trois sorties du configurateur** — docs_superpowers_specs_2026_12_07_annuaire_outils_wled_design_envoyer_module, docs_superpowers_specs_2026_12_07_annuaire_outils_wled_design_enregistrer_projet, docs_superpowers_specs_2026_12_07_annuaire_outils_wled_design_creer_presets [EXTRACTED 1.00]
 - **Usermods built on the v2 usermod format** — usermods_bme280_v2_readme_bme280_sensor, usermods_fix_unreachable_netservices_v2_readme_fix_unreachable_netservices, usermods_pir_sensor_switch_readme_pir_sensor_switch, usermods_pwm_fan_readme_pwm_fan [EXTRACTED 1.00]
 - **Synchronisation and realtime input channels** — changelog_udp_sync, changelog_esp_now_sync, changelog_realtime_protocols [INFERRED 0.75]
 - **Chaîne configurer, compiler et téléverser, repartitionner la flash** — outils_docs_annuaire_wled_apercu_config_finish_actions, outils_docs_annuaire_wled_apercu_build_actions_pipeline, outils_docs_annuaire_wled_apercu_partitions_write_table_action [INFERRED 0.75]
@@ -488,13 +540,16 @@
 - **Module Ambilight TV partagé entre annuaire, build, configurateur et contrôle** — outils_docs_annuaire_wled_apercu_annuaire_module_ambilight_tv, outils_docs_annuaire_wled_apercu_build_env_selection, outils_docs_annuaire_wled_apercu_config_project_panel, outils_docs_annuaire_wled_apercu_controle_module_header [INFERRED 0.85]
 - **Wiring variants to sense battery voltage on an ADC pin** — usermods_battery_assets_battery_connection_schematic_01, usermods_battery_assets_battery_connection_schematic_02, usermods_battery_assets_battery_connection_schematic_esp32, usermods_battery_assets_battery_connection_schematic_esp32_v2 [INFERRED 0.85]
 - **BME68X usermod values delivered via WLED Info page, MQTT topics, HA discovery and HA device page** — usermods_bme68x_v2_pics_pic1_sensor_set, usermods_bme68x_v2_pics_pic2_mqtt_topic_tree, usermods_bme68x_v2_pics_pic3_ha_discovery_topics, usermods_bme68x_v2_pics_pic4_ha_device_page [INFERRED 0.85]
+- **Chaîne de compilation, sauvegarde, envoi et vérification d'un env** — tasks_plans_annuaire_wled_lot2_build_envs, tasks_plans_annuaire_wled_lot2_build_serie, tasks_plans_annuaire_wled_lot2_build_progression, tasks_plans_annuaire_wled_lot2_build_sauvegarde, tasks_plans_annuaire_wled_lot2_build_ota, tasks_plans_annuaire_wled_lot2_build_http [INFERRED 0.85]
 - **LED output stack (buses, chips, I2S, NeoPixelBus, ABL)** — changelog_bus_manager, changelog_led_chip_support, changelog_parallel_i2s, changelog_neopixelbus, changelog_auto_brightness_limiter [INFERRED 0.85]
+- **Défauts d'envoi par câble et de restauration relevés en recette réelle** — tasks_plans_annuaire_wled_lot2_ame_cable_nobuild_casse, tasks_plans_annuaire_wled_lot2_ame_restauration_module_efface, tasks_plans_annuaire_wled_lot2_ame_restauration_ip [INFERRED 0.85]
 - **Ways to enable the Battery usermod at build time** — usermods_battery_assets_installation_my_config_h_define_usermod_battery, usermods_battery_assets_installation_platformio_override_ini_d_usermod_battery, usermods_battery_assets_installation_platformio_override_ini_wled_use_my_config [INFERRED 0.85]
-- **Éléments hérités du fork Tasmota (socle, thème, format des plans)** — docs_superpowers_plans_2026_12_07_annuaire_wled_lot1_socle_source_tasmota, docs_superpowers_specs_2026_12_07_annuaire_outils_wled_design_tasmota_fork, outils_docs_annuaire_wled_maquettes_annuaire_wled_theme, tasks_plans__format_document [INFERRED 0.85]
 - **Internal Temperature usermod UI (reading, settings, threshold)** — usermods_internal_temperature_v2_assets_screenshot_info_internal_temperature_reading, usermods_internal_temperature_v2_assets_screenshot_settings_internal_temperature_settings, usermods_internal_temperature_v2_assets_screenshot_settings_overtemperature_preset_trigger [INFERRED 0.85]
 - **LED clock display usermods** — usermods_seven_segment_display_readme, usermods_seven_segment_display_reloaded_readme, usermods_usermod_v2_ping_pong_clock_readme, usermods_usermod_v2_word_clock_readme, usermods_word_clock_matrix_readme [INFERRED 0.85]
+- **Chaine de sortie ruban (conversion 5 V, fusible, limite de courant, tension d'alimentation)** — outils_docs_materiel_controleurs_led_wled_led_data_gpio2_gpio16, outils_docs_materiel_controleurs_led_wled_level_conversion_3v3_5v, outils_docs_materiel_controleurs_led_wled_fuse_protection, outils_docs_materiel_controleurs_led_wled_current_limit_8a, outils_docs_materiel_controleurs_led_wled_output_voltage_follows_input [INFERRED 0.85]
 - **Dependances de wled00/src/dependencies sous licence MIT** — wled00_src_dependencies_dmx_license_dmx_dependency, wled00_src_dependencies_fastled_slim_license_fastled_slim_dependency, wled00_src_dependencies_ws2812fx_readme_ws2812fx_library [INFERRED 0.85]
 - **Sensor usermods publishing readings over MQTT** — usermods_sn_photoresistor_readme_luminance_mqtt, usermods_temperature_readme_temperature_mqtt, usermods_si7021_mqtt_ha_readme_mqtt_topics, usermods_photoresistor_sensor_mqtt_v1_readme_mqtt_percentage [INFERRED 0.85]
+- **Serveur et pages de l'outil Build (port 7813)** — tasks_plans_annuaire_wled_lot2_build_web, tasks_plans_annuaire_wled_lot2_build_page, tasks_plans_annuaire_wled_lot2_build_page_sauvegarde, tasks_plans_annuaire_wled_lot2_build_page_aide, tasks_plans_annuaire_wled_lot2_build_page_suivi [INFERRED 0.85]
 - **Small display status readouts (IP, effect or preset, palette, current)** — usermods_st7789_display_images_st7789_guide_status_readout, usermods_ttgo_t_display_assets_ttgo_tdisplay_enclosure1a_status_readout, usermods_ttgo_t_display_assets_ttgo_hardware1_status_readout [INFERRED 0.85]
 - **Sensor usermods publishing Home Assistant MQTT Discovery** — usermods_bh1750_v2_readme_ha_discovery, usermods_bme280_v2_readme_ha_discovery, usermods_bme68x_v2_readme_ha_discovery, usermods_ina226_v2_readme_ha_discovery, usermods_max17048_v2_readme_ha_discovery, usermods_pir_sensor_switch_readme_ha_discovery [INFERRED 0.85]
 - **Temperature and humidity sensor usermods** — usermods_aht10_v2_readme_aht10_sensor, usermods_bme280_v2_readme_bme280_sensor, usermods_bme68x_v2_readme_bme68x_sensor, usermods_dht_readme_dht_sensor [INFERRED 0.85]
@@ -506,1565 +561,1692 @@
 - **TTGO T-Display enclosure build photo set** — usermods_ttgo_t_display_assets_ttgo_tdisplay_enclosure1a, usermods_ttgo_t_display_assets_ttgo_tdisplay_enclosure2a, usermods_ttgo_t_display_assets_ttgo_tdisplay_enclosure3a, usermods_ttgo_t_display_assets_ttgo_tdisplay_enclosure4a [INFERRED 0.95]
 - **WLED security review rule set and trust boundary model** — agents_security_hardening, docs_hardening_instructions_constraints_and_trust_boundary, docs_securecode_instructions_constraints_and_trust_boundary, docs_hardening_instructions_critical_rules, docs_securecode_instructions_fw4_unvalidated_input [INFERRED 0.95]
 
-## Communities (457 total, 70 thin omitted)
+## Communities (498 total, 82 thin omitted)
 
-### Community 0 - "ArduinoJson noyau"
+### Community 0 - "Segment et donnees FX"
 Cohesion: 0.02
-Nodes (105): alias_cast_t, ArduinoJson(), ARDUINOJSON_NAMESPACE(), BoundedReader, choose_largest, CollectionData::size(), Comparer, conditional (+97 more)
+Nodes (113): color_blend(), blink(), chase(), color_wipe(), flasher, stateDur, stateOn, stateStart (+105 more)
 
-### Community 1 - "ArduinoJson variantes"
-Cohesion: 0.04
-Nodes (45): canConvertFromJson(), clear(), CollectionData::containsKey(), CollectionData::getElement(), CollectionData::getMember(), CollectionData::getOrAddMember(), Converter, Converter<ArrayConstRef> (+37 more)
-
-### Community 2 - "ArduinoJson tableaux"
-Cohesion: 0.04
-Nodes (34): ArrayConstRef, VariantConstRef, ArrayRefBase, _data, as(), containsKey(), ElementProxy, _array (+26 more)
-
-### Community 3 - "Effets FX classiques"
+### Community 1 - "ArduinoJson noyau"
 Cohesion: 0.03
-Nodes (69): setRandomColor(), blink(), chase(), color_wipe(), glitter_base(), gradient_base(), gravity, gravityCounter (+61 more)
+Nodes (76): allocateParticleSystemMemory2D(), calcForce_dv(), calculateNumberOfParticles2D(), calculateNumberOfSources2D(), checkBoundsAndWrap(), limitSpeed(), ParticleSystem1D, advPartProps (+68 more)
 
-### Community 4 - "Usermod BME68X"
+### Community 2 - "AsyncWebServerRequest"
+Cohesion: 0.02
+Nodes (103): alias_cast_t, ArduinoJson(), ARDUINOJSON_NAMESPACE(), BoundedReader, choose_largest, CollectionData::size(), Comparer, conditional (+95 more)
+
+### Community 3 - "CollectionData"
+Cohesion: 0.04
+Nodes (40): canConvertFromJson(), clear(), Converter, Converter<ArrayConstRef>, Converter<ArrayRef>, Converter<bool>, Converter<const char*>, Converter<decltype(nullptr)> (+32 more)
+
+### Community 4 - "FORCE_INLINE"
+Cohesion: 0.04
+Nodes (37): ArrayConstRef, VariantConstRef, ArrayRefBase, _data, as(), CollectionData::nesting(), containsKey(), ElementProxy (+29 more)
+
+### Community 5 - "ArduinoJson tableaux"
+Cohesion: 0.06
+Nodes (33): demarre_veille(), hook(), lance_claude(), main(), note(), pid_vivant(), prend_verrou(), session_ouverte() (+25 more)
+
+### Community 6 - "Effets FX classiques"
 Cohesion: 0.02
 Nodes (68): UsermodBME68X, bsec_config_iaq, bsecState, charbuffer, cvalues, _enabled, flags, _hadtopic (+60 more)
 
-### Community 5 - "BusHub75Matrix"
-Cohesion: 0.04
-Nodes (37): BusHub75Matrix, _cols, display, IS_BLACK, IS_DARKGREY, _isQuadScan, _isVirtual, _ledBuffer (+29 more)
+### Community 7 - "ArduinoJson chaines"
+Cohesion: 0.08
+Nodes (31): brut(), echange(), principal(), section_content_length(), section_dossier_presence_impossible(), section_faux_module(), section_faux_modules_rattaches(), section_fiche_pid_mort() (+23 more)
 
-### Community 6 - "EspalexaDevice"
-Cohesion: 0.05
-Nodes (50): alexaInit(), handleAlexa(), onAlexaChange(), addDevice(), deviceJsonString(), encodeLightId(), modelidString(), modeString() (+42 more)
-
-### Community 7 - "Gestion des segments WS2812FX"
-Cohesion: 0.03
-Nodes (37): BusManager::setSegmentCCT(), WS2812FX::fixInvalidSegments(), WS2812FX::makeAutoSegments(), WS2812FX::resetSegments(), WS2812FX::setMainSegmentId(), WS2812FX::show(), WS2812FX::updatePixelBuffer(), WS2812FX::waitForIt() (+29 more)
-
-### Community 8 - "Segment et donnees FX"
+### Community 8 - "BME68X_v2/BME68X_v2.cpp"
 Cohesion: 0.03
 Nodes (46): getSize(), Segment, aux0, aux1, blendMode, call, cct, _clipStart (+38 more)
 
-### Community 9 - "principal"
-Cohesion: 0.04
-Nodes (27): Annuaire WLED, lot 1 (socle, modules, détection) : plan d'implémentation, Global Constraints, Review Focus, Task 1 : paquet et contrôle d'accès commun, Task 2 : faux module WLED, Task 3 : requête mDNS, Task 7 : page de l'annuaire et bloc Modules, Task 8 : lancement par VS Code et finitions (+19 more)
+### Community 9 - "fabrique_gestionnaire"
+Cohesion: 0.03
+Nodes (44): FourLineDisplayUsermod::redraw(), FourLineDisplayUsermod::sleepOrClock(), DisplayType, FourLineDisplayUsermod, brightness100, _busClkFrequency, clockMode, contrast (+36 more)
 
-### Community 10 - "ArduinoJson comparaisons"
+### Community 10 - "VariantSlot"
 Cohesion: 0.04
-Nodes (46): accept(), arithmeticCompare(), arithmeticCompareNegateLeft(), arithmeticCompareNegateRight(), arrayAccept(), ArrayCopier1D, _capacity, _destination (+38 more)
+Nodes (31): RotaryEncoderUIUsermod::re_findModeStrings(), Segment::loadPalette(), PinManager::isPinOk(), adaptString(), ArduinoStringAdapter, _str, c_str(), ConstRamStringAdapter (+23 more)
 
-### Community 11 - "ArduinoJson chaines"
+### Community 11 - "Classe Bus"
+Cohesion: 0.06
+Nodes (35): _IO_COUNTERS, _JOBOBJECT_BASIC_LIMIT_INFORMATION, _JOBOBJECT_EXTENDED_LIMIT_INFORMATION, _kernel32(), Lanceur, demarre(), _rattache(), rattache_au_job() (+27 more)
+
+### Community 12 - "os"
+Cohesion: 0.06
+Nodes (21): Bus, _autoWhiteMode, _bri16, _busSpeedFactor, _cct, _cctBlend, _gAWM, _len (+13 more)
+
+### Community 13 - "BusHub75Matrix"
+Cohesion: 0.05
+Nodes (40): accept(), arithmeticCompare(), arithmeticCompareNegateLeft(), arithmeticCompareNegateRight(), arrayAccept(), compare(), Comparer<decltype(nullptr), void>, Comparer<T, typename enable_if<is_integral<T>::value ||
+                                      is_floating_point<T>::value>::type> (+32 more)
+
+### Community 14 - "faux_module_routes.py"
+Cohesion: 0.12
+Nodes (20): fabrique_gestionnaire(), _debut(), do_GET(), do_POST(), _envoie(), info(), noeuds(), complete() (+12 more)
+
+### Community 15 - "ArduinoJson comparaisons"
+Cohesion: 0.03
+Nodes (33): WS2812FX::fixInvalidSegments(), WS2812FX::makeAutoSegments(), WS2812FX::resetSegments(), WS2812FX::setMainSegmentId(), WS2812FX::waitForIt(), WS2812FX, autoSegments, _brightness16 (+25 more)
+
+### Community 16 - "test_build_http.py"
+Cohesion: 0.17
+Nodes (20): attente_pin(), brut(), essai_arret(), essai_deverrouille(), enregistre(), controle(), ignore_la_premiere_saisie(), essai_etat_ota() (+12 more)
+
+### Community 17 - "MemoryPool"
 Cohesion: 0.04
-Nodes (24): Segment::loadPalette(), adaptString(), ArduinoStringAdapter, _str, c_str(), ConstRamStringAdapter, _str, f_str() (+16 more)
+Nodes (42): ArrayConstRefIterator, _slot, ArrayCopier1D, _capacity, _destination, ArrayCopier2D, _capacity1, _capacity2 (+34 more)
 
-### Community 12 - "Systeme de particules 1D"
-Cohesion: 0.04
-Nodes (33): ParticleSystem2D, advPartProps, advPartSize, collisionHardness, collisionStartIdx, emitIndex, fireIntesity, forcecounter (+25 more)
+### Community 18 - "adaptString"
+Cohesion: 0.09
+Nodes (16): serveur.cree(hote, port, gestionnaire), serveur.port_valide(texte), Task 3 : faux module étendu (OTA, sauvegardes, PIN), operation_git_en_cours(), ouvre_navigateur(), route_occupee(), cree(), jette() (+8 more)
 
-### Community 13 - "Usermod Animartrix"
+### Community 19 - "Systeme de particules 1D"
 Cohesion: 0.05
 Nodes (57): ANIMartRIXMod, AnimartrixUsermod, enabled, initDone, lastTime, _name, mode_Big_Caleido(), mode_Caleido1() (+49 more)
 
-### Community 14 - "ArduinoJson iterateurs"
-Cohesion: 0.05
-Nodes (35): ArrayConstRefIterator, _slot, ArrayIterator, _pool, _slot, CollectionData::copyFrom(), CollectionData::equalsArray(), CollectionData::equalsObject() (+27 more)
-
-### Community 15 - "Bus DMA ESP8266"
-Cohesion: 0.05
-Nodes (33): Esp8266DmaBus, _bckDiv, c_idleBufSize, c_maxDmaBlockSize, c_stateBlockCount, _clkDiv, _dmaDesc, _dmaDescCnt (+25 more)
-
-### Community 16 - "Bus parallele pixels"
-Cohesion: 0.04
-Nodes (44): DriverState, Idle, Sending, I2sBus, encode4Step16(), encode4Step4(), encode4Step8(), ParallelBusBase (+36 more)
-
-### Community 17 - "hooks/reprise_limite.py"
-Cohesion: 0.06
-Nodes (29): demarre_veille(), hook(), lance_claude(), main(), note(), pid_vivant(), prend_verrou(), session_ouverte() (+21 more)
-
-### Community 18 - "test_annuaire_lanceur.py"
+### Community 20 - "BusHub75Matrix"
 Cohesion: 0.07
-Nodes (28): Lanceur, demarre(), etat_outils(), fiche_vivante(), _heure_creation(), _port_attendu(), port_repond(), Outil (+20 more)
+Nodes (21): BusHub75Matrix, _cols, display, IS_BLACK, IS_DARKGREY, _isQuadScan, _isVirtual, _ledBuffer (+13 more)
 
-### Community 19 - "Classe Bus"
+### Community 21 - "AsyncWebServerRequest"
 Cohesion: 0.05
-Nodes (22): Bus, _autoWhiteMode, _bri16, _busSpeedFactor, _cct, _cctBlend, _gAWM, _len (+14 more)
+Nodes (66): mode_pscomet(), drawLavaBombs(), drawMagma(), mode_2D_magma(), mode_2D_perlinscape(), hw_random16(), hw_random8(), candle() (+58 more)
 
-### Community 20 - "ADC et efuse util"
-Cohesion: 0.05
-Nodes (51): getContiguousFreeHeap(), isdigit(), allocate_buffer(), bootloopCheckOTA(), d_calloc(), d_malloc(), d_realloc_malloc(), decodeBits() (+43 more)
-
-### Community 21 - "modules.py"
-Cohesion: 0.07
-Nodes (36): Task 4 : client WLED, liste des modules et fusion, Task 6 : serveur de l'annuaire et routes des modules, fabrique_gestionnaire(), _apercu(), _arrete(), _controle(), do_GET(), do_POST() (+28 more)
-
-### Community 22 - "AsyncWebServerRequest"
-Cohesion: 0.07
-Nodes (36): handleFileRead(), AsyncWebServerRequest, beginOTA(), endBootloaderOTA(), endOTA(), getBootloaderOTAResult(), getOTAResult(), handleBootloaderOTAData() (+28 more)
-
-### Community 23 - "Effets particules et aleatoire"
-Cohesion: 0.06
-Nodes (60): mode_pscomet(), mode_2D_perlinscape(), hw_random16(), hw_random8(), dissolve(), mode_2Dfloatingblobs(), mode_2DJulia(), mode_2Dmatrix() (+52 more)
-
-### Community 24 - "test_annuaire_serveur.py"
-Cohesion: 0.09
-Nodes (27): brut(), echange(), principal(), section_content_length(), section_faux_module(), section_modules_inaccessible(), section_post_inconnu(), appel() (+19 more)
-
-### Community 25 - "Changelog WLED"
-Cohesion: 0.05
-Nodes (57): WLED changelog (up to release 0.15.0), 2D matrix support (1D to 2D mapping, 2D peek), Alexa emulation (Espalexa), ESPAsyncWebServer updates, Audioreactive usermod, Auto Brightness Limiter (per-port ABL), Blynk support removal, BREAKING changes (+49 more)
-
-### Community 26 - "ShtUsermod"
-Cohesion: 0.05
-Nodes (32): ShtUsermod::addToConfig(), ShtUsermod::addToJsonInfo(), ShtUsermod::appendConfigData(), ShtUsermod::appendDeviceToMqttDiscoveryMessage(), ShtUsermod::cleanup(), ShtUsermod::cleanupShtTempHumiditySensor(), ShtUsermod::getTemperature(), ShtUsermod::initShtTempHumiditySensor() (+24 more)
-
-### Community 27 - "En-tetes ADC et DMA"
-Cohesion: 0.05
-Nodes (18): ChannelSource, CH_B, CH_CW, CH_G, CH_R, CH_UNUSED, CH_W, CH_WW (+10 more)
-
-### Community 28 - "Usermod QuinLED An-Penta"
+### Community 22 - "FXparticleSystem.cpp"
 Cohesion: 0.04
-Nodes (54): QuinLEDAnPentaUsermod, anPentaLEDPins, currentBussesNumPins, currentLedcReads, currentLedPins, enabled, firstRunDone, initDone (+46 more)
+Nodes (45): I2sBus, I2sBusContext::~I2sBusContext(), encode4Step16(), encode4Step4(), encode4Step8(), ParallelBusBase, _busNum, _channelIdx (+37 more)
 
-### Community 29 - "bus_wrapper.h"
-Cohesion: 0.05
-Nodes (48): BusChannelLayout, channelMap, custom, invertMask, invertOutput, is16bit, numChannels, t0h (+40 more)
-
-### Community 30 - "wled00/bus_config.h"
-Cohesion: 0.04
-Nodes (39): BusConfig, autoWhite, busSpeedFactor, channels, colorOrder, count, driverType, frequency (+31 more)
-
-### Community 31 - "seven_segment_display_reloaded/seven_segment_displ"
-Cohesion: 0.05
-Nodes (37): UsermodSSDR, _str_colonblink, _str_colons, _str_days, _str_displayMask, _str_hours, _str_inverted, _str_ldrEnabled (+29 more)
-
-### Community 32 - "Pilotes de bus LED"
-Cohesion: 0.04
-Nodes (22): BusDriver, BitBang, DMA, I2S, PARLIO, PARSPI, RMT, UART (+14 more)
-
-### Community 33 - "Capteur BME680 doc"
-Cohesion: 0.07
-Nodes (53): BME680 Datasheet (BST-BME680-DS001-00, rev 1.0, July 2017), BME680 4-in-1 gas, pressure, temperature and humidity sensor, BME6xy sensor API (BME680_driver, open source), Bosch Sensortec, BSEC (Bosch Software Environmental Cluster), BSEC outputs (raw P/T/H/gas, compensated T/H, IAQ, accuracy, stabilization and run-in status), BSEC gas sensor power modes (ULP, LP, CONT), BSEC IAQ solution and ALL solution (+45 more)
-
-### Community 34 - "delay"
-Cohesion: 0.08
-Nodes (45): file, UsermodBME68X::loadState(), UsermodBME68X::saveState(), configBackupExists(), resetConfig(), restoreConfig(), verifyConfig(), p_free() (+37 more)
-
-### Community 35 - "PARLIO et I2S"
-Cohesion: 0.06
-Nodes (17): I2sBusContext::~I2sBusContext(), calc4StepBufferSize(), calc4StepClockHz(), ParallelSpiBusContext::ParallelSpiBusContext(), ParlioBusContext, _dmaBuffer, _endOfFrame, ParlioBusContext::gdmaEofISR() (+9 more)
-
-### Community 36 - "Usermod afficheur 4 lignes"
-Cohesion: 0.04
-Nodes (40): FourLineDisplayUsermod, brightness100, _busClkFrequency, clockMode, contrast, contrastFix, displayTurnedOff, drawing (+32 more)
-
-### Community 38 - "MemoryPool"
-Cohesion: 0.06
-Nodes (26): allocRight(), CollectionData::addElement(), CollectionData::addMember(), CollectionData::addSlot(), CollectionData::getOrAddElement(), decide_at_runtime, findString(), isAligned() (+18 more)
-
-### Community 39 - "Boutons, telecommande, LED"
-Cohesion: 0.10
-Nodes (36): PIRsensorSwitch::switchStrip(), RotaryEncoderUIUsermod::lampUdated(), doublePressAction(), handleAnalog(), handleButton(), handleIO(), handleOnOff(), handleSwitch() (+28 more)
-
-### Community 40 - "Gestionnaire de polices"
-Cohesion: 0.07
-Nodes (26): FontHeader, first, firstUnicode, flags, height, last, magic, reserved (+18 more)
-
-### Community 41 - "Usermod batterie"
-Cohesion: 0.04
-Nodes (32): UsermodBattery, alpha, autoOffEnabled, autoOffThreshold, bat, batteryPin, cfg, _duration (+24 more)
-
-### Community 42 - "Usermod escalier anime"
-Cohesion: 0.04
-Nodes (46): Animated_Staircase, bottomAPinInvert, _bottomEcho_pin, _bottomEchoCm, bottomEchoPin, bottomMaxDist, _bottomPIRorTrigger_pin, _bottomPIRorTrigger_pin_invert (+38 more)
-
-### Community 43 - "seven_segment_display/seven_segment_display.cpp"
-Cohesion: 0.05
-Nodes (29): SevenSegmentDisplay, lastCharacterStep, lastRefresh, resfreshTime, ssCharacterMask, ssDisplayBuffer, ssDisplayConfig, ssDisplayMask (+21 more)
-
-### Community 44 - "UI index.js"
-Cohesion: 0.06
-Nodes (43): addPl(), _C, cmpP(), delPl(), expand(), formatArr(), fromH(), fromK() (+35 more)
-
-### Community 45 - "Selecteur couleur iro.js"
-Cohesion: 0.10
-Nodes (41): a(), at(), b(), bt(), c(), ct(), d(), e() (+33 more)
-
-### Community 46 - "test_detection.py"
-Cohesion: 0.07
-Nodes (23): info(), _json(), noeuds(), fabrique_gestionnaire(), info(), noeuds(), arrete(), demarre() (+15 more)
-
-### Community 47 - "Usermod MPU6050"
-Cohesion: 0.05
-Nodes (33): config_t, accel_offset, enabled, gyro_offset, interruptPin, MPU6050Driver, aa, aaReal (+25 more)
-
-### Community 48 - "BasicJsonDocument"
-Cohesion: 0.07
-Nodes (19): readObjectFromFile(), readObjectFromFileUsingId(), Segment, UsermodManager(), writeObjectToFile(), writeObjectToFileUsingId(), addPadding(), mask (+11 more)
-
-### Community 49 - "WLEDpixelBus/WLEDpixelBus_ParallelSpi.h"
-Cohesion: 0.06
-Nodes (19): calc4StepResetDmaBytes(), ParallelSpiBus, ParallelSpiBusContext, _activeBuffer, _bitsLeft, _dmaBuffer, _dmaChanId, _dmaDesc (+11 more)
-
-### Community 50 - "CCT des segments"
-Cohesion: 0.05
-Nodes (14): _burn(), _divide(), _dodge(), _hardlight(), _multiply(), _overlay(), _screen(), Segment::color_from_palette() (+6 more)
-
-### Community 51 - "workflows/build.yml"
-Cohesion: 0.05
-Nodes (45): name, needs, runs-on, steps, strategy, env, BUILD_ENV, FORCE_JAVASCRIPT_ACTIONS_TO_NODE24 (+37 more)
-
-### Community 52 - "PIR_sensor_switch/PIR_sensor_switch.cpp"
-Cohesion: 0.04
-Nodes (31): PIRsensorSwitch, _domoticzIDX, _enabled, _haDiscovery, HomeAssistantDiscovery, idx, initDone, lastLoop (+23 more)
-
-### Community 53 - "WLEDpixelBus/RmtHiDriver.cpp"
-Cohesion: 0.09
-Nodes (34): NeoEsp32RmtHIChannelState, batchSize, resetDuration, rmtBit0, rmtBit1, rmtOffset, txDataCurrent, txDataEnd (+26 more)
-
-### Community 54 - "WLEDpixelBus/WLEDpixelBus_I2S.h"
-Cohesion: 0.08
-Nodes (16): descGetNext(), descSetBuf(), descSetEof(), descSetLength(), descSetNext(), descSetOwnerDma(), descSetSizeAndLen(), I2sBus::I2sBus() (+8 more)
-
-### Community 55 - "Usermod encodeur rotatif"
+### Community 23 - "workflows/build.yml"
 Cohesion: 0.04
 Nodes (37): RotaryEncoderUIUsermod, applyToAll, buttonLongPressed, buttonPressedBefore, buttonPressedTime, buttonWaitTime, _CLK_pin, currentCCT (+29 more)
 
-### Community 56 - "wled00/FXparticleSystem.h"
+### Community 24 - "re"
+Cohesion: 0.07
+Nodes (41): Lire le résultat d'un build, Annuaire WLED, lot 2 : plan d'implémentation (compilation, téléversement, sauvegardes), build_http.deverrouille(hote, pin), build_http.etat_ota(hote), build_http.poste_multipart(hote, chemin, champs, fichier, ...), outils_wled/outils/build/build_http.py, build_http.requete(hote, methode, chemin, ...), build_metadonnees.lit(donnees) (+33 more)
+
+### Community 25 - "ArduinoJson iterateurs"
 Cohesion: 0.05
-Nodes (27): ParticleSystem1D, advPartProps, collisionHardness, collisionStartIdx, emitIndex, forcecounter, framebuffer, gforce (+19 more)
+Nodes (62): mode_temperature(), ColorFromPalette(), mode_2DBlackHole(), mode_2DColoredBursts(), mode_2Ddistortionwaves(), mode_2Ddna(), mode_2DDNASpiral(), mode_2DDrift() (+54 more)
 
-### Community 57 - "Analog_Clock/Analog_Clock.cpp"
+### Community 26 - "BME280_v2/BME280_v2.cpp"
+Cohesion: 0.05
+Nodes (22): Task 1 : paquet et contrôle d'accès commun, annuaire_deja_actif(), principal(), html(), _couverture(), _dessine(), pixel(), _fichier() (+14 more)
+
+### Community 27 - "Usermod batterie"
+Cohesion: 0.05
+Nodes (33): Esp8266DmaBus, _bckDiv, c_idleBufSize, c_maxDmaBlockSize, c_stateBlockCount, _clkDiv, _dmaDesc, _dmaDescCnt (+25 more)
+
+### Community 28 - "fastled_slim.h"
+Cohesion: 0.07
+Nodes (22): CHSV32, hsv2rgb(), UsermodPalette, name, palette, palIndex, palName, CHSV (+14 more)
+
+### Community 29 - "handleSettingsSet"
+Cohesion: 0.08
+Nodes (30): backupConfig(), deserializeConfig(), deserializeConfigFromFS(), deserializeConfigSec(), getStringFromJson(), serializeConfigSec(), serializeConfigToFS(), setConfigValue() (+22 more)
+
+### Community 30 - "Capteur BME680 doc"
+Cohesion: 0.05
+Nodes (57): WLED changelog (up to release 0.15.0), 2D matrix support (1D to 2D mapping, 2D peek), Alexa emulation (Espalexa), ESPAsyncWebServer updates, Audioreactive usermod, Auto Brightness Limiter (per-port ABL), Blynk support removal, BREAKING changes (+49 more)
+
+### Community 31 - "ShtUsermod"
+Cohesion: 0.08
+Nodes (17): ShtUsermod, enabled, firstRunDone, haMqttDiscovery, haMqttDiscoveryDone, initDone, _name, shtCurrentHumidity (+9 more)
+
+### Community 32 - "delay"
+Cohesion: 0.04
+Nodes (54): QuinLEDAnPentaUsermod, anPentaLEDPins, currentBussesNumPins, currentLedcReads, currentLedPins, enabled, firstRunDone, initDone (+46 more)
+
+### Community 33 - ".c_str"
+Cohesion: 0.05
+Nodes (49): getContiguousFreeHeap(), isdigit(), allocate_buffer(), d_calloc(), d_malloc(), d_realloc_malloc(), decodeBits(), detectBootLoop() (+41 more)
+
+### Community 34 - "Waveshare ESP32-S3-RS485-WLED (SKU 35580)"
+Cohesion: 0.09
+Nodes (30): -D ABL_MILLIAMPS_DEFAULT=0 (build_flags), Module Ambilight TV (avant la carte Waveshare), Audio Sync (son recu d'un autre WLED, SR_DMTYPE 254), Usermod audioreactive (audio_reactive.cpp / audio_source.h), Bouton BOOT GPIO0, Etat du build : trois envs compilent le 2026-12-07 depuis PowerShell, Env PlatformIO wled-esp32-cuisine, Env PlatformIO wled-esp32-tv (+22 more)
+
+### Community 35 - "UsermodSSDR"
+Cohesion: 0.04
+Nodes (17): BusManager::setSegmentCCT(), getSegmentCCT(), _burn(), _divide(), _dodge(), _hardlight(), _multiply(), _overlay() (+9 more)
+
+### Community 36 - "EspalexaDevice"
+Cohesion: 0.05
+Nodes (16): calc4StepBufferSize(), calc4StepClockHz(), ParlioBus, ParlioBusContext, _dmaBuffer, _endOfFrame, ParlioBusContext::gdmaEofISR(), _instances (+8 more)
+
+### Community 37 - "test_annuaire_lanceur.py"
+Cohesion: 0.07
+Nodes (53): BME680 Datasheet (BST-BME680-DS001-00, rev 1.0, July 2017), BME680 4-in-1 gas, pressure, temperature and humidity sensor, BME6xy sensor API (BME680_driver, open source), Bosch Sensortec, BSEC (Bosch Software Environmental Cluster), BSEC outputs (raw P/T/H/gas, compensated T/H, IAQ, accuracy, stabilization and run-in status), BSEC gas sensor power modes (ULP, LP, CONT), BSEC IAQ solution and ALL solution (+45 more)
+
+### Community 38 - "Effets particules et aleatoire"
+Cohesion: 0.05
+Nodes (24): ChannelSource, CH_B, CH_CW, CH_G, CH_R, CH_UNUSED, CH_W, CH_WW (+16 more)
+
+### Community 39 - "externe"
 Cohesion: 0.06
-Nodes (21): AnalogClockUsermod, blendColors, enabled, hourColor, hourMarkColor, hourMarksEnabled, initDone, lastOverlayDraw (+13 more)
+Nodes (23): allocRight(), convertToJson(), decide_at_runtime, findString(), isAligned(), MemoryPool, _begin, _end (+15 more)
 
-### Community 58 - "workflows/usermods.yml"
+### Community 40 - "Battery/Battery.cpp"
+Cohesion: 0.05
+Nodes (29): SevenSegmentDisplay, lastCharacterStep, lastRefresh, resfreshTime, ssCharacterMask, ssDisplayBuffer, ssDisplayConfig, ssDisplayMask (+21 more)
+
+### Community 41 - "seven_segment_display/seven_segment_display.cpp"
+Cohesion: 0.14
+Nodes (6): FontManager, _fontBase, _fontNum, _segment, _useFileFont, Segment
+
+### Community 42 - "principal"
+Cohesion: 0.04
+Nodes (10): begin(), encodeLightId(), handleAlexaApiCall(), loop(), renameDevice(), respondToSearch(), serveDescription(), serveNotFound() (+2 more)
+
+### Community 43 - "bus_wrapper.h"
+Cohesion: 0.04
+Nodes (32): UsermodBattery, alpha, autoOffEnabled, autoOffThreshold, bat, batteryPin, cfg, _duration (+24 more)
+
+### Community 44 - "UI index.js"
+Cohesion: 0.06
+Nodes (21): Task 3 : requête mDNS, ajoute_options(), ips_reseau(), analyse(), cherche(), _nom(), requete(), evenements() (+13 more)
+
+### Community 45 - "Selecteur couleur iro.js"
+Cohesion: 0.04
+Nodes (46): Animated_Staircase, bottomAPinInvert, _bottomEcho_pin, _bottomEchoCm, bottomEchoPin, bottomMaxDist, _bottomPIRorTrigger_pin, _bottomPIRorTrigger_pin_invert (+38 more)
+
+### Community 46 - "seven_segment_display_reloaded/seven_segment_displ"
+Cohesion: 0.06
+Nodes (43): addPl(), _C, cmpP(), delPl(), expand(), formatArr(), fromH(), fromK() (+35 more)
+
+### Community 47 - "Usermod MPU6050"
+Cohesion: 0.10
+Nodes (41): a(), at(), b(), bt(), c(), ct(), d(), e() (+33 more)
+
+### Community 48 - "WLEDpixelBus/WLEDpixelBus_ParallelSpi.h"
+Cohesion: 0.13
+Nodes (28): binaire(), corps_multipart(), djb2(), structure(), main(), verifie(), verifie_firmware(), demarre() (+20 more)
+
+### Community 49 - "ArduinoJson iterateurs"
+Cohesion: 0.07
+Nodes (25): HttpPullLightControl, ackTimeout, client, _enabled, FNV_offset_basis, FNV_prime, host, inactivityTimeout (+17 more)
+
+### Community 50 - "AsyncCallbackJsonWebHandler"
+Cohesion: 0.05
+Nodes (28): MPU6050Driver, aa, aaReal, aaWorld, config, configDirty, dmpReady, _enabled (+20 more)
+
+### Community 51 - "ArduinoJson iterateurs"
+Cohesion: 0.20
+Nodes (21): cree(), espion(), essai_compare(), essai_liste_et_noms(), essai_prend(), essai_purge(), essai_restaure(), essai_restaure_echecs() (+13 more)
+
+### Community 52 - "CRGB"
+Cohesion: 0.06
+Nodes (21): readObjectFromFile(), readObjectFromFileUsingId(), Segment, UM_Exchange_Data, u_data, u_size, u_type, UsermodManager() (+13 more)
+
+### Community 53 - "Pilotes de bus LED"
+Cohesion: 0.06
+Nodes (19): calc4StepResetDmaBytes(), ParallelSpiBus, ParallelSpiBusContext, _activeBuffer, _bitsLeft, _dmaBuffer, _dmaChanId, _dmaDesc (+11 more)
+
+### Community 54 - "stateUpdated"
+Cohesion: 0.05
+Nodes (37): UsermodSSDR, _str_colonblink, _str_colons, _str_days, _str_displayMask, _str_hours, _str_inverted, _str_ldrEnabled (+29 more)
+
+### Community 55 - "BME280_v2/BME280_v2.cpp"
+Cohesion: 0.06
+Nodes (41): Task 4 : client WLED, liste des modules et fusion, Task 6 : serveur de l'annuaire et routes des modules, Task 1 : reports du lot 1, fabrique_gestionnaire(), _apercu(), _arrete(), _controle(), do_GET() (+33 more)
+
+### Community 56 - "RmtHiDriver.cpp"
+Cohesion: 0.05
+Nodes (45): name, needs, runs-on, steps, strategy, env, BUILD_ENV, FORCE_JAVASCRIPT_ACTIONS_TO_NODE24 (+37 more)
+
+### Community 57 - "with"
+Cohesion: 0.04
+Nodes (31): PIRsensorSwitch, _domoticzIDX, _enabled, _haDiscovery, HomeAssistantDiscovery, idx, initDone, lastLoop (+23 more)
+
+### Community 58 - "WLEDpixelBus/WLEDpixelBus_I2S.h"
+Cohesion: 0.05
+Nodes (14): createBus(), PixelBus, _busBri, _encBri, _encodeBuffer, _encodeBufferSize, _encoder, _framingData (+6 more)
+
+### Community 59 - "INA226_v2/INA226_v2.cpp"
+Cohesion: 0.09
+Nodes (34): NeoEsp32RmtHIChannelState, batchSize, resetDuration, rmtBit0, rmtBit1, rmtOffset, txDataCurrent, txDataEnd (+26 more)
+
+### Community 60 - "PIR_sensor_switch/PIR_sensor_switch.cpp"
+Cohesion: 0.08
+Nodes (15): descGetNext(), descSetBuf(), descSetEof(), descSetLength(), descSetNext(), descSetOwnerDma(), descSetSizeAndLen(), I2sBusContext (+7 more)
+
+### Community 61 - "CollectionData"
+Cohesion: 0.06
+Nodes (16): ArrayComparer, _rhs, arrayEquals(), CollectionData, CollectionData::addElement(), CollectionData::addMember(), CollectionData::getOrAddElement(), CollectionData::removeElement() (+8 more)
+
+### Community 62 - "ADC et efuse util"
 Cohesion: 0.05
 Nodes (42): if, name, needs, runs-on, steps, strategy, env, BASE_SHA (+34 more)
 
-### Community 59 - "boblight/boblight.cpp"
-Cohesion: 0.06
-Nodes (21): BobLightUsermod, bob, bobClient, bobPort, bottom, enabled, initDone, lastTime (+13 more)
+### Community 63 - "Analog_Clock/Analog_Clock.cpp"
+Cohesion: 0.04
+Nodes (43): BobLightUsermod, bob, bobClient, bobPort, bottom, enabled, initDone, lastTime (+35 more)
 
-### Community 60 - "CRGB"
+### Community 64 - "PixelBus"
 Cohesion: 0.08
-Nodes (25): Segment::move(), addPixelColorXY(), blendPixelColorXY(), blur2D(), blurCols(), blurRows(), drawCircle(), drawLine() (+17 more)
+Nodes (18): delay, FourLineDisplayUsermod::center(), FourLineDisplayUsermod::connected(), FourLineDisplayUsermod::draw2x2GlyphIcons(), FourLineDisplayUsermod::drawArrow(), FourLineDisplayUsermod::drawStatusIcons(), FourLineDisplayUsermod::handleButton(), FourLineDisplayUsermod::networkOverlay() (+10 more)
 
-### Community 61 - "rgb-rotary-encoder/rgb-rotary-encoder.cpp"
+### Community 65 - "rgb-rotary-encoder/rgb-rotary-encoder.cpp"
+Cohesion: 0.06
+Nodes (35): busTypeIs2Pin(), busTypeIsDigital(), BusManager::allocateHardware(), BusManager::removeAll(), BusManager::setExpectedRmtChannelCount(), applyTypeFraming(), getLegacyColorOrderPositions(), legacyChannelMapMatchesColorOrder() (+27 more)
+
+### Community 66 - "Agents et commande de commit"
+Cohesion: 0.10
+Nodes (27): Agent analyste-journaux-build, Causes connues d'échec de build, Agent controleur-secrets, Agent preparateur-push, Verdict de pré-push (on peut pousser ou stop), Agent relecteur-docs, Contrôles de cohérence documentation et code, Commande /commite (+19 more)
+
+### Community 67 - "wled00/FX.h"
+Cohesion: 0.12
+Nodes (21): barre_json(), _occupe(), outils_vivants(), lit_fiche(), differs(), respondModeData(), SegmentCopy, serializeInfo() (+13 more)
+
+### Community 68 - "PWM_fan/PWM_fan.cpp"
+Cohesion: 0.07
+Nodes (31): adjust_color(), CHSV32::CHSV32(), CRGBW, hsv2rgb_spectrum(), rgb2hsv(), AuroraWave, age, ageFactor_cached (+23 more)
+
+### Community 69 - "CRGB"
 Cohesion: 0.07
 Nodes (21): RgbRotaryEncoderUsermod, currentColors, currentPos, eaIo, ebIo, enabled, incrementPerClick, initDone (+13 more)
 
-### Community 62 - "pio-scripts/load_usermods.py"
-Cohesion: 0.07
-Nodes (14): cached_add_includes(), find_usermod(), _is_external_entry(), is_wled_module(), _predict_dep_name(), wrapped_ConfigureProjectLibBuilder(), add_wled_metadata_flags(), get_github_repo() (+6 more)
+### Community 70 - "UsermodBME280"
+Cohesion: 0.13
+Nodes (15): year(), TimeChangeRule, dow, hour, month, offset, week, Timezone (+7 more)
 
-### Community 63 - "ArduinoJson tableaux"
-Cohesion: 0.07
-Nodes (22): add(), arrayAdd(), ArrayRef, ArrayShortcuts, ArrayShortcuts<TArray>::createNestedArray(), ArrayShortcuts<TArray>::createNestedObject(), ArrayShortcuts<TArray>::operator[](), copyArray() (+14 more)
+### Community 71 - "icons-ui/demo.html"
+Cohesion: 0.06
+Nodes (22): AnalogClockUsermod, blendColors, enabled, hourColor, hourMarkColor, hourMarksEnabled, initDone, lastOverlayDraw (+14 more)
 
-### Community 64 - "BME280_v2/BME280_v2.cpp"
-Cohesion: 0.05
+### Community 72 - "PWMFanUsermod"
+Cohesion: 0.04
 Nodes (30): UsermodBME280, bme, enabled, HomeAssistantDiscovery, HumidityDecimals, I2CAddress, initDone, lastDewPoint (+22 more)
 
-### Community 65 - "getAudioData"
-Cohesion: 0.07
-Nodes (38): pulse_roll(), color_blend(), getAudioData(), mode_2DAkemi(), mode_2DFunkyPlank(), mode_2Dgameoflife(), mode_2DGEQ(), mode_blends() (+30 more)
-
-### Community 66 - "PWM_fan/PWM_fan.cpp"
+### Community 73 - "Temperature/UsermodTemperature.h"
 Cohesion: 0.07
 Nodes (22): PWMFanUsermod, enabled, initDone, _IRQperRotation, last_rpm, _lock, lockFan, maxPWMValuePct (+14 more)
 
-### Community 67 - "rgb-rotary-encoder/readme.md"
+### Community 74 - "ntp.cpp"
 Cohesion: 0.06
 Nodes (39): RGB Encoder Board usermod readme, Original LED mode code by Adam Zeloof, ESP Rotary library, Encoder GPIO wiring (ea, eb, di, optional sw, vdd, gnd), LED Mode 1-3 (ring animation), RGB Rotary Encoder Board (Isotope Engineering, 20 SK6805 LEDs), Usermod settings (LED pin, ea/eb pins, LED Mode, brightness, steps and increment per click), enabled by -D RGB_ROTARY_ENCODER, Rotary Encoder (Brightness and Color) usermod readme (+31 more)
 
-### Community 68 - "wled00/bus_manager.h"
-Cohesion: 0.06
-Nodes (19): BusDigital, _busProperties, _busPtr, _channels, _colorOrder, _colorSum, _driverType, _frequencykHz (+11 more)
+### Community 75 - "Police d'icones wled122 (26 glyphes)"
+Cohesion: 0.04
+Nodes (24): BusDigital, _busProperties, _busPtr, _channels, _colorOrder, _colorSum, _driverType, _frequencykHz (+16 more)
 
-### Community 69 - "icons-ui/demo.html"
+### Community 76 - "MAX17048_v2/MAX17048_v2.cpp"
 Cohesion: 0.05
 Nodes (39): IcoMoon demo.html (liste des glyphes de wled122), Font Test Drive, i-add (U+E18A), i-brightness (U+E2A6), i-cancel (U+E38F), i-confirm (U+E390), i-del (U+E037), i-edit (U+E2C6) (+31 more)
 
-### Community 70 - "extractModeName"
-Cohesion: 0.07
-Nodes (14): UpdateBME280Data(), userLoop(), userSetup(), userLoop(), userLoop(), DisplayType, getInstance(), UpdateBME280Data() (+6 more)
+### Community 77 - "user_fx/user_fx.cpp"
+Cohesion: 0.09
+Nodes (22): Segment::drawLine(), Segment::move(), addPixelColorXY(), blendPixelColorXY(), blur2D(), blurCols(), blurRows(), drawLine() (+14 more)
 
-### Community 71 - "MAX17048_v2/MAX17048_v2.cpp"
+### Community 78 - "data/index.js"
 Cohesion: 0.06
 Nodes (19): Usermod_MAX17048, enabled, firstReadComplete, _HomeAssistantDiscovery, initDone, lastBattPercent, lastBattVoltage, lastCheck (+11 more)
 
-### Community 72 - "wled.cpp"
-Cohesion: 0.07
-Nodes (16): handleDMXOutput(), initDMXOutput(), WS2812FX::setBrightness16(), handleHue(), onHueConnect(), onHueError(), reconnectHue(), sendHuePoll() (+8 more)
+### Community 79 - "WLEDpixelBus/WLEDpixelBus.h"
+Cohesion: 0.13
+Nodes (28): alimente(), attend_mort(), compile_n(), etapes_vues(), lance_faux(), lignes_de(), main(), maj() (+20 more)
 
-### Community 73 - "multi_relay/multi_relay.cpp"
-Cohesion: 0.05
-Nodes (24): MultiRelay, _activeHigh, addrPcf8574, _broadcast, _button, _Command, _delay_str, enabled (+16 more)
+### Community 80 - "ArduinoJson iterateurs"
+Cohesion: 0.10
+Nodes (36): PIRsensorSwitch::switchStrip(), loop(), RotaryEncoderUIUsermod::lampUdated(), doublePressAction(), handleAnalog(), handleButton(), handleIO(), handleOnOff() (+28 more)
 
-### Community 74 - "WLEDpixelBus/WLEDpixelBus.h"
-Cohesion: 0.11
+### Community 81 - "Bus parallele pixels"
+Cohesion: 0.10
 Nodes (10): CctPixel, ColorEncoder, _channelMap, _idxB, _idxCW, _idxG, _idxR, _idxW (+2 more)
 
-### Community 75 - "wled00/FX.cpp"
-Cohesion: 0.07
-Nodes (38): mode_2Ddistortionwaves(), mode_2DHiphotic(), mode_2DLissajous(), mode_2DPulser(), mode_2DSindots(), mode_2Dtartan(), mode_2Dwavingcell(), mode_ColorClouds() (+30 more)
+### Community 82 - "audioreactive_v1/readme.md"
+Cohesion: 0.08
+Nodes (27): colorCTtoRGB(), colorFromDecOrHexString(), colorFromHexString(), colorHStoRGB(), colorKtoRGB(), colorRGBtoXY(), colorXYtoRGB(), loadCustomPalettes() (+19 more)
 
-### Community 76 - "ntp.cpp"
-Cohesion: 0.09
-Nodes (30): Timer, dayEnd, dayStart, hour, minute, monthEnd, monthStart, preset (+22 more)
-
-### Community 77 - "audioreactive_v1/readme.md"
+### Community 83 - "WLEDpixelBus/WLEDpixelBus_RMT.h"
 Cohesion: 0.05
 Nodes (35): Audioreactive V1 usermod README, Install instruction naming 'ADS1115_v2' in custom_usermods, Audio processing data structure for effects (draws nothing itself), Audioreactive V1 usermod (deprecated), Audioreactive V2 (out-of-tree MoonModules/WLED-AudioReactive-Usermod), Compile-time options (SR_DMTYPE, AUDIOPIN, I2S pins, SR_GAIN, SR_AGC, debug flags), I2S analog sampling disables analog buttons, Supported microphones (analog MAX4466/MAX9814, digital I2S INMP441/ICS-43434) (+27 more)
 
-### Community 78 - "data/index.js"
+### Community 84 - "wled.cpp"
+Cohesion: 0.10
+Nodes (27): fast_color_scale(), IRAM_ATTR_YN Segment::getPixelColorXY(), IRAM_ATTR_YN Segment::setPixelColorXY(), Segment::blur2D(), Segment::drawCircle(), Segment::fillCircle(), Segment::moveX(), Segment::moveY() (+19 more)
+
+### Community 85 - "Community 95"
 Cohesion: 0.09
 Nodes (38): busTypeToString(), checkUsed(), checkVersionUpgrade(), cnfReset(), cpBck(), generateListItemHtml(), getPalettesData(), getURL() (+30 more)
 
-### Community 79 - "acces_web.py"
-Cohesion: 0.08
-Nodes (16): _IO_COUNTERS, _JOBOBJECT_BASIC_LIMIT_INFORMATION, _JOBOBJECT_EXTENDED_LIMIT_INFORMATION, _kernel32(), _rattache(), rattache_au_job(), hote_autorise(), operation_git_en_cours() (+8 more)
-
-### Community 80 - "WLEDpixelBus/WLEDpixelBus_RMT.h"
-Cohesion: 0.06
-Nodes (23): Esp8266DmaBus::Esp8266DmaBus(), Esp8266UartBus::Esp8266UartBus(), ParallelBusContext<MaxChannels>::init(), ParallelSpiBus::ParallelSpiBus(), ParlioBus::ParlioBus(), RmtBus, _allocatedCount, _channel (+15 more)
-
-### Community 81 - "ArduinoJson iterateurs"
-Cohesion: 0.07
-Nodes (13): ArrayComparer, _rhs, arrayEquals(), CollectionData, CollectionData::removeElement(), _tail, ObjectComparer, _rhs (+5 more)
-
-### Community 82 - "test_mdns.py"
-Cohesion: 0.10
-Nodes (15): analyse(), cherche(), _nom(), requete(), cherche(), FauxSocket, ip4(), leve() (+7 more)
-
-### Community 83 - "wled00/FX.h"
+### Community 86 - "wled00/pin_manager.h"
 Cohesion: 0.11
-Nodes (26): fast_color_scale(), IRAM_ATTR_YN Segment::getPixelColorXY(), IRAM_ATTR_YN Segment::setPixelColorXY(), Segment::blur2D(), Segment::drawCircle(), Segment::drawLine(), Segment::fillCircle(), Segment::moveX() (+18 more)
+Nodes (24): AsyncWebServerRequest, endBootloaderOTA(), endOTA(), getBootloaderOTAResult(), getOTAResult(), initBootloaderOTA(), initOTA(), bootloopCheckOTA() (+16 more)
 
-### Community 84 - "wled00/pin_manager.h"
+### Community 87 - "usermod_rotary_brightness_color/usermod_rotary_bri"
+Cohesion: 0.05
+Nodes (25): Esp8266DmaBus::Esp8266DmaBus(), Esp8266UartBus::Esp8266UartBus(), getLedTiming(), I2sBus::I2sBus(), ParallelSpiBus::ParallelSpiBus(), ParlioBus::ParlioBus(), RmtBus, _allocatedCount (+17 more)
+
+### Community 88 - "wled00/FX.cpp"
+Cohesion: 0.06
+Nodes (24): add(), arrayAdd(), ArrayRef, ArrayShortcuts, ArrayShortcuts<TArray>::createNestedArray(), ArrayShortcuts<TArray>::createNestedObject(), ArrayShortcuts<TArray>::operator[](), copyArray() (+16 more)
+
+### Community 89 - "HTTP pull et SHA1"
+Cohesion: 0.06
+Nodes (23): MultiRelay, _activeHigh, addrPcf8574, _broadcast, _button, _Command, _delay_str, enabled (+15 more)
+
+### Community 90 - "test_faux_module.py"
 Cohesion: 0.05
 Nodes (37): PinOwner, BusDigital, BusOnOff, BusPwm, Button, DebugOut, DMX, DMX_INPUT (+29 more)
 
-### Community 85 - "delay"
-Cohesion: 0.10
-Nodes (23): backupConfig(), deserializeConfigFromFS(), deserializeConfigSec(), getStringFromJson(), serializeConfigSec(), serializeConfigToFS(), getFreeHeapSize(), JSONBufferGuard (+15 more)
+### Community 91 - "WLEDpixelBus/WLEDpixelBus_SPI.h"
+Cohesion: 0.12
+Nodes (22): builds(), ecrit(), erreur_de(), fabrique_processus(), faux_lance(), faux_pyserial(), leve(), main() (+14 more)
 
-### Community 86 - "HTTP pull et SHA1"
-Cohesion: 0.08
-Nodes (17): HttpPullLightControl, ackTimeout, client, _enabled, FNV_offset_basis, FNV_prime, host, inactivityTimeout (+9 more)
-
-### Community 87 - "assets/battery_info_screen.png"
+### Community 92 - "LD2410_v2/LD2410_v2.cpp"
 Cohesion: 0.08
 Nodes (34): Schematic 01: D1 mini with 100k resistor to ADC0, 18650 battery (+4.2V rail), ADC0 (A0) analog pin, R1 100k resistor (series to ADC0), WEMOS D1 mini (ESP8266), Schematic 02: D1 mini battery wired to 5V and ADC0 via R1, 18650 battery (V+ to 5V and R1, V- to GND), R1 100k resistor (series to ADC0) (+26 more)
 
-### Community 88 - "user_fx/user_fx.cpp"
-Cohesion: 0.07
-Nodes (32): Ant, hasFood, lastBumpUpdate, position, velocity, drawLavaBombs(), drawMagma(), getAntColor() (+24 more)
+### Community 93 - "Usermod encodeur rotatif"
+Cohesion: 0.10
+Nodes (29): Timer, dayEnd, dayStart, hour, minute, monthEnd, monthStart, preset (+21 more)
 
-### Community 89 - "wled00/FX.cpp"
-Cohesion: 0.09
-Nodes (36): ColorFromPalette(), mode_2DBlackHole(), mode_2DColoredBursts(), mode_2Ddna(), mode_2DDNASpiral(), mode_2DDrift(), mode_2Ddriftrose(), mode_2Dfirenoise() (+28 more)
+### Community 94 - "data/common.js"
+Cohesion: 0.11
+Nodes (10): ADS1115Usermod, activeChannel, ads, channelsCount, channelSettings, isEnabled, isInitialized, lastTime (+2 more)
 
-### Community 90 - "ADS1115_v2/ADS1115_v2.cpp"
-Cohesion: 0.07
-Nodes (19): ADS1115Usermod, activeChannel, ads, channelsCount, channelSettings, isEnabled, isInitialized, lastTime (+11 more)
+### Community 95 - "workflows/usermods.yml"
+Cohesion: 0.11
+Nodes (12): UpdateBME280Data(), userLoop(), userSetup(), userLoop(), userLoop(), UpdateBME280Data(), userLoop(), userSetup() (+4 more)
 
-### Community 91 - "workflows/nightly.yml"
+### Community 96 - "ota_update.cpp"
+Cohesion: 0.08
+Nodes (25): beginOTA(), BootloaderUpdateContext, bootloaderOffset, buffer, bytesBuffered, errorMessage, maxBootloaderSize, replySent (+17 more)
+
+### Community 97 - "ADS1115_v2/ADS1115_v2.cpp"
 Cohesion: 0.06
 Nodes (34): env, FORCE_JAVASCRIPT_ACTIONS_TO_NODE24, GITHUB_TOKEN, jobs, nightly, wled_build, name, name (+26 more)
 
-### Community 92 - "WLEDpixelBus/WLEDpixelBus_SPI.h"
+### Community 98 - "wled00/FX.cpp"
 Cohesion: 0.10
 Nodes (20): adafruit/Adafruit BusIO, SPI, build, libArchive, dependencies, adafruit/Adafruit BusIO@1.17.1, adafruit/Adafruit Si7021 Library@1.5.3, finitespace/BME280@3.0.0 (+12 more)
 
-### Community 93 - "LD2410_v2/LD2410_v2.cpp"
+### Community 99 - "BusHub75Matrix"
+Cohesion: 0.09
+Nodes (17): info(), _json(), noeuds(), info(), arrete(), demarre(), demarre_scripte(), m() (+9 more)
+
+### Community 100 - "wled00/fcn_declare.h"
 Cohesion: 0.07
 Nodes (21): LD2410Usermod, default_uart_rx, default_uart_tx, enabled, HomeAssistantDiscovery, initDone, last_movement_state, last_mqtt_sent (+13 more)
 
-### Community 94 - "data/common.js"
+### Community 101 - "BME68X_v2.cpp"
+Cohesion: 0.05
+Nodes (42): BusChannelLayout, channelMap, custom, invertMask, invertOutput, is16bit, numChannels, t0h (+34 more)
+
+### Community 102 - "data/index.js"
 Cohesion: 0.09
 Nodes (19): add(), addOption(), B(), cE(), connectWs(), fetchPinInfo(), doFetch(), tryCaps() (+11 more)
 
-### Community 95 - "AHT10_v2/AHT10_v2.cpp"
+### Community 103 - ".setup"
+Cohesion: 0.11
+Nodes (27): configBackupExists(), resetConfig(), restoreConfig(), verifyConfig(), handleDMXOutput(), initDMXOutput(), appendObjectToFile(), backupFile() (+19 more)
+
+### Community 104 - ".coderabbit.yaml"
 Cohesion: 0.08
 Nodes (20): mqttCreateHassSensor(), mqttInitialize(), mqttPublishIfChanged(), onMqttConnect(), UsermodAHT10, _aht, _ahtType, _checkInterval (+12 more)
 
-### Community 96 - "wled00/fcn_declare.h"
+### Community 105 - "Usermod MPU6050"
+Cohesion: 0.16
+Nodes (22): espion(), enveloppe(), essai_arret(), essai_entrees(), essai_forcer(), essai_pin(), essai_refus(), essai_retour() (+14 more)
+
+### Community 106 - "EspalexaDevice"
+Cohesion: 0.06
+Nodes (39): onAlexaChange(), addDevice(), deviceJsonString(), modelidString(), modeString(), servePage(), typeString(), BrightnessCallbackFunction (+31 more)
+
+### Community 107 - "annuaire_registre.py"
+Cohesion: 0.11
+Nodes (16): Task 5 : registre, présence et lanceur, en_json(), _entier(), Parametre, _port(), valide(), _valide_une(), serveur() (+8 more)
+
+### Community 108 - "e131/ESPAsyncE131.h"
 Cohesion: 0.07
 Nodes (5): PSCometUsermod, UserFxUsermod, Usermod, oappend_shim, um_data
 
-### Community 97 - ".coderabbit.yaml"
+### Community 109 - "wled00/dmx_input.h"
+Cohesion: 0.10
+Nodes (25): ABL_MILLIAMPS_DEFAULT / LED_MILLIAMPS_DEFAULT, Defines de compilation utiles, env:esp32dev, env:esp32s3dev_16mb_opi, env:wled-esp32-cuisine, env:wled-esp32-tv, env:wled-s3-N16R8, env:wled-waveshare-s3-rs485 (+17 more)
+
+### Community 110 - "EleksTube_IPS/TFTs.h"
 Cohesion: 0.06
 Nodes (31): base_branches, enabled, ignore_title_keywords, enabled, enabled, enabled, enabled, early_access (+23 more)
 
-### Community 98 - "EXAMPLE/usermod_v2_example.cpp"
-Cohesion: 0.07
+### Community 111 - "test_build_sauvegarde.py"
+Cohesion: 0.18
+Nodes (19): p_free(), getPresetCache(), handleFileRead(), readNextIntFromFile(), updateFSInfo(), WS2812FX::setUpMatrix(), initMqtt(), applyPresetFromPlaylist() (+11 more)
+
+### Community 112 - "usermod_v2_word_clock/usermod_v2_word_clock.cpp"
+Cohesion: 0.08
 Nodes (12): MyExampleUsermod, enabled, initDone, lastTime, _name, testBool, testFloat, testInt (+4 more)
 
-### Community 99 - "pwm_outputs/pwm_outputs.cpp"
+### Community 113 - "Systeme de particules 1D"
 Cohesion: 0.09
 Nodes (12): PwmOutput, bit_depth_, channel_, duty_, enabled_, freq_, pin_, PwmOutputsUsermod (+4 more)
 
-### Community 100 - "data/index.js"
+### Community 114 - "AGENTS.md (consignes amont)"
 Cohesion: 0.12
 Nodes (32): delP(), gId(), parseInfo(), requestJson(), rptSeg(), rSegs(), selGrp(), selSeg() (+24 more)
 
-### Community 101 - "e131/ESPAsyncE131.h"
+### Community 115 - "boblight/boblight.cpp"
 Cohesion: 0.09
 Nodes (16): e131_packet_callback_function, E131Priority, priority, seconds, setupTime, ESPAsyncE131, ACN_ID, ART_ID (+8 more)
 
-### Community 102 - "BME68X_v2/BME68X_v2.cpp"
+### Community 116 - "bus_wrapper.h"
 Cohesion: 0.07
 Nodes (5): UsermodBME68X::addToConfig(), UsermodBME68X::addToJsonInfo(), UsermodBME68X::HomeAssistantDiscovery(), UsermodBME68X::InfoHelper(), UsermodBME68X::readFromConfig()
 
-### Community 103 - "wled00/dmx_input.h"
-Cohesion: 0.10
-Nodes (15): createConfig(), createPersonalities(), DMXInput, connected, dmxdata, dmxDataLock, enPin, identify (+7 more)
+### Community 117 - "SN_Photoresistor/SN_Photoresistor.h"
+Cohesion: 0.08
+Nodes (17): createConfig(), createPersonalities(), DMXInput, connected, dmxdata, dmxDataLock, enPin, identify (+9 more)
 
-### Community 104 - "EleksTube_IPS/TFTs.h"
+### Community 118 - "deep_sleep/deep_sleep.cpp"
+Cohesion: 0.08
+Nodes (15): DeepSleepUsermod, delaycounter, enabled, enableTouchWakeup, initDone, lastLoopTime, _name, noPull (+7 more)
+
+### Community 119 - "sht.cpp"
 Cohesion: 0.10
 Nodes (17): TFTs, blanked, bufferedDigit, chip_select, digitB, digitColor, digitG, digitOffset (+9 more)
 
-### Community 105 - "Si7021_MQTT_HA/Si7021_MQTT_HA.cpp"
+### Community 120 - "JackState"
 Cohesion: 0.09
 Nodes (18): Si7021_MQTT_HA, enabled, haAutoDiscovery, mqttAbsoluteHumidityTopic, mqttDewPointTopic, mqttHeatIndexTopic, mqttHumidityTopic, mqttInitialized (+10 more)
 
-### Community 106 - "ST7789_display/ST7789_display.cpp"
-Cohesion: 0.08
-Nodes (18): St7789DisplayUsermod, displayTurnedOff, enabled, knownBrightness, knownEffectIntensity, knownEffectSpeed, knownHour, knownIp (+10 more)
+### Community 121 - "colors.cpp"
+Cohesion: 0.04
+Nodes (32): UsermodTemperature::addToConfig(), UsermodTemperature::addToJsonInfo(), UsermodTemperature::appendConfigData(), UsermodTemperature::findSensor(), UsermodTemperature::getTemperature(), UsermodTemperature::loop(), UsermodTemperature::readFromConfig(), UsermodTemperature::readTemperature() (+24 more)
 
-### Community 107 - "Temperature/UsermodTemperature.h"
-Cohesion: 0.06
-Nodes (23): UsermodTemperature, _data_fx, degC, _domoticzIDX, enabled, HApublished, idx, initDone (+15 more)
-
-### Community 108 - "usermod_v2_word_clock/usermod_v2_word_clock.cpp"
+### Community 122 - "shutil"
 Cohesion: 0.09
 Nodes (15): WordClockUsermod, displayItIs, lastTime, lastTimeMinutes, ledOffset, maskHours, maskHoursMea, maskItIs (+7 more)
 
-### Community 109 - "fastled_slim.h"
+### Community 123 - "test_build_web_sauvegarde.py"
+Cohesion: 0.12
+Nodes (11): FauxDetecte, perd_le_pin(), enveloppe(), essai_fin_avant_liberation(), lent(), sauvegarde(), adresse_fermee(), essai_exclusion() (+3 more)
+
+### Community 124 - "Plan annuaire WLED lot 2 (compilation, téléversement, sauvegardes)"
+Cohesion: 0.05
+Nodes (61): Plan annuaire WLED lot 2 (compilation, téléversement, sauvegardes), A10 Serveur de l'outil et tuile de l'annuaire, A11 Page de l'outil, A12 Documentation, spec et recette, A1 Reports du lot 1, A2 Métadonnées du firmware, A3 Faux module étendu, A4 Client HTTP vers un module (+53 more)
+
+### Community 125 - "timezone/ReadMe.md"
 Cohesion: 0.08
-Nodes (20): mode_2DSunradiation(), ease8InOutQuad(), fill_gradient_RGB(), fill_solid_RGB(), HeatColor(), hsv2rgb_rainbow(), lerp16by8(), operator+() (+12 more)
+Nodes (18): St7789DisplayUsermod, displayTurnedOff, enabled, knownBrightness, knownEffectIntensity, knownEffectSpeed, knownHour, knownIp (+10 more)
 
-### Community 110 - "Annuaire des outils WLED"
-Cohesion: 0.09
-Nodes (29): Emplacements des secrets d'un projet WLED, Configuration personnelle du fork (override, cenv, my_config.h), custom_usermods (activation des usermods), Defines de compilation utiles, Tables de partitions ESP32, Structure de platformio.ini, Aide-mémoire ESP32-S3 N16R8, Usermod audioreactive (micro I2S) (+21 more)
+### Community 126 - "wled00/bus_manager.h"
+Cohesion: 0.08
+Nodes (29): Ant, hasFood, lastBumpUpdate, position, velocity, getAntColor(), getFoodColor(), handleBoundary() (+21 more)
 
-### Community 111 - "wled00/bus_manager.h"
-Cohesion: 0.07
-Nodes (8): make_unique(), ColorOrderMap, _mappings, ColorOrderMapEntry, getBus(), getCustomText(), getSegmentCCT(), make_unique()
+### Community 127 - "Effets FX classiques"
+Cohesion: 0.08
+Nodes (7): rubans.json (catalogue des rubans), ColorOrderMap, _mappings, ColorOrderMapEntry, getBus(), getCustomText(), make_unique()
 
-### Community 112 - "multi_relay/multi_relay.cpp"
-Cohesion: 0.11
-Nodes (17): MultiRelay::addToConfig(), MultiRelay::addToJsonInfo(), MultiRelay::addToJsonState(), MultiRelay::appendConfigData(), MultiRelay::getValue(), MultiRelay::handleButton(), MultiRelay::handleOffTimer(), MultiRelay::InitHtmlAPIHandle() (+9 more)
-
-### Community 113 - ".loop"
-Cohesion: 0.11
-Nodes (24): handleArtnetPollReply(), handleDDPPacket(), handleDMXData(), handleE131Packet(), prepareArtnetPollReply(), sendArtnetPollReply(), handleWiZdata(), ArtPollReply (+16 more)
-
-### Community 114 - "workflows/release.yml"
+### Community 128 - "timezone/Timezone.h"
 Cohesion: 0.07
 Nodes (28): env, FORCE_JAVASCRIPT_ACTIONS_TO_NODE24, jobs, release, wled_build, name, on, push (+20 more)
 
-### Community 115 - "WebSocket et JSON API"
-Cohesion: 0.14
-Nodes (18): barre_json(), _occupe(), outils_vivants(), respondModeData(), serializeInfo(), serializeModeNames(), serializeNetworks(), serializeNodes() (+10 more)
+### Community 129 - "month_t"
+Cohesion: 0.15
+Nodes (13): month_t, Apr, Aug, Dec, Feb, Jan, Jul, Jun (+5 more)
 
-### Community 116 - "deep_sleep/deep_sleep.cpp"
-Cohesion: 0.08
-Nodes (14): DeepSleepUsermod, delaycounter, enabled, enableTouchWakeup, initDone, lastLoopTime, _name, noPull (+6 more)
-
-### Community 117 - "usermod_v2_auto_save/usermod_v2_auto_save.cpp"
-Cohesion: 0.08
-Nodes (16): AutoSaveUsermod, autoSaveAfter, _autoSaveAfterSec, _autoSaveApplyOnBoot, _autoSaveEnabled, autoSaveIgnorePresets, _autoSavePreset, enabled (+8 more)
-
-### Community 118 - "wled00/bus_config.h"
+### Community 130 - "toki/Toki.h"
 Cohesion: 0.13
-Nodes (13): busTypeIsHub75(), BusManager::add(), getNumBusses(), getNumVirtualBusses(), deserializeConfig(), sumPinsRequired(), validatePinsAndTypes(), WS2812FX::finalizeInit() (+5 more)
+Nodes (8): ArJsonRequestHandlerFunction, AsyncCallbackJsonWebHandler, _contentLength, _maxContentLength, maxJsonBufferSize, _method, _onRequest, _uri
 
-### Community 119 - "CONTRIBUTING.md WLED Contribution Guide"
-Cohesion: 0.08
-Nodes (27): C++ Code Style (naming, feature flags, math, formatting), ESP32 Tasks and Synchronization, Hot-Path Code (Pixel Pipeline) Rules, HUMAN_ONLY Markers, HUMAN_ONLY Markers (CI/CD guide), C++ Coding Conventions, Bit Shifts Over Division on RISC-V, const, constexpr, static_assert and Static Methods (+19 more)
-
-### Community 120 - "WLEDpixelBus/WLEDpixelBus_BitBang.h"
+### Community 131 - "BasicJsonDocument"
 Cohesion: 0.09
 Nodes (19): BBstate, allMask, allowInterrupts, channelCount, encodeBuffer, encodeBufferSize, latchCycles, period (+11 more)
 
-### Community 121 - "principal"
-Cohesion: 0.13
-Nodes (28): acces_barre.py : barre d'accès, lit le registre par import différé, acces_repli.py : service worker et page de repli, acces_web.py : PORT_ANNUAIRE, classe Acces, jeton, cookie, contrôle d'Origine, annuaire_lanceur.py : Lanceur (Job Object, consoles), annuaire_outils.py : serveur de l'annuaire (Serveur, fabrique_gestionnaire, principal), annuaire_presence.py : fiches de présence, annuaire_registre.py : Parametre, Outil, OUTILS, valide(), Portage du socle de l'annuaire Tasmota dans le paquet outils_wled (+20 more)
-
-### Community 122 - "INA226_v2/INA226_v2.cpp"
+### Community 132 - "user_fx/README.md"
 Cohesion: 0.07
 Nodes (26): UsermodINA226, _checkIntervalMs, _currentOffsetMa, _currentRangeMa, _decimalFactor, _i2cAddress, _ina226, _initDone (+18 more)
 
-### Community 123 - "timezone/ReadMe.md"
+### Community 133 - "mpu6050_imu/usermod_gyro_surge.h"
 Cohesion: 0.09
 Nodes (27): En-tete de licence de time.c (Time library), GNU LGPL 2.1 ou ulterieure (Time library), time.c : fonctions de bas niveau pour l'heure et la date (Michael Margolis 2009-2014), Depot amont PaulStoffregen/Time, Historique des versions de Time (1.0 a 1.4), Arduino Time Library : Readme (distribution modifiee pour WLED), breakTime(time, &tm), hour(t), minute(t), second(t), day(t), weekday(t), month(t), year(t) (+19 more)
 
-### Community 124 - "CONTRIBUTING.md WLED Contribution Guide"
-Cohesion: 0.09
-Nodes (26): Branch and Release Structure, Build Commands and Debug Build, CI/CD Pipeline, General Rules, Generated html_ and js_ Headers, Usermod Pin Ownership via PinManager, Project Structure, Usermod IDs (+18 more)
+### Community 134 - "wled00/um_manager.cpp"
+Cohesion: 0.07
+Nodes (16): alexaInit(), handleAlexa(), handleHue(), onHueConnect(), onHueError(), reconnectHue(), sendHuePoll(), presetNeedsSaving() (+8 more)
 
-### Community 125 - "AsyncCallbackJsonWebHandler"
-Cohesion: 0.09
-Nodes (13): ArJsonRequestHandlerFunction, AsyncCallbackJsonWebHandler, _contentLength, _maxContentLength, maxJsonBufferSize, _method, _onRequest, _uri (+5 more)
-
-### Community 126 - "toki/Toki.h"
-Cohesion: 0.10
-Nodes (6): WledRealtimeClient, Toki, fullSecondMillis, tick, timeSrc, unix
-
-### Community 127 - "colors.cpp"
-Cohesion: 0.11
-Nodes (21): AudioReactive::removeAudioPalettes(), colorCTtoRGB(), colorFromDecOrHexString(), colorFromHexString(), colorKtoRGB(), colorRGBtoXY(), colorXYtoRGB(), generateHarmonicRandomPalette() (+13 more)
-
-### Community 128 - "assets/pcb.png"
+### Community 135 - "SN_Photoresistor/SN_Photoresistor.h"
 Cohesion: 0.10
 Nodes (27): Assembled ESP07 controller photo (enclosure with OLED temp), ESP-07S controller board with external antenna, Fused DC power input and wiring (10A max), Sealed ABS enclosure with cable glands and connectors, Controller PCB rev0.7 layout render, ESP-07S controller PCB rev0.7 (board design by SK, 2020), I2C, serial and GPIO breakout headers, LED output header (DATA, CI, GND) and power out (+19 more)
 
-### Community 129 - "user_fx/README.md"
+### Community 136 - "WizMoteMessageStructure"
+Cohesion: 0.18
+Nodes (11): WizMoteMessageStructure, batLevel, button, byte10, byte11, byte12, byte13, dt1 (+3 more)
+
+### Community 137 - "um_manager.cpp"
 Cohesion: 0.12
 Nodes (26): Usermod user FX readme (custom effect tutorial), beatsin16_t(), SEGMENT.color_from_palette(), Combining multiple effects in one usermod, Diffusion Fire 2D effect (mode_diffusionfire), Effect metadata string (name@params;colors;palette;flags;defaults), WLED effect syntax elements (SEGMENT, SEGENV, SEGLEN, strip.now, helpers), FastLED library (+18 more)
 
-### Community 130 - "mpu6050_imu/usermod_gyro_surge.h"
+### Community 138 - "modules.py"
+Cohesion: 0.09
+Nodes (16): AutoSaveUsermod, autoSaveAfter, _autoSaveAfterSec, _autoSaveApplyOnBoot, _autoSaveEnabled, autoSaveIgnorePresets, _autoSavePreset, enabled (+8 more)
+
+### Community 139 - "wled00/ir.cpp"
 Cohesion: 0.10
 Nodes (13): GyroSurge, enabled, filter, last_sample, max, _name, sensitivity, xir_filter (+5 more)
 
-### Community 131 - "wled00/playlist.cpp"
-Cohesion: 0.11
-Nodes (18): deserializeSegment(), deserializeState(), differs(), SegmentCopy, parseLx(), parseLxJson(), handlePlaylist(), loadPlaylist() (+10 more)
-
-### Community 132 - "wled00/um_manager.cpp"
+### Community 140 - "audioreactive_v1/audio_source.h"
 Cohesion: 0.10
 Nodes (11): getCount(), Usermod::appendConfigData(), UsermodManager::addToConfig(), UsermodManager::addToJsonInfo(), UsermodManager::addToJsonState(), UsermodManager::appendConfigData(), UsermodManager::getModCount(), UsermodManager::getUMData() (+3 more)
 
-### Community 133 - "AGENTS.md (consignes amont)"
-Cohesion: 0.17
-Nodes (20): Agent controleur-secrets, Agent preparateur-push, Verdict de pré-push (on peut pousser ou stop), Agent relecteur-docs, Contrôles de cohérence documentation et code, Commande /commite, Porte de contrôle de secrets avant commit, Push sur origin après preparateur-push (+12 more)
-
-### Community 134 - "timezone/Timezone.h"
-Cohesion: 0.14
-Nodes (15): year(), TimeChangeRule, dow, hour, month, offset, week, Timezone (+7 more)
-
-### Community 135 - "workflows/pr-merge.yaml"
+### Community 141 - "handleSettingsSet"
 Cohesion: 0.08
 Nodes (24): ACTOR, GITHUB_TOKEN, PR_NUMBER, PR_TITLE, PR_URL, jobs, notify, name (+16 more)
 
-### Community 136 - "Battery/UMBattery.h"
+### Community 142 - "EleksTube_IPS/ChipSelect.h"
 Cohesion: 0.11
 Nodes (7): UMBattery, calibration, level, maxVoltage, minVoltage, voltage, voltageMultiplier
 
-### Community 137 - "fastled_slim.h"
-Cohesion: 0.14
-Nodes (15): adjust_color(), CHSV32, CHSV32::CHSV32(), CRGBW, hsv2rgb(), hsv2rgb_spectrum(), rgb2hsv(), mode_copy_segment() (+7 more)
-
-### Community 138 - "wled00/ir.cpp"
+### Community 143 - "I2SSource"
 Cohesion: 0.31
 Nodes (22): applyRepeatActions(), changeColor(), changeEffect(), changeEffectIntensity(), changeEffectSpeed(), changePalette(), changeWhite(), decBrightness() (+14 more)
 
-### Community 139 - "audioreactive_v1/audio_source.h"
+### Community 144 - "ChipSelect"
 Cohesion: 0.13
 Nodes (4): ES7243, ES8388Source, I2SSource, SPH0654
 
-### Community 140 - "EleksTube_IPS/ChipSelect.h"
+### Community 145 - "wled00/improv.cpp"
 Cohesion: 0.12
 Nodes (4): ChipSelect, all_off, all_on, digits_map
 
-### Community 141 - "sensors_to_mqtt/sensors_to_mqtt.cpp"
+### Community 146 - "WireguardUsermod"
 Cohesion: 0.11
 Nodes (16): UserMod_SensorsToMQTT, initialized, mqttEco2Topic, mqttHumidityTopic, mqttIaqTopic, mqttInitialized, mqttPressureTopic, mqttTemperatureTopic (+8 more)
 
-### Community 142 - "usermod_v2_ping_pong_clock/usermod_v2_ping_pong_cl"
+### Community 147 - "Wire"
 Cohesion: 0.09
 Nodes (14): PingPongClockUsermod, baseH, baseHH, baseM, baseMM, colon1, colon2, colonOn (+6 more)
 
-### Community 143 - "FXparticleSystem.h"
-Cohesion: 0.14
-Nodes (14): calcForce_dv(), calculateEllipseBrightness(), checkBoundsAndWrap(), limitSpeed(), PSadvancedParticle, PSadvancedParticle1D, PSparticle, PSparticle1D (+6 more)
+### Community 148 - "pixels_dice_tray/pixels_dice_tray.cpp"
+Cohesion: 0.16
+Nodes (15): RotaryEncoderUIUsermod::changeBrightness(), RotaryEncoderUIUsermod::changeCCT(), RotaryEncoderUIUsermod::changeCustom(), RotaryEncoderUIUsermod::changeEffect(), RotaryEncoderUIUsermod::changeEffectIntensity(), RotaryEncoderUIUsermod::changeEffectSpeed(), RotaryEncoderUIUsermod::changeHue(), RotaryEncoderUIUsermod::changePalette() (+7 more)
 
-### Community 144 - "Wire"
-Cohesion: 0.17
-Nodes (7): MultiRelay::IOexpanderRead(), MultiRelay::IOexpanderWrite(), Wire, i2cReadingISR(), DS1307RTC, exists, tmElements_t
+### Community 149 - "time_t"
+Cohesion: 0.12
+Nodes (23): ImprovRPCType, Command_Wifi, Request_Info, Request_Scan, Request_State, handleImprovPacket(), handleImprovWifiScan(), ImprovPacketByte (+15 more)
 
-### Community 145 - "Internal_Temperature_v2/Internal_Temperature_v2.cp"
+### Community 150 - "wireguard/wireguard.cpp"
+Cohesion: 0.12
+Nodes (9): canConvertNumber(), CollectionData::removeSlot(), FloatTraits<T, 4 /*32bits*/>, exponent_max, mantissa_bits, mantissa_max, make_float(), parseNumber() (+1 more)
+
+### Community 151 - "data/index.js"
 Cohesion: 0.09
 Nodes (14): InternalTemperatureUsermod, activationThreshold, _enabled, isAboveThreshold, isEnabled, lastTime, loopInterval, minLoopInterval (+6 more)
 
-### Community 146 - "LDR_Dusk_Dawn_v2/LDR_Dusk_Dawn_v2.cpp"
+### Community 152 - "Annuaire des outils WLED"
 Cohesion: 0.10
 Nodes (15): LDR_Dusk_Dawn_v2, initDone, lastMillis, ldrEnabled, ldrEnabledPreviously, ldrLEDState, ldrOffCount, ldrOffPreset (+7 more)
 
-### Community 147 - "pixels_dice_tray/pixels_dice_tray.cpp"
+### Community 153 - "wled00/bus_manager.h"
 Cohesion: 0.11
-Nodes (14): addToConfig(), addToJsonInfo(), addToJsonState(), handleButton(), loop(), PixelsDiceTrayUsermod, ble_scan_duration_sec, dice_settings (+6 more)
+Nodes (14): addToConfig(), addToJsonInfo(), addToJsonState(), appendConfigData(), handleButton(), PixelsDiceTrayUsermod, ble_scan_duration_sec, dice_settings (+6 more)
 
-### Community 148 - "usermod_v2_klipper_percentage/usermod_v2_klipper_p"
+### Community 154 - "Systeme de particules 1D"
 Cohesion: 0.11
 Nodes (9): klipper_percentage, direction, _enabled, errorMessage, ip, lastTime, _name, printPercent (+1 more)
 
-### Community 149 - "wireguard/wireguard.cpp"
+### Community 155 - "wled00/FX.h"
 Cohesion: 0.09
 Nodes (11): WireguardUsermod, endpoint_address, endpoint_port, is_enabled, lastTime, local_ip, posix_tz, preshared_key (+3 more)
 
-### Community 150 - "wled00/colors.cpp"
-Cohesion: 0.10
-Nodes (13): BusManager::updateGammaUse(), GammaCurve, b, c, c1, g, ginv, k (+5 more)
+### Community 156 - "sht.cpp"
+Cohesion: 0.14
+Nodes (10): ShtUsermod::addToConfig(), ShtUsermod::appendConfigData(), ShtUsermod::appendDeviceToMqttDiscoveryMessage(), ShtUsermod::cleanup(), ShtUsermod::initShtTempHumiditySensor(), ShtUsermod::loop(), ShtUsermod::onMqttConnect(), ShtUsermod::publishHomeAssistantAutodiscovery() (+2 more)
 
-### Community 151 - "data/index.js"
+### Community 157 - "attributes"
+Cohesion: 0.09
+Nodes (15): BusManager::updateGammaUse(), GammaCurve, b, c, c1, g, ginv, k (+7 more)
+
+### Community 158 - "wled_ADCmanager/wled_ADCmanager.h"
 Cohesion: 0.13
 Nodes (23): fromHex(), fromRgb(), fromW(), genPalPrevCss(), hexEnter(), isEmpty(), isRgbBlack(), pC() (+15 more)
 
-### Community 152 - "wled_ADCmanager/wled_ADCmanager.h"
+### Community 159 - "BootloaderImageSizer"
+Cohesion: 0.11
+Nodes (6): AudioReactive::getCRGBForBand(), AudioReactive::removeAudioPalettes(), fftAddAvg(), FFTcode(), FFTmathType, removeUsermodPalettes()
+
+### Community 160 - "workflows/stale.yml"
 Cohesion: 0.21
 Nodes (4): WLEDAdcManager, _cali, _ctx, _mutex
 
-### Community 153 - "annuaire_registre.py"
-Cohesion: 0.13
-Nodes (12): Task 5 : registre, présence et lanceur, en_json(), _entier(), Parametre, _port(), valide(), _valide_une(), principal() (+4 more)
-
-### Community 154 - "ArduinoJson iterateurs"
-Cohesion: 0.14
-Nodes (8): canConvertNumber(), FloatTraits<T, 4 /*32bits*/>, exponent_max, mantissa_bits, mantissa_max, make_float(), parseNumber(), VariantSlotDiff
-
-### Community 155 - "wled00/image_loader.cpp"
+### Community 161 - ".loop"
 Cohesion: 0.11
 Nodes (5): Segment::resetIfRequired(), mode_image(), endImagePlayback(), openGif(), renderImageToSegment()
 
-### Community 156 - "workflows/stale.yml"
+### Community 162 - "delay"
 Cohesion: 0.09
 Nodes (21): jobs, stale, name, on, schedule, workflow_dispatch, cron, runs-on (+13 more)
 
-### Community 157 - "usermod_v2_four_line_display_ALT/usermod_v2_four_l"
-Cohesion: 0.16
-Nodes (13): delay, FourLineDisplayUsermod::draw2x2GlyphIcons(), FourLineDisplayUsermod::drawArrow(), FourLineDisplayUsermod::drawStatusIcons(), FourLineDisplayUsermod::networkOverlay(), FourLineDisplayUsermod::onUpdateBegin(), FourLineDisplayUsermod::overlay(), FourLineDisplayUsermod::overlayLogo() (+5 more)
+### Community 163 - "wled00/FX.cpp"
+Cohesion: 0.13
+Nodes (9): my92xx, _channels, _chips, _command, _model, _pin_dcki, _pin_di, _state (+1 more)
 
-### Community 158 - "MY9291/MY92xx.h"
-Cohesion: 0.10
-Nodes (14): my92xx, _channels, _chips, my92xx_cmd_t, _command, _model, my92xx_model_t, MY92XX_MODEL_MY9231 (+6 more)
-
-### Community 159 - "TTGO-T-Display/README.md"
+### Community 164 - "timezone/Timezone.h"
 Cohesion: 0.11
 Nodes (22): generate_roll_info.py producing roll_info.h, Bodmer/TFT_eSPI library (optional TFT GUI), TFT GUI (Status, Effect Control, Roll Info screens), LILYGO T-QT Pro board (8MB flash), ST7789_display usermod README, platformio.ini build flags (ST7789_DRIVER, TFT pins), ST7789 TFT IPS 240x240 display, Displayed info (time, SSID, IP, RSSI, brightness, effect, palette, mA) (+14 more)
 
-### Community 160 - "pixelforge/omggif.js"
+### Community 165 - "strcmp_P"
 Cohesion: 0.12
 Nodes (6): GifReader(), GifReaderLZWOutputIndexStream(), GifWriter(), GifWriterOutputLZWCodeStream(), emit_bytes_to_buffer(), emit_code()
 
-### Community 161 - "Contraintes du lot 1 de l'annuaire"
+### Community 166 - "cdata.js"
 Cohesion: 0.15
-Nodes (19): Convention de tests Tasmota (verifie, ECHECS, dernière ligne VERT ou ROUGE), Plan des ports : annuaire 7810, configurateur 7811, contrôle 7812, build 7813, faux module 7819, Python 3.11 du penv PlatformIO, stdlib seule, Tâche 8 : lancement par VS Code et finitions, Tâche VS Code de l'annuaire (runOn folderOpen), test_tout.py : lance chaque test_*.py en sous-processus, Variables OUTILS_WLED_* et dossier de données outils_wled, Arborescence outils_wled/ et paquet Python (+11 more)
+Nodes (17): En-têtes html_*.h et js_*.h générés, isAlreadyBuilt() (cdata.js:226-240), adoptVersionAndRepo(), CleanCSS, fs, hexdump(), inline, isAlreadyBuilt() (+9 more)
 
-### Community 162 - "wled_espnow/wled_espnow.h"
+### Community 167 - "fastled_slim.h"
 Cohesion: 0.12
 Nodes (9): EspNow, espnow_frame_format_t, _rcvdCB, _running, _sentCB, _espnowRecvCB(), _espnowSentCB(), wifi_pkt_rx_ctrl_t (+1 more)
 
-### Community 163 - "package.json"
+### Community 168 - "Barre d'accès de l'annuaire"
 Cohesion: 0.11
 Nodes (20): author, bugs, url, dependencies, clean-css@^5.3.3, html-minifier-terser@^7.2.0, nodemon@^3.1.14, web-resource-inliner@^7.0.0 (+12 more)
 
-### Community 164 - "UM_Data_Types"
-Cohesion: 0.09
-Nodes (19): UM_Data_Types, UMT_BYTE, UMT_BYTE_ARR, UMT_DOUBLE, UMT_DOUBLE_ARR, UMT_FLOAT, UMT_FLOAT_ARR, UMT_INT16 (+11 more)
+### Community 169 - "principal"
+Cohesion: 0.12
+Nodes (9): MultiRelay::IOexpanderRead(), MultiRelay::IOexpanderWrite(), RTCUsermod, disabled, lastTime, Wire, i2cReadingISR(), DS1307RTC (+1 more)
 
-### Community 165 - "Cronixie/Cronixie.cpp"
+### Community 170 - "package.json"
 Cohesion: 0.14
 Nodes (6): UsermodCronixie, backlight, cronixieDisplay, _digitOut, dP, lastTime
 
-### Community 166 - "multi_relay/readme.md"
+### Community 171 - "Cronixie/Cronixie.cpp"
 Cohesion: 0.10
 Nodes (21): multi_relay usermod README, Compile-time defaults (MULTI_RELAY_PINS, DELAYS, EXTERNALS, INVERTS, MAX_RELAYS), Home Assistant discovery (MULTI_RELAY_HA_DISCOVERY), HTTP API /relays (status, switch, toggle), custom_usermods install (multi_relay), JSON API MultiRelay object, Multi Relay usermod, my_config.h with WLED_USE_MY_CONFIG (+13 more)
 
-### Community 167 - "Temperature/Temperature.cpp"
-Cohesion: 0.10
-Nodes (8): mode_temperature(), UsermodTemperature::addToConfig(), UsermodTemperature::addToJsonInfo(), UsermodTemperature::appendConfigData(), UsermodTemperature::findSensor(), UsermodTemperature::readFromConfig(), UsermodTemperature::readTemperature(), UsermodTemperature::setup()
+### Community 172 - "validate_modules.py"
+Cohesion: 0.13
+Nodes (9): custom_usermods, -D DMTYPE (sample.ini) contre SR_DMTYPE (usermod), platformio_override.sample.ini, WLED_LED_GPIO_USERMODS.md, check_elf_modules(), count_usermod_objects(), _get_readelf_path(), read_lines() (+1 more)
 
-### Community 168 - "wled00/bus_manager.h"
-Cohesion: 0.10
-Nodes (10): BusPlaceholder, _channels, _colorOrder, _driverType, _frequency, _milliAmpsMax, _milliAmpsPerLed, _pins (+2 more)
+### Community 173 - "Multi Relay usermod"
+Cohesion: 0.07
+Nodes (17): busTypeIsHub75(), BusManager::add(), BusPlaceholder, _channels, _colorOrder, _driverType, _frequency, _milliAmpsMax (+9 more)
 
-### Community 169 - "externe"
-Cohesion: 0.12
-Nodes (4): AudioReactive::getCRGBForBand(), fftAddAvg(), FFTcode(), FFTmathType
-
-### Community 170 - "audioreactive_v1/audio_source.h"
+### Community 174 - "Temperature.cpp"
 Cohesion: 0.11
 Nodes (8): AdcContinuousSource, _audioPin, _lastADCsample, AudioSource, _blockSize, _initialized, _sampleRate, _sampleScale
 
-### Community 171 - "pixels_dice_tray/tft_menu.h"
+### Community 175 - "wled_math.cpp"
 Cohesion: 0.12
-Nodes (8): DiceSettings, configured_die_names, roll_label, DiceUpdate, battery_updates, connected_die_ids, dice_list, roll_updates
+Nodes (19): attend_mort(), de_type(), fin_env(), essai_arret_doux(), essai_arret_immediat_pio(), essai_arret_immediat_reseau(), fiche(), reseau() (+11 more)
 
-### Community 172 - "strncmp_P"
-Cohesion: 0.13
-Nodes (8): value, onMqttMessage(), RotaryEncoderUIUsermod::re_findModeStrings(), pgm_p, address, strcmp_P(), strlen_P(), strncmp_P()
-
-### Community 173 - "Fix_unreachable_netservices_v2/usermod_Fix_unreach"
+### Community 176 - "fastled_slim.h"
 Cohesion: 0.12
 Nodes (7): FixUnreachableNetServices, m_connectedWiFi, m_lastTime, m_pingCount, m_pingDelayMs, m_pingOpt, m_updateConfig
 
-### Community 174 - "BH1750_v2/BH1750_v2.h"
+### Community 177 - "Gestion des segments WS2812FX"
 Cohesion: 0.10
-Nodes (18): Usermod_BH1750, enabled, getLuminanceComplete, _HomeAssistantDiscovery, initDone, lastLux, lastMeasurement, lastSend (+10 more)
+Nodes (6): WledRealtimeClient, Toki, fullSecondMillis, tick, timeSrc, unix
 
-### Community 175 - "pov_display/bmpimage.h"
+### Community 178 - "audioreactive_v1/audio_source.h"
+Cohesion: 0.09
+Nodes (20): checkBoundSensor(), Usermod_BH1750, enabled, getLuminanceComplete, _HomeAssistantDiscovery, initDone, lastLux, lastMeasurement (+12 more)
+
+### Community 179 - "Fix_unreachable_netservices_v2/usermod_Fix_unreach"
 Cohesion: 0.14
 Nodes (7): BMPimage, filename, _imageOffset, _loaded, _valid, read16(), read32()
 
-### Community 176 - "PIR_sensor_switch/PIR_sensor_switch.cpp"
+### Community 180 - "Usermod_BH1750"
 Cohesion: 0.13
 Nodes (9): PIRsensorSwitch::addToConfig(), PIRsensorSwitch::addToJsonInfo(), PIRsensorSwitch::appendConfigData(), PIRsensorSwitch::handleOffTimer(), PIRsensorSwitch::isDayTime(), PIRsensorSwitch::onMqttConnect(), PIRsensorSwitch::readFromConfig(), PIRsensorSwitch::readFromJsonState() (+1 more)
 
-### Community 177 - "usermod_rotary_brightness_color/usermod_rotary_bri"
+### Community 181 - "pixelforge/omggif.js"
 Cohesion: 0.11
 Nodes (15): RotaryEncoderBrightnessColor, button_state, currentTime, Enc_A, Enc_A_prev, Enc_B, fadeAmount, fastled_col (+7 more)
 
-### Community 178 - "usermod_v2_rotary_encoder_ui_ALT/usermod_v2_rotary"
-Cohesion: 0.17
-Nodes (15): RotaryEncoderUIUsermod::changeBrightness(), RotaryEncoderUIUsermod::changeCCT(), RotaryEncoderUIUsermod::changeCustom(), RotaryEncoderUIUsermod::changeEffect(), RotaryEncoderUIUsermod::changeEffectIntensity(), RotaryEncoderUIUsermod::changeEffectSpeed(), RotaryEncoderUIUsermod::changeHue(), RotaryEncoderUIUsermod::changePalette() (+7 more)
-
-### Community 179 - "Segment et donnees FX"
+### Community 182 - "docs/securecode.instructions.md"
 Cohesion: 0.15
 Nodes (9): color_blend16(), Segment::isPixelXYClipped(), Segment::beginDraw(), Segment::currentBri(), Segment::currentCCT(), Segment::handleTransition(), Segment::startTransition(), Segment::updateTransitionProgress() (+1 more)
 
-### Community 180 - "docs/securecode.instructions.md"
+### Community 183 - "espalexa/Espalexa.h"
 Cohesion: 0.15
 Nodes (19): AGENTS.md WLED AI Coding Agent Reference, Software FMEA for Reliability Debates, Security Hardening Pointer, Credentials and Secrets in Workflows, WLED Security Review Low Noise Mode, WLED Constraints and Trust Boundary Model, CRITICAL Rules 1 to 12, WLED Security Review Standards (+11 more)
 
-### Community 181 - "IMPORTANT Rules 13 to 28"
-Cohesion: 0.13
-Nodes (18): ESP32 PSRAM Guidelines, Strings and Memory Rules, Memory, Allocation and Heap Fragmentation, Avoid Variable Length Arrays, ADC Version-Aware Best Practices, WLED Allocation Wrappers and PSRAM Guidelines, GPIO Best Practices and Pin Manager, Migrating ESP-IDF v4.4 to v5.x (+10 more)
+### Community 184 - "load_usermods.py"
+Cohesion: 0.12
+Nodes (7): build.libArchive=false dans library.json, cached_add_includes(), find_usermod(), _is_external_entry(), is_wled_module(), _predict_dep_name(), wrapped_ConfigureProjectLibBuilder()
 
-### Community 182 - "espalexa/Espalexa.h"
-Cohesion: 0.13
-Nodes (8): begin(), handleAlexaApiCall(), loop(), renameDevice(), respondToSearch(), serveDescription(), serveNotFound(), startHttpServer()
-
-### Community 183 - "Artemis_reciever/usermod.cpp"
+### Community 185 - "Artemis_reciever/usermod.cpp"
 Cohesion: 0.13
 Nodes (8): handleConfig(), RGBNET_readValues(), RGBNET_show(), userLoop(), userSetup(), NetworkDebugPrinter, debugPrintHostIP, debugUdp
 
-### Community 184 - "acces_icone.py"
-Cohesion: 0.14
-Nodes (7): _couverture(), _dessine(), pixel(), _fichier(), png(), main(), Size
+### Community 186 - "AGENTS.md WLED AI Coding Agent Reference"
+Cohesion: 0.13
+Nodes (8): RF433Usermod, initDone, lastCommand, lastTime, modEnabled, _modName, mySwitch, receivePin
 
-### Community 185 - "tools/cdata-test.js"
+### Community 187 - ".getLengthTotal"
 Cohesion: 0.14
 Nodes (11): assert, checkIfBuiltFilesExist(), checkIfFileWasNewlyCreated(), child_process, { describe, it, before, after }, execPromise, fs, path (+3 more)
 
-### Community 186 - "tools/cdata.js"
-Cohesion: 0.17
-Nodes (15): adoptVersionAndRepo(), CleanCSS, fs, hexdump(), inline, isAlreadyBuilt(), isAnyFileInFolderNewerThan(), isFileNewerThan() (+7 more)
-
-### Community 187 - "sd_card/sd_card.cpp"
+### Community 188 - "Usermod escalier anime"
 Cohesion: 0.16
 Nodes (9): deinit_SD_SPI(), init_SD_MMC(), init_SD_SPI(), listDir(), reinit_SD_SPI(), UsermodSdCard, configSdEnabled, _name (+1 more)
 
-### Community 188 - "wled00/asyncDNS.h"
-Cohesion: 0.12
-Nodes (9): AsyncDNS, _errorcount, _raw_addr, result, Busy, Error, Idle, Success (+1 more)
-
 ### Community 189 - "BME68X_v2/BME68X_v2.cpp"
+Cohesion: 0.08
+Nodes (10): AsyncDNS, _errorcount, _raw_addr, make_unique(), result, Busy, Error, Idle (+2 more)
+
+### Community 190 - "EleksTube_IPS/EleksTube_IPS.cpp"
 Cohesion: 0.11
 Nodes (19): values_t, absHumidity, co2, co2Accuracy, drewPoint, gasPerc, gasPercAccuracy, gasResistance (+11 more)
 
-### Community 190 - "EleksTube_IPS/EleksTube_IPS.cpp"
-Cohesion: 0.13
-Nodes (10): ElekstubeIPSUsermod, cronixieDisplay, _digitOffset, fshow, lastBri, lastCols, lastTime, _name (+2 more)
+### Community 191 - "wled00/FX.h"
+Cohesion: 0.10
+Nodes (14): ElekstubeIPSUsermod, cronixieDisplay, _digitOffset, fshow, lastBri, lastCols, lastTime, _name (+6 more)
 
-### Community 191 - "pixels_dice_tray/tft_menu.h"
+### Community 192 - "pixels_dice_tray/tft_menu.h"
 Cohesion: 0.12
 Nodes (13): EffectMenu, CHAR_WIDTH_BIG, CHAR_WIDTH_SMALL, DIE_LED_MODE_NUM_FIELDS, field_idx, mode_idx, MenuController, current_index (+5 more)
 
-### Community 192 - "usermod_v2_brightness_follow_sun/usermod_v2_bright"
+### Community 193 - "values_t"
 Cohesion: 0.13
 Nodes (10): UsermodBrightnessFollowSun, _enabled, lastUMRun, _max_bri, _min_bri, _name, _relax_hour, relaxSec (+2 more)
 
-### Community 193 - "wled00/FX.cpp"
-Cohesion: 0.13
-Nodes (14): AuroraWave, age, ageFactor_cached, alive, basealpha, basecolor, center, goingleft (+6 more)
-
-### Community 194 - "ota_update.cpp"
-Cohesion: 0.11
-Nodes (18): BootloaderUpdateContext, bootloaderOffset, buffer, bytesBuffered, errorMessage, maxBootloaderSize, replySent, uploadComplete (+10 more)
-
-### Community 195 - "attributes"
+### Community 194 - "usermod_v2_rotary_encoder_ui_ALT/usermod_v2_rotary"
 Cohesion: 0.11
 Nodes (17): description, label, multiple, options, placeholder, render, body, attributes (+9 more)
 
-### Community 196 - "BME68X_v2/BME68X_v2.cpp"
+### Community 195 - "fastled_slim.h"
+Cohesion: 0.11
+Nodes (9): Banc, popen_qui(), faux(), popen(), faux(), arret(), essai_depuis(), essai_controle_concurrent() (+1 more)
+
+### Community 196 - "Effets FX classiques"
 Cohesion: 0.11
 Nodes (17): settings_t, decimals, enabled, HomeAssistantDiscovery, I2cadress, Interval, MaxAge, pauseOnActiveWled (+9 more)
 
-### Community 197 - "SN_Photoresistor/SN_Photoresistor.h"
-Cohesion: 0.11
-Nodes (13): Usermod_SN_Photoresistor, adcPrecision, disabled, _enabled, getLuminanceComplete, lastLDRValue, lastMeasurement, _name (+5 more)
+### Community 197 - "JsonObject"
+Cohesion: 0.10
+Nodes (14): checkBoundSensor(), Usermod_SN_Photoresistor, adcPrecision, disabled, _enabled, getLuminanceComplete, lastLDRValue, lastMeasurement (+6 more)
 
-### Community 198 - "usermod_v2_four_line_display_ALT/usermod_v2_four_l"
-Cohesion: 0.12
-Nodes (4): FourLineDisplayUsermod::center(), FourLineDisplayUsermod::connected(), FourLineDisplayUsermod::handleButton(), FourLineDisplayUsermod::setMarkLine()
-
-### Community 199 - "wled00/FX.cpp"
+### Community 198 - "CONTRIBUTING.md WLED Contribution Guide"
 Cohesion: 0.11
 Nodes (18): tvSim, actualColorB, actualColorG, actualColorR, elapsed, fadeTime, pb, pg (+10 more)
 
-### Community 200 - "json/ArduinoJson-v6.h"
+### Community 199 - "C++ Coding Conventions"
 Cohesion: 0.12
 Nodes (8): Reader, Reader<ElementProxy<TArray>, void>, Reader<MemberProxy<TObject, TStringRef>, void>, _source, Reader<TSource*,
               typename enable_if<IsCharOrVoid<TSource>::value>::type>, _ptr, Reader<VariantConstRef, void>, Reader<VariantRef, void>
 
-### Community 201 - "AsyncJsonResponse"
+### Community 200 - "attributes"
 Cohesion: 0.12
 Nodes (8): UsermodBME68X::MQTT_PublishHASensor(), LockedJsonResponse, _holding_lock, DynamicJsonDocument, AsyncJsonResponse, _isValid, _jsonBuffer, _root
 
-### Community 202 - "Annuaire des outils WLED"
-Cohesion: 0.21
-Nodes (16): Annuaire (serveur, registre, lanceur, présence, page à tuiles, thème, barre), Calculs d'alimentation (ABL par sortie, marge 20 %, chute de tension), Catalogue des cartes (cartes.json, tenu à la main), Catalogue des rubans (rubans.json), Configurateur et simulateur, Contrôle des LED, Annuaire des outils WLED : conception (spec), Moteur d'effets WebAssembly (méthode Roofline) (+8 more)
+### Community 201 - "seven_segment_display_reloaded/readme.md"
+Cohesion: 0.10
+Nodes (18): MultiRelay::addToConfig(), MultiRelay::addToJsonInfo(), MultiRelay::addToJsonState(), MultiRelay::appendConfigData(), MultiRelay::getValue(), MultiRelay::handleButton(), MultiRelay::handleOffTimer(), MultiRelay::InitHtmlAPIHandle() (+10 more)
 
-### Community 203 - "MY9291/MY92xx.h"
-Cohesion: 0.12
-Nodes (7): my92xx_cmd_reaction_t, MY92XX_CMD_REACTION_FAST, MY92XX_CMD_REACTION_SLOW, my92xx_cmd_scatter_t, MY92XX_CMD_SCATTER_APDM, MY92XX_CMD_SCATTER_PWM, my92xx::update()
+### Community 202 - "colors.cpp"
+Cohesion: 0.14
+Nodes (4): my92xx_cmd_scatter_t, MY92XX_CMD_SCATTER_APDM, MY92XX_CMD_SCATTER_PWM, my92xx::update()
 
-### Community 204 - "seven_segment_display_reloaded/readme.md"
+### Community 203 - "Usermod_SN_Photoresistor"
 Cohesion: 0.16
 Nodes (17): Seven Segment Display usermod readme, displayCfg segment wiring order (A-G), displayMask format (HH, hh, kk, MM, SS, colon), displayMsg scrolling message, MQTT raw payload settings control, WLED overlay feature, Seven segment settings (perSegment, perPeriod, startIdx, timeEnable, scrollSpd), Seven Segment Display Reloaded usermod readme (+9 more)
 
-### Community 205 - "Smartnest"
+### Community 204 - "LegacyField"
 Cohesion: 0.24
 Nodes (4): Smartnest, initialized, lastMqttReport, mqttReportInterval
 
-### Community 206 - "usermod_v2_RF433/usermod_v2_RF433.cpp"
-Cohesion: 0.15
-Nodes (8): RF433Usermod, initDone, lastCommand, lastTime, modEnabled, _modName, mySwitch, receivePin
-
-### Community 207 - "word-clock-matrix/word-clock-matrix.cpp"
+### Community 205 - "IteratorReader"
 Cohesion: 0.15
 Nodes (5): WordClockMatrix, dayBrightness, lastTime, minuteLast, nightBrightness
 
-### Community 208 - "pixart/pixart.js"
+### Community 206 - "word-clock-matrix/word-clock-matrix.cpp"
 Cohesion: 0.15
 Nodes (11): dropped(), dropZone, filePicked(), filePicker, gen(), generateSegmentOptions(), getSegments(), isValidBase64Gif() (+3 more)
 
-### Community 209 - "serializeInfo"
+### Community 207 - "SMLIGHT SLWF-03"
+Cohesion: 0.12
+Nodes (18): Annonce AliExpress 1005005914044885 (= SMLIGHT SLWF-03), Limite de courant 8 A (~40 W en 5 V, ~96 W en 12 V), ESP32-D0WD-V3 (puce du SLWF-03), Controle esptool.py flash_id avant firmware maison, Injection d'alimentation directe sur le ruban, SLWF-03 horloge ruban / 2e ruban WS GPIO17, Taille de flash SLWF-03 inconnue (2 Mo ou 16 Mo), SLWF-03 recepteur IR GPIO4 (+10 more)
+
+### Community 208 - "IMPORTANT Rules 13 to 28"
+Cohesion: 0.11
+Nodes (21): ESP32 PSRAM Guidelines, Strings and Memory Rules, Memory, Allocation and Heap Fragmentation, Avoid Variable Length Arrays, ADC Version-Aware Best Practices, WLED Allocation Wrappers and PSRAM Guidelines, GPIO Best Practices and Pin Manager, HUB75 LED Matrix Best Practices (+13 more)
+
+### Community 209 - "fastled_slim.cpp"
 Cohesion: 0.14
-Nodes (16): AdaState, Data_Blue, Data_Green, Data_Red, Header_A, Header_CountCheck, Header_CountHi, Header_CountLo (+8 more)
+Nodes (16): mode_2Dsoap(), mode_2DSunradiation(), mode_dancing_shadows(), mode_particleDancingShadows(), mode_plasmoid(), mode_ripple(), mode_ripple_rainbow(), mode_sinewave() (+8 more)
 
-### Community 210 - "bufferPrint"
+### Community 210 - "CONTRIBUTING.md WLED Contribution Guide"
 Cohesion: 0.15
-Nodes (9): bufferPrint, _buf, _offset, _size, initMqtt(), onMqttConnect(), onMqttMessage(), parseMQTTBriPayload() (+1 more)
+Nodes (6): DiceUpdate, battery_updates, connected_die_ids, dice_list, roll_updates, InfoMenu
 
-### Community 211 - "src/core_esp8266_waveform_phase.cpp"
-Cohesion: 0.21
-Nodes (10): deinitTimer(), initTimer(), nmiCrashWorkaround(), scaleCcys(), setTimer1Callback_weak(), startWaveformClockCycles_weak(), _stopPWM_weak(), stopWaveform_weak() (+2 more)
+### Community 211 - "pixels_dice_tray/tft_menu.h"
+Cohesion: 0.13
+Nodes (16): deinitTimer(), initTimer(), nmiCrashWorkaround(), scaleCcys(), setTimer1Callback_weak(), startWaveformClockCycles_weak(), _stopPWM_weak(), stopWaveform_weak() (+8 more)
 
-### Community 212 - "Annuaire des outils WLED"
-Cohesion: 0.20
-Nodes (15): client_wled.py : info() et noeuds() contre un module, faux_module.py : faux module WLED (port 7819), Compilation, téléversement et sauvegardes, Décisions de l'utilisateur (section 5), Écriture de presets.json par fusion (jamais de remplacement), Mémoire et partitions (onglet de l'outil de build), Modules protégés : settingsPIN, otaLock, otaSameSubnet, Refus de firmware à nom de release différent et skipValidation (+7 more)
+### Community 212 - "multi_relay/multi_relay.cpp"
+Cohesion: 0.17
+Nodes (14): Convention de tests Tasmota (verifie, ECHECS, dernière ligne VERT ou ROUGE), Plan des ports : annuaire 7810, configurateur 7811, contrôle 7812, build 7813, faux module 7819, Python 3.11 du penv PlatformIO, stdlib seule, Tâche 8 : lancement par VS Code et finitions, Tâche VS Code de l'annuaire (runOn folderOpen), test_tout.py : lance chaque test_*.py en sous-processus, Variables OUTILS_WLED_* et dossier de données outils_wled, Données %LOCALAPPDATA%\outils_wled (présence, icônes, consoles, derniers.json, jeton_commun.json) (+6 more)
 
-### Community 213 - "Annuaire des outils WLED"
-Cohesion: 0.16
-Nodes (13): Contraintes : socle Tasmota, stdlib, PowerShell, fichiers sous 500 lignes, français, Hyperion (couleurs de la TV, réception temps réel DDP), Intention : un annuaire d'outils PC pour le fork WLED, Module Ambilight Meuble TV (ESP32-S3 N16R8, env wled-s3-N16R8), Module Ambilight TV (carte Waveshare ESP32-S3-RS485, env wled-waveshare-s3-rs485), Module LEDs de Cuisine (carte SLWF-03, env wled-slwf03), Socle repris du fork Tasmota (annuaire_outils, registre, lanceur, présence, page, accès), Coquille du paquet toolchain-xtensa-esp-elf (sans bin/) (+5 more)
-
-### Community 214 - "annuaire_wled/apercu-build.png"
+### Community 213 - "ESPDMX.cpp"
 Cohesion: 0.17
 Nodes (15): Carte outil Compilation et téléversement (port 7630, arrêté, envs de platformio_wled_cenv.ini), Capture : onglet 4 Compilation et téléversement, sous-onglet Build, Actions : compiler, sauvegarder cfg.json et presets.json, téléverser, effacer puis téléverser, vérifier /json/info, Sauvegarde outils_wled/sauvegardes/ambilight-tv/2026-12-06_2318_cfg.json, Suivi : compilation 1 min 48 s, RAM 22 %, Flash 1,42 Mo / 2,5 Mo, téléversement POST /update à 64 %, Boutons Lancer (1 env), Arrêter après cet env, Arrêt immédiat, Sous-onglets Build, Mémoire et partitions, Sauvegarde configuration, Aide, Terminer : Envoyer au module (/json/cfg, ABL, /json/state), Enregistrer le projet, Créer presets.json (+7 more)
 
-### Community 215 - "ota_update.h"
-Cohesion: 0.17
-Nodes (10): OTAResultStatus, Ready, Replied, TryAgain, validateOTA(), bufToString(), djb2_hash_runtime(), findWledMetadata() (+2 more)
-
-### Community 216 - "BH1750_v2/readme.md"
+### Community 214 - "annuaire_wled/apercu-build.png"
 Cohesion: 0.13
 Nodes (16): BH1750 ambient light sensor, claws/BH1750 library, USERMOD_BH1750_* compile-time options, getIlluminance API, Home Assistant Discovery (BH1750), MQTT /luminance topic, PinManager pin registration with configurable SCL/SDA, PinManager with pin reallocation without reboot (+8 more)
 
-### Community 217 - "Transition"
+### Community 215 - "assets/bat-key-ctrl-1.jpg"
+Cohesion: 0.15
+Nodes (7): busTypeNumPWMPins(), BusPwm, _color, _depth, _frequency, _pins, _PWMcct
+
+### Community 216 - "TTGO-T-Display/usermod.cpp"
 Cohesion: 0.12
 Nodes (15): Transition, _bri, _cct, _colors, _fadeDur, _fadeProgress, _fadeStart, _flags (+7 more)
 
-### Community 218 - "time_t"
-Cohesion: 0.33
-Nodes (14): breakTime(), day(), getUnixTime(), hour(), hourFormat12(), isAM(), isPM(), makeTime() (+6 more)
+### Community 217 - "os"
+Cohesion: 0.08
+Nodes (21): build_output/ (release, firmware, map), analyse(), cas(), _ecriture(), _envoi(), journalise(), main(), principal() (+13 more)
 
-### Community 219 - "TimeLib.h"
-Cohesion: 0.12
-Nodes (14): dow_t, Fri, Mon, Sat, Sun, Thu, Tue, Wed (+6 more)
+### Community 218 - "Annuaire WLED, lot 1 (socle, modules, détection)"
+Cohesion: 0.20
+Nodes (15): annuaire_page.py : PAGE de l'annuaire à tuiles, annuaire_page_modules.py : CSS, HTML et JS du bloc Modules, Bloc Modules de la page (lignes, pastille, Ajouter à la liste, diff), Tâche 7 : page de l'annuaire et bloc Modules, Bouton Ajouter à la liste (module détecté inconnu), Animation factice des LED (arc-en-ciel et respiration sur un cadre TV de 38/22/38/22 LED), Bandeau Maquette : données factices, aucun appel réseau, Tableau Modules : états en ligne, hors ligne, Hyperion actif, détecté pas dans la liste (+7 more)
 
-### Community 220 - "PWM_fan/readme.md"
+### Community 219 - "BH1750 ambient light sensor"
+Cohesion: 0.22
+Nodes (7): Backup / Restore de cfg.json et presets.json (Security & Updates), cfg.json (configuration WLED, fait foi apres le premier demarrage), wled00/my_config.h (section par carte), wled00/my_config_secrets.h (mots de passe, non suivi), platformio_override.ini (default_envs, core_dir), Organisation du fork Tasmota (modele suivi), Macro -D WLED_CARTE_<NOM>
+
+### Community 220 - "test_build_serie_reseau.py"
+Cohesion: 0.18
+Nodes (9): au_flash(), module(), redemarre(), essai_cable(), essai_pin(), essai_reseau(), etapes_vues(), fuites() (+1 more)
+
+### Community 221 - "CRGBPalette16"
+Cohesion: 0.13
+Nodes (16): generateHarmonicRandomPalette(), generateRandomPalette(), Segment::handleRandomPalette(), SlowTransitionData, currentCCT, currentPalette, currentWhite, endCCT (+8 more)
+
+### Community 222 - "Transition"
 Cohesion: 0.15
 Nodes (14): JSON API control (enabled, bottom-sensor, top-sensor), JSON IR remote README, Supported c functions (!incBrightness, !decBrightness, !presetFallback), cmd property (HTTP request API or JSON API command), ir.json config file uploaded via /edit, keyed by hex IR code, JSON IR remote usermod, rpt property for repeatable commands, PWM fan README (+6 more)
 
-### Community 222 - "Battery/readme.md"
+### Community 224 - "Tâche 7 : page de l'annuaire et bloc Modules"
 Cohesion: 0.14
 Nodes (14): Battery usermod README, Auto-off with configurable threshold, Battery level monitoring usermod, Voltage calibration offset, Low power indicator (preset, threshold, duration), MQTT battery percentage and voltage topics, USERMOD_BATTERY_* defines in my_config.h, Wiring: ESP8266 A0 with 100k resistor, ESP32 voltage divider on ADC1 (+6 more)
 
-### Community 223 - "Fix_unreachable_netservices_v2/readme.md"
+### Community 225 - "Battery/readme.md"
 Cohesion: 0.14
 Nodes (13): Cronixie clock usermod README, Auto Brightness Limiter enabled at 420 mA, Diamex Cronixie M and L clock kits, 60 WS281x LEDs configuration, Usermods API v2 example README, custom_usermods PlatformIO environment list, EXAMPLE usermod (documentation only, does nothing useful), Usermods API v2 (+5 more)
 
-### Community 224 - "mpu6050_imu/readme.md"
+### Community 226 - "Fix_unreachable_netservices_v2/readme.md"
 Cohesion: 0.13
 Nodes (15): mpu6050_imu usermod README, Digital Motion Processor (gravity vector and orientation), Icosahedron travel globe story, custom_usermods install (mpu6050_imu) with example env, JSON API u.IMU object (Quat, Euler, Gyro, Accel, Gravity, Orientation), MPU-6050 six-axis gyro and accelerometer, MPU-6050 IMU usermod (v2), Wiring (I2C SCL/SDA, INT on D8) (+7 more)
 
-### Community 225 - "pov_display/pov.h"
+### Community 227 - "test_detection.py"
 Cohesion: 0.17
 Nodes (4): POV, currentLine, image, lastLineUpdate
 
-### Community 226 - "wled00/pin_manager.cpp"
-Cohesion: 0.23
-Nodes (11): PinManager::allocateLedc(), PinManager::allocateMultiplePins(), PinManager::allocatePin(), PinManager::deallocateLedc(), PinManager::deallocatePin(), PinManager::getButtonIndex(), PinManager::getPinOwner(), PinManager::isAnalogPin() (+3 more)
+### Community 228 - "mpu6050_imu/readme.md"
+Cohesion: 0.13
+Nodes (15): UM_Data_Types, UMT_BYTE, UMT_BYTE_ARR, UMT_DOUBLE, UMT_DOUBLE_ARR, UMT_FLOAT, UMT_FLOAT_ARR, UMT_INT16 (+7 more)
 
-### Community 227 - "CONTRIBUTING.md"
-Cohesion: 0.19
-Nodes (12): AI Attribution for Commits and PR Descriptions, AI Code Block Comment Markers, Guardrails for Coding Agents, Pull Request Expectations, AI Disclosure Block for PR Description, Source Code from an AI Agent or Bot, Explain It in Your Own Words, Describing Your PR (+4 more)
+### Community 229 - "MY9291/MY92xx.h"
+Cohesion: 0.24
+Nodes (10): PinManager::allocateLedc(), PinManager::allocateMultiplePins(), PinManager::allocatePin(), PinManager::deallocateLedc(), PinManager::deallocatePin(), PinManager::getButtonIndex(), PinManager::getPinOwner(), PinManager::isAnalogPin() (+2 more)
 
-### Community 228 - "DHT/DHT.cpp"
+### Community 230 - "PIR_sensor_switch/PIR_sensor_switch.cpp"
+Cohesion: 0.25
+Nodes (8): Code, EmptyInput, IncompleteInput, InvalidInput, NoMemory, Ok, TooDeep, DeserializationError()
+
+### Community 231 - "pov_display/pov.h"
+Cohesion: 0.12
+Nodes (20): AI Attribution for Commits and PR Descriptions, AI Code Block Comment Markers, Guardrails for Coding Agents, Pull Request Expectations, CONTRIBUTING.md WLED Contribution Guide, AI Disclosure Block for PR Description, Source Code from an AI Agent or Bot, Explain It in Your Own Words (+12 more)
+
+### Community 232 - "my92xx"
 Cohesion: 0.14
 Nodes (7): UsermodDHT, disabled, humidity, initializing, lastReadTime, nextReadTime, temperature
 
-### Community 229 - "BootloaderImageSizer"
+### Community 233 - "UM_Data_Types"
 Cohesion: 0.20
 Nodes (9): BootloaderImageSizer, error, imageSize, segmentHeader, segmentHeaderBytes, segmentsLeft, calculateBootloaderSHA256(), getBootloaderSHA256Hex() (+1 more)
 
-### Community 230 - "Format des plans suivis"
-Cohesion: 0.22
-Nodes (13): Action : titre ## A<n> avec séparateur, lettre minuscule possible, Section Améliorations restantes (étiquettes [conversation] et [projet]), Bilan à la clôture (ce qui a marché, raté, règle retenue, cases ouvertes reportées ou abandonnées), Format des plans suivis (tasks/plans/_FORMAT.md), Étape : case à cocher sous une action, imbrication comprise, Frontmatter du plan (chantier, titre, objectif, statut, cree, maj, famille, parent, liens, spec, source, reprise), Mod suivi-plan et extension VS Code fdaubercy.suivi-plan (sources dans le dépôt Tasmota), Pas d'index des plans ni de script index_plans.mjs dans le dépôt WLED (+5 more)
-
-### Community 231 - "LD2410_v2/readme.md"
+### Community 234 - "JsonObject"
 Cohesion: 0.14
 Nodes (14): Usermod Animated Staircase README, Animated Staircase usermod, MQTT /swipe topic (up, down, on, off), PIR or ultrasonic (HC-SR04) sensors at top and bottom of stairs, One WLED segment per step, lowest step is lowest segment id, BH1750 usermod README, LD2410 usermod README (titled BH1750 usermod in source), Build key spelled LD2140 / LD2140_v2 in readme (+6 more)
 
-### Community 233 - "assets/bat-key-ctrl-1.jpg"
+### Community 236 - "ArduinoJson comparaisons"
 Cohesion: 0.21
 Nodes (14): bat-key-ctrl-1.jpg (assembled handheld controller), 4-segment battery level indicator, 3D-printed black handheld enclosure, Dodecahedron infinity-mirror LED lamp (controlled device), Membrane keypad (buttons 1-8, red FX/Speed/Intensity, green Color), Rotary knob, bat-key-ctrl-2.jpg (battery compartment), Three-cell Li-ion battery holder (cells look like 18650) (+6 more)
 
-### Community 234 - "photoresistor_sensor_mqtt_v1/README.md"
+### Community 237 - "assets/bat-key-ctrl-1.jpg"
 Cohesion: 0.15
 Nodes (12): photoresistor_sensor_mqtt_v1 README, KY-018 photoresistor sensor (or any analog pin sensor), MQTT publishing of readings as percentage, Does not control the LED strip, only publishes for Home Assistant style integrations, Photoresistor sensor with MQTT usermod (v1), usermod.cpp replacement in wled00, SN_Photoresistor usermod README, USERMOD_SN_PHOTORESISTOR_* build options (+4 more)
 
-### Community 235 - "pixels_dice_tray/tft_menu.h"
+### Community 238 - "MY9291/MY92xx.h"
 Cohesion: 0.14
 Nodes (10): RollCountWidget, bar_color, bar_width, border_color, max_bar_height, max_count, roll_counts, total (+2 more)
 
-### Community 236 - "stairway_wipe_basic/stairway_wipe_basic.cpp"
+### Community 239 - "time_t"
+Cohesion: 0.20
+Nodes (19): breakTime(), getUnixTime(), hour(), hourFormat12(), isAM(), isPM(), makeTime(), minute() (+11 more)
+
+### Community 240 - "test_detection.py"
 Cohesion: 0.16
 Nodes (5): StairwayWipeUsermod, lastTime, previousUserVar0, timeStaticStart, wipeState
 
-### Community 237 - "usermod_v2_four_line_display_ALT/usermod_v2_four_l"
-Cohesion: 0.14
-Nodes (3): FourLineDisplayUsermod::redraw(), FourLineDisplayUsermod::showTime(), FourLineDisplayUsermod::sleepOrClock()
-
-### Community 238 - "usermod_v2_HttpPullLightControl/readme.md"
+### Community 241 - "wled00/FX.h"
 Cohesion: 0.16
 Nodes (14): HttpPullLightControl usermod readme, Compile flags (URL, SALT, INTERVAL, HIDE_SALT), Interactive Christmas cards use case, HTTP polling of a JSON endpoint (no HTTPS), Response in WLED JSON API format, JSON response examples (individual LEDs, effect with frz false), M5Stack Atom S3 Lite pin flags (BTNPIN, DATA_PINS, STATUSLED, IRPIN), Unique ID (SHA1 of MAC address plus salt) (+6 more)
 
-### Community 240 - "wled00/improv.cpp"
-Cohesion: 0.26
-Nodes (13): ImprovRPCType, Command_Wifi, Request_Info, Request_Scan, Request_State, handleImprovPacket(), handleImprovWifiScan(), parseWiFiCommand() (+5 more)
+### Community 242 - "photoresistor_sensor_mqtt_v1/README.md"
+Cohesion: 0.25
+Nodes (6): busTypeIs16bit(), busTypeMustRefresh(), BusManager::printLEDTypesJSON(), LEDType, LEDTypesToJson(), resolveChannelLayout()
 
-### Community 241 - "pixels_dice_tray/tft_menu.h"
+### Community 243 - "E131Priority"
 Cohesion: 0.15
 Nodes (9): DiceStatusMenu, BATTERY_REFRESH_RATE_MS, die_battery, die_roll_counts, die_updated, INVALID_BATTERY, last_die_ids, last_update (+1 more)
 
-### Community 242 - "Plan : page et bloc Modules"
-Cohesion: 0.22
-Nodes (13): annuaire_page.py : PAGE de l'annuaire à tuiles, annuaire_page_modules.py : CSS, HTML et JS du bloc Modules, Bloc Modules de la page (lignes, pastille, Ajouter à la liste, diff), Routes GET /modules, POST /modules/apercu et POST /modules/ecrit, Tâche 7 : page de l'annuaire et bloc Modules, Bloc Modules en tête de l'annuaire, Bouton Ajouter à la liste (module détecté inconnu), Tableau Modules : états en ligne, hors ligne, Hyperion actif, détecté pas dans la liste (+5 more)
+### Community 244 - "stairway_wipe_basic/stairway_wipe_basic.cpp"
+Cohesion: 0.19
+Nodes (13): Aide-mémoire ESP32-S3 N16R8, Usermod audioreactive (micro I2S), Configuration persistante (cfg.json, presets, wsec), GPIO refusés par isPinOk sur ESP32-S3, Du cfg.json aux pixels (BusManager), Pilotes et canaux (RMT, parallèle, bit-bang), PinManager, Types de LED (const.h) (+5 more)
 
-### Community 243 - "workflows/test.yaml"
+### Community 245 - "usermod_v2_HttpPullLightControl/readme.md"
+Cohesion: 0.32
+Nodes (13): acces_barre.py : barre d'accès, lit le registre par import différé, acces_repli.py : service worker et page de repli, acces_web.py : PORT_ANNUAIRE, classe Acces, jeton, cookie, contrôle d'Origine, annuaire_lanceur.py : Lanceur (Job Object, consoles), annuaire_outils.py : serveur de l'annuaire (Serveur, fabrique_gestionnaire, principal), annuaire_presence.py : fiches de présence, annuaire_registre.py : Parametre, Outil, OUTILS, valide(), faux_module.py : faux module WLED (port 7819) (+5 more)
+
+### Community 246 - "StairwayWipeUsermod"
+Cohesion: 0.21
+Nodes (11): Annuaire des outils WLED : conception (spec), Annuaire (serveur, port 7810), Outil de compilation, téléversement et sauvegardes (port 7813), Contrôle des LED (port 7812), Faux module local (port 7819), maquettes_annuaire_wled.html et apercu-*.png, Ordre de réalisation (lots 1 à 5), Plan du lot 1 : socle (+3 more)
+
+### Community 247 - "PIRsensorSwitch::updatePIRsensorState"
 Cohesion: 0.15
 Nodes (12): runs-on, steps, jobs, dispatch, on, workflow_dispatch, name, uses (+4 more)
 
-### Community 244 - "dmx/SparkFunDMX.h"
-Cohesion: 0.21
-Nodes (4): SparkFunDMX, _READ, _READWRITE, _startCodeValue
-
-### Community 245 - "annuaire_wled/apercu-annuaire.png"
-Cohesion: 0.21
-Nodes (12): Capture : Annuaire des outils WLED, onglet 1 Annuaire, Annuaire des outils WLED (application à 4 onglets, mode sombre), Carte outil Configurateur et simulateur (port 7610, en marche), Carte outil Contrôle des LED (port 7620, arrêté), Tâche VS Code Outil : annuaire WLED (127.0.0.1:7700, runOn folderOpen), Capture : onglet 2 Configurateur et simulateur, Alimentation et consommation : 7,2 A max, ABL 6 500 mA, limite carte 8 A, injection au milieu (LED 60), conseillé 5 V 50 W (10 A), Alimentation saisie : tension 5 V, puissance 40 W (+4 more)
-
-### Community 246 - "TimeLib.h"
-Cohesion: 0.19
-Nodes (10): mode_2Dscrollingtext(), dayShortStr(), dayStr(), monthShortStr(), monthStr(), getExternalTime, timeDayOfWeek_t, TimeElements (+2 more)
-
-### Community 247 - "sensors_to_mqtt/library.json"
-Cohesion: 0.21
-Nodes (12): adafruit/Adafruit BMP280 Library, adafruit/Adafruit CCS811 Library, adafruit/Adafruit Unified Sensor, build, libArchive, dependencies, adafruit/Adafruit BMP280 Library@2.6.8, adafruit/Adafruit CCS811 Library@1.1.3 (+4 more)
-
-### Community 248 - "pov_display/pov_display.cpp"
-Cohesion: 0.17
-Nodes (7): Night-time performers with glowing light props, Persistence-of-vision display demo (inferred from filename), PovDisplayUsermod, enabled, initDone, lastTime, _name
-
-### Community 250 - "quinled-an-penta/readme.md"
+### Community 248 - "HttpPullLightControl usermod readme"
 Cohesion: 0.15
-Nodes (11): quinled-an-penta usermod README, QuinLED-An-Penta board, QuinLED-An-Penta usermod, QUINLED_AN_PENTA build flag, Usermod config options (Enable-OLED, progress bars, flip, seconds per page, fix bugged screen, SHT30), SHT85 library (Rob Tillaart, v0.2+), SPI SSD1306 128x64 OLED (not I2C), QuinLED-Dig-Uno project (+3 more)
+Nodes (5): DMXESPSerial, SparkFunDMX, _READ, _READWRITE, _startCodeValue
 
-### Community 251 - "sensors_to_mqtt/readme.md"
-Cohesion: 0.19
-Nodes (13): Send sensor data to Home Assistant readme, BMP280 sensor, CCS811 sensor, Home Assistant automatic device discovery, I2C wiring and default pins (ESP32, ESP8266), MQTT publishing and topics (temperature, pressure, humidity, tvoc, eco2, iaq), Si7021 sensor, SHT usermod readme (+5 more)
-
-### Community 252 - "usermod_v2_four_line_display_ALT/usermod_v2_four_l"
-Cohesion: 0.19
-Nodes (5): FourLineDisplayUsermod::addToConfig(), FourLineDisplayUsermod::loop(), FourLineDisplayUsermod::readFromConfig(), FourLineDisplayUsermod::setup(), FourLineDisplayUsermod::startDisplay()
-
-### Community 253 - "TimeLib.h"
-Cohesion: 0.15
-Nodes (13): month_t, Apr, Aug, Dec, Feb, Jan, Jul, Jun (+5 more)
-
-### Community 254 - "wled_ADCmanager/wled_ADCmanager.cpp"
-Cohesion: 0.17
-Nodes (10): _onPoolOvf(), WLEDAdcManager::ContinuousCtx, cache, cacheCount, cacheSize, channel, handle, pin (+2 more)
-
-### Community 255 - "Configuration personnelle du fork (override, cenv, my_config.h)"
-Cohesion: 0.18
-Nodes (11): Agent analyste-journaux-build, Causes connues d'échec de build, Ordre réel d'un build (npm puis pio), Scripts de pio-scripts (pre et post), tools/cdata.js (génération des en-têtes web), Limite de 65535 octets par page gzippée, Test local de l'interface web, Contrôles avant de terminer (npm test, pio run esp32dev) (+3 more)
-
-### Community 256 - "HTTP pull et SHA1"
-Cohesion: 0.36
-Nodes (8): mbedtls_sha1_context_wrapper, builder, mbedtls_sha1_finish(), mbedtls_sha1_free(), mbedtls_sha1_init(), mbedtls_sha1_starts(), mbedtls_sha1_update(), computeSHA1()
-
-### Community 257 - "Annuaire WLED, lot 1 (socle, modules, détection)"
-Cohesion: 0.17
-Nodes (11): A1 — Paquet et contrôle d'accès commun, A2 — Faux module WLED, A3 — Requête mDNS, A4 — Client WLED, liste des modules et fusion, A5 — Registre, présence et lanceur, A6 — Serveur de l'annuaire et routes des modules, A7 — Page de l'annuaire et bloc Modules, A8 — Lancement par VS Code et finitions (+3 more)
-
-### Community 258 - "tools/wbf-to-header-bidirectional-fontconverter.ht"
-Cohesion: 0.20
-Nodes (7): WBF <-> C Header Bi-Directional Converter, C header font array (static const unsigned char[] PROGMEM), console_font_4x6 (nom de tableau et de fichier par defaut), generateHeader(), parseHeaderToWBF(), parseWBF(), WLED Bitmap Font (.wbf) format
-
-### Community 259 - "DHT/readme.md"
-Cohesion: 0.17
-Nodes (12): Usermod AHT10 README, AHT10/AHT15/AHT20 temperature and humidity sensor, enjoyneering/AHT10 library, I2CAddress setting (0x38 or 0x39), SensorType setting (AHT10, AHT15, AHT20), DHT usermod README, USERMOD_DHT_* build options, DHT_nonblocking library (+4 more)
-
-### Community 260 - "Battery/Battery.cpp"
-Cohesion: 0.17
-Nodes (5): UsermodBME68X::appendConfigData(), appendConfigData(), FourLineDisplayUsermod::appendConfigData(), RotaryEncoderUIUsermod::appendConfigData(), oappend()
-
-### Community 261 - "BME68X_v2/BME68X_v2.cpp"
-Cohesion: 0.17
-Nodes (12): decimals_t, absHumidity, co2, drewPoint, gasPerc, gasResistance, humidity, iaq (+4 more)
-
-### Community 262 - "BME68X_v2/README.md"
-Cohesion: 0.20
-Nodes (12): Usermod BME68X README, BME680/BME68X gas sensor, Bosch BSEC Software Library, Calibration data saved to file system and reused at next start, Gas sensor calibration (accuracy 0 to 3, stabilization and run-in status), getTemperature / getIaq / getCo2 / getVoc / getGasPerc API, Home Assistant Discovery (BME68X), IAQ (Indoor Air Quality) index 0 to 500 (+4 more)
-
-### Community 263 - "deep_sleep/readme.md"
-Cohesion: 0.17
-Nodes (11): deep_sleep usermod README, Boot-up preset requirement after wake, ESP deep sleep mode (full shutdown, reboot on wake), Deep Sleep usermod, DEEPSLEEP_* build defines, Hardware setup (external pull-up, PIR/IR/touch trigger), custom_usermods install (deep_sleep), Deep sleep power consumption (5-20 uA per chip plus board overhead) (+3 more)
-
-### Community 264 - "images/roll_plot.png"
-Cohesion: 0.20
-Nodes (12): effect.webp (DieCheck PASS 19 screen), DieCheck result screen: PASS 19, info.webp (roll info screen), Barb Chain info screen (Atk/CMD 12, Range 70, summon 3 chains), roll_plot.png (Roll Report chart), Roll labels: Skill, Attack, Concentrate, Barb Chain, roll_log_2024-08-06.csv (roll log data source), Roll Report bar chart (roll value vs game time, colored by label) (+4 more)
-
-### Community 265 - "Temperature/readme.md"
-Cohesion: 0.17
-Nodes (11): MQTT /luminance topic, Temperature usermod README, Async non-blocking sensor read (2020-09), DS18B20 temperature sensor, custom_usermods install (Temperature) with example env, USERMOD_DALLASTEMPERATURE_MEASUREMENT_INTERVAL and runtime config, QuinLED_Dig_Uno_Temp_MQTT usermod (basis, by srg74 and 400killer), MQTT /temperature topic and Info section display (+3 more)
-
-### Community 266 - "user_fx/user_fx.cpp"
-Cohesion: 0.17
-Nodes (12): LavaParticle, active, delayBottom, delayTop, hue, idleBottom, idleTop, size (+4 more)
-
-### Community 267 - "VL53L0X_gestures/VL53L0X_gestures.cpp"
-Cohesion: 0.18
-Nodes (7): UsermodVL53L0XGestures, enabled, isLongMotion, lastTime, motionStartTime, sensor, wasMotionBefore
-
-### Community 268 - "wled00/FX.cpp"
-Cohesion: 0.17
-Nodes (11): candle(), mode_2DPolarLights(), mode_candle(), mode_candle_multi(), mode_exploding_fireworks(), mode_plasma(), mode_twinklecat(), mode_twinklefox() (+3 more)
-
-### Community 269 - "wled_math.cpp"
-Cohesion: 0.27
-Nodes (11): mode_2Doctopus(), getSunriseUTC(), acos_t(), asin_t(), atan2_t(), atan_t(), cos_approx(), floor_t() (+3 more)
-
-### Community 270 - "FloatTraits<T, 8 /*64bits*/>"
+### Community 249 - "JackMaterial"
 Cohesion: 0.23
 Nodes (4): FloatTraits<T, 8 /*64bits*/>, exponent_max, mantissa_bits, mantissa_max
 
-### Community 271 - "audioreactive_v1/audio_source.h"
+### Community 250 - "pixels_dice_tray/tft_menu.h"
+Cohesion: 0.21
+Nodes (12): Capture : Annuaire des outils WLED, onglet 1 Annuaire, Annuaire des outils WLED (application à 4 onglets, mode sombre), Carte outil Configurateur et simulateur (port 7610, en marche), Carte outil Contrôle des LED (port 7620, arrêté), Tâche VS Code Outil : annuaire WLED (127.0.0.1:7700, runOn folderOpen), Capture : onglet 2 Configurateur et simulateur, Alimentation et consommation : 7,2 A max, ABL 6 500 mA, limite carte 8 A, injection au milieu (LED 60), conseillé 5 V 50 W (10 A), Alimentation saisie : tension 5 V, puissance 40 W (+4 more)
+
+### Community 251 - "test_mdns.py"
+Cohesion: 0.21
+Nodes (12): adafruit/Adafruit BMP280 Library, adafruit/Adafruit CCS811 Library, adafruit/Adafruit Unified Sensor, build, libArchive, dependencies, adafruit/Adafruit BMP280 Library@2.6.8, adafruit/Adafruit CCS811 Library@1.1.3 (+4 more)
+
+### Community 252 - "modules.py"
+Cohesion: 0.23
+Nodes (12): Action : titre ## A<n> avec séparateur, lettre minuscule possible, Section Améliorations restantes (étiquettes [conversation] et [projet]), Bilan à la clôture (ce qui a marché, raté, règle retenue, cases ouvertes reportées ou abandonnées), Format des plans suivis (tasks/plans/_FORMAT.md), Étape : case à cocher sous une action, imbrication comprise, Frontmatter du plan (chantier, titre, objectif, statut, cree, maj, famille, parent, liens, spec, source, reprise), Mod suivi-plan et extension VS Code fdaubercy.suivi-plan (sources dans le dépôt Tasmota), Pas d'index des plans ni de script index_plans.mjs dans le dépôt WLED (+4 more)
+
+### Community 253 - "DiceStatusMenu"
+Cohesion: 0.17
+Nodes (7): Night-time performers with glowing light props, Persistence-of-vision display demo (inferred from filename), PovDisplayUsermod, enabled, initDone, lastTime, _name
+
+### Community 255 - "usermod_rotary_brightness_color/usermod_rotary_bri"
+Cohesion: 0.15
+Nodes (11): quinled-an-penta usermod README, QuinLED-An-Penta board, QuinLED-An-Penta usermod, QUINLED_AN_PENTA build flag, Usermod config options (Enable-OLED, progress bars, flip, seconds per page, fix bugged screen, SHT30), SHT85 library (Rob Tillaart, v0.2+), SPI SSD1306 128x64 OLED (not I2C), QuinLED-Dig-Uno project (+3 more)
+
+### Community 256 - "Format des plans suivis"
+Cohesion: 0.19
+Nodes (13): Send sensor data to Home Assistant readme, BMP280 sensor, CCS811 sensor, Home Assistant automatic device discovery, I2C wiring and default pins (ESP32, ESP8266), MQTT publishing and topics (temperature, pressure, humidity, tvoc, eco2, iaq), Si7021 sensor, SHT usermod readme (+5 more)
+
+### Community 257 - "pov_display/pov_display.cpp"
+Cohesion: 0.21
+Nodes (10): handlePlaylist(), loadPlaylist(), PlaylistEntry, dur, preset, tr, ple, serializePlaylist() (+2 more)
+
+### Community 258 - "En-tetes ADC et DMA"
+Cohesion: 0.17
+Nodes (10): _onPoolOvf(), WLEDAdcManager::ContinuousCtx, cache, cacheCount, cacheSize, channel, handle, pin (+2 more)
+
+### Community 259 - "C++ Coding Conventions"
+Cohesion: 0.09
+Nodes (24): C++ Code Style (naming, feature flags, math, formatting), ESP32 Tasks and Synchronization, Hot-Path Code (Pixel Pipeline) Rules, HUMAN_ONLY Markers, HUMAN_ONLY Markers (CI/CD guide), C++ Coding Conventions, Bit Shifts Over Division on RISC-V, const, constexpr, static_assert and Static Methods (+16 more)
+
+### Community 260 - "quinled-an-penta/readme.md"
+Cohesion: 0.32
+Nodes (8): CI/CD Conventions for GitHub Actions Workflows, Third-Party Action Pinning, Least-Privilege Workflow Permissions, Pull Request Workflows and pull_request_target, Script Injection via Workflow Expressions, Workflow Structure, Triggers, Runners and Caching, SC3 Workflow Script Injection, SC1 and SC2 Dependency Risk and Workflow Hardening
+
+### Community 261 - "sensors_to_mqtt/readme.md"
+Cohesion: 0.20
+Nodes (10): Calculs d'alimentation, courant, chute de tension, Docker emscripten/emsdk épinglé par empreinte, Effets 2D masqués, Effets sonores simulés (son simulé), Licence EUPL-1.2, mode_data (liste des effets lue du moteur), Moteur d'effets WebAssembly, Roofline (rschuetzler/roofline, fx-wasm) (+2 more)
+
+### Community 262 - ".readFromConfig"
+Cohesion: 0.20
+Nodes (10): Contrôles de partitions (alignement 64 Ko, app0 = app1, firmware < app, fin de table <= flash), Sous-vue Mémoire et partitions, Suivi de build : compiler, sauvegarder, téléverser, vérifier, Vue 4 : Compilation et téléversement, Coquille du paquet toolchain-xtensa-esp-elf (sans bin/), core_dir propre à WLED (.platformio-wled) dans platformio_override.ini, Vigilances de build (WLED), Environnement wled-s3-N16R8 (platformio_override.ini) (+2 more)
+
+### Community 263 - "test_build_web.py"
+Cohesion: 0.10
+Nodes (26): attend(), lance_bancs(), termine(), verifie(), empreinte(), fuites(), Site, arrete() (+18 more)
+
+### Community 264 - "Send sensor data to Home Assistant readme"
+Cohesion: 0.20
+Nodes (7): WBF <-> C Header Bi-Directional Converter, C header font array (static const unsigned char[] PROGMEM), console_font_4x6 (nom de tableau et de fichier par defaut), generateHeader(), parseHeaderToWBF(), parseWBF(), WLED Bitmap Font (.wbf) format
+
+### Community 265 - "EspalexaDevice"
+Cohesion: 0.17
+Nodes (12): Usermod AHT10 README, AHT10/AHT15/AHT20 temperature and humidity sensor, enjoyneering/AHT10 library, I2CAddress setting (0x38 or 0x39), SensorType setting (AHT10, AHT15, AHT20), DHT usermod README, USERMOD_DHT_* build options, DHT_nonblocking library (+4 more)
+
+### Community 266 - "_overlayAnalogClock"
+Cohesion: 0.17
+Nodes (4): UsermodBME68X::appendConfigData(), FourLineDisplayUsermod::appendConfigData(), RotaryEncoderUIUsermod::appendConfigData(), oappend()
+
+### Community 267 - "playlist.cpp"
+Cohesion: 0.17
+Nodes (12): decimals_t, absHumidity, co2, drewPoint, gasPerc, gasResistance, humidity, iaq (+4 more)
+
+### Community 268 - "PIRsensorSwitch::loop"
+Cohesion: 0.20
+Nodes (12): Usermod BME68X README, BME680/BME68X gas sensor, Bosch BSEC Software Library, Calibration data saved to file system and reused at next start, Gas sensor calibration (accuracy 0 to 3, stabilization and run-in status), getTemperature / getIaq / getCo2 / getVoc / getGasPerc API, Home Assistant Discovery (BME68X), IAQ (Indoor Air Quality) index 0 to 500 (+4 more)
+
+### Community 269 - "wled00/bus_config.h"
+Cohesion: 0.17
+Nodes (11): deep_sleep usermod README, Boot-up preset requirement after wake, ESP deep sleep mode (full shutdown, reboot on wake), Deep Sleep usermod, DEEPSLEEP_* build defines, Hardware setup (external pull-up, PIR/IR/touch trigger), custom_usermods install (deep_sleep), Deep sleep power consumption (5-20 uA per chip plus board overhead) (+3 more)
+
+### Community 270 - "MenuBase"
+Cohesion: 0.17
+Nodes (5): DiceSettings, configured_die_names, roll_label, MenuBase, settings
+
+### Community 271 - "tools/wbf-to-header-bidirectional-fontconverter.ht"
+Cohesion: 0.20
+Nodes (12): effect.webp (DieCheck PASS 19 screen), DieCheck result screen: PASS 19, info.webp (roll info screen), Barb Chain info screen (Atk/CMD 12, Range 70, summon 3 chains), roll_plot.png (Roll Report chart), Roll labels: Skill, Attack, Concentrate, Barb Chain, roll_log_2024-08-06.csv (roll log data source), Roll Report bar chart (roll value vs game time, colored by label) (+4 more)
+
+### Community 272 - "Temperature usermod (DS18B20)"
+Cohesion: 0.17
+Nodes (11): MQTT /luminance topic, Temperature usermod README, Async non-blocking sensor read (2020-09), DS18B20 temperature sensor, custom_usermods install (Temperature) with example env, USERMOD_DALLASTEMPERATURE_MEASUREMENT_INTERVAL and runtime config, QuinLED_Dig_Uno_Temp_MQTT usermod (basis, by srg74 and 400killer), MQTT /temperature topic and Info section display (+3 more)
+
+### Community 273 - "test_detection.py"
+Cohesion: 0.17
+Nodes (12): LavaParticle, active, delayBottom, delayTop, hue, idleBottom, idleTop, size (+4 more)
+
+### Community 274 - "BME68X_v2/BME68X_v2.cpp"
+Cohesion: 0.18
+Nodes (7): UsermodVL53L0XGestures, enabled, isLongMotion, lastTime, motionStartTime, sensor, wasMotionBefore
+
+### Community 275 - "BME68X_v2/README.md"
+Cohesion: 0.17
+Nodes (12): AdaState, Data_Blue, Data_Green, Data_Red, Header_A, Header_CountCheck, Header_CountHi, Header_CountLo (+4 more)
+
+### Community 276 - "pio run -e <env>"
+Cohesion: 0.10
+Nodes (16): WLED_BUILD_ENVIRONNEMENTS : chaîne de build, environnements PlatformIO, defines de compilation, AGENTS.md, core_dir séparé (C:/Users/fdaub/.platformio-wled), packages/tool-esp_install/tools/idf_tools.py, npm ci puis npm run build (node tools/cdata.js), Ordre réel d'un build, pio run -e <env>, platformio_override.ini (+8 more)
+
+### Community 277 - "BusNetwork"
+Cohesion: 0.13
+Nodes (8): BusManager::on(), BusNetwork, _broadcastLock, _client, _data, _UDPchannels, _UDPtype, realtimeBroadcast()
+
+### Community 278 - "images/roll_plot.png"
 Cohesion: 0.22
 Nodes (4): FFTsampleType, I2SAdcSource, _audioPin, _myADCchannel
 
-### Community 272 - "wled.cpp"
-Cohesion: 0.22
-Nodes (5): blockRouterAdvertisements(), findWiFi(), installIPv6RABlocker(), isWiFiConfigured(), WiFiEvent()
+### Community 279 - "FontHeader"
+Cohesion: 0.12
+Nodes (15): FontHeader, first, firstUnicode, flags, height, last, magic, reserved (+7 more)
 
-### Community 273 - "pixels_dice_tray/tft_menu.h"
+### Community 280 - "Deep Sleep usermod"
 Cohesion: 0.27
 Nodes (5): Contains(), GetLastRoll(), GetCurrentRollTarget(), PrintLnInBox(), SetDefaultColors()
 
-### Community 274 - "BuzzerUsermod"
+### Community 281 - "MenuBase"
+Cohesion: 0.18
+Nodes (11): A1 — Paquet et contrôle d'accès commun, A2 — Faux module WLED, A3 — Requête mDNS, A4 — Client WLED, liste des modules et fusion, A5 — Registre, présence et lanceur, A6 — Serveur de l'annuaire et routes des modules, A7 — Page de l'annuaire et bloc Modules, A8 — Lancement par VS Code et finitions (+3 more)
+
+### Community 282 - "Roll Report bar chart (roll value vs game time, colored by label)"
 Cohesion: 0.20
 Nodes (4): BuzzerUsermod, delay_, lastTime_, sequence_
 
-### Community 275 - "Enclosure_with_OLED_temp_ESP07/readme.md"
+### Community 283 - "serializeInfo"
 Cohesion: 0.25
 Nodes (11): Enclosure and PCB assets README, IP67 rated enclosure, Controller PCB, Almost universal controller board README, BME280 variant (usermod_bme280.cpp renamed to usermod.cpp), Dallas DS18B20 temperature sensor, lib_deps_external entries to uncomment in platformio.ini, Temperature reporting to MQTT broker (+3 more)
 
-### Community 276 - "pixels_dice_tray/README.md"
+### Community 284 - "IMPORTANT Rules 13 to 28"
 Cohesion: 0.24
 Nodes (10): WLED as BLE central and WiFi gateway for dice, axlan/pixels-dice-interface library, Die slot configuration (Die 0 and 1, '*' wildcard, BLE scan duration), pixels_dice_tray usermod (Pixels Dice on ESP32-S3), DieCheck effect, DiePulse effect, DieSimple effect, WLED_ESP32_4MB_64KB_FS.csv partition layout (+2 more)
 
-### Community 278 - "udp_name_sync/udp_name_sync.cpp"
+### Community 286 - "FloatTraits<T, 4 /*32bits*/>"
 Cohesion: 0.20
 Nodes (5): UdpNameSync, enabled, kPacketType, _name, segmentName
 
-### Community 279 - "Boutons, telecommande, LED"
+### Community 287 - "build_serie.Serie et build_serie.Ligne"
 Cohesion: 0.18
-Nodes (11): WizMoteMessageStructure, batLevel, button, byte10, byte11, byte12, byte13, dt1 (+3 more)
+Nodes (12): build_envs.builds_wled(noms, processus), build_envs.liste_ports() et port_libre(port), outils_wled/outils/build/build_envs.py, build_progression.lit_memoire(texte), outils_wled/outils/build/build_progression.py, build_progression.Suivi(action, reference_o), outils_wled/outils/build/build_serie.py, build_serie.Serie et build_serie.Ligne (+4 more)
 
-### Community 280 - "wled00/wled.h"
+### Community 288 - "Button"
 Cohesion: 0.18
 Nodes (10): Button, longPressed, macroButton, macroDoublePress, macroLongPress, pin, pressedBefore, pressedTime (+2 more)
 
-### Community 281 - ".doc_for_ai/WLED_BUILD_ENVIRONNEMENTS.md"
-Cohesion: 0.24
-Nodes (8): Exception : lot destiné à une PR vers wled/WLED, Attentes pour les pull requests, Gabarit d'issue Feature request, Gabarit de pull request, Déclaration d'assistance IA dans la PR, Logos Akemi supplémentaires, README WLED, CONTRIBUTING.md et AGENTS.md
+### Community 289 - "pixels_dice_tray/README.md"
+Cohesion: 0.17
+Nodes (13): Branch and Release Structure, Build Commands and Debug Build, CI/CD Pipeline, General Rules, Generated html_ and js_ Headers, Usermod Pin Ownership via PinManager, Project Structure, Usermod IDs (+5 more)
 
-### Community 282 - "Plan : détection des modules WLED"
+### Community 290 - "HTTP pull et SHA1"
 Cohesion: 0.29
-Nodes (8): detection.py : fusionne() et detecte(), Règles de fusion liste et détection (MAC puis IP), mdns.py : requête et analyse mDNS du service _wled._tcp, modules.json : liste des trois modules WLED, modules.py : lecture, validation, diff et écriture de modules.json, Détection des modules : mDNS _wled._tcp, repli /json/nodes, fusion par MAC, Format de modules.json (nom, env, mdns, ip, mac, projet), Recherche des modules : liste dans le dépôt et détection automatique
+Nodes (8): client_wled.py : info() et noeuds() contre un module, detection.py : fusionne() et detecte(), Règles de fusion liste et détection (MAC puis IP), mdns.py : requête et analyse mDNS du service _wled._tcp, modules.json : liste des trois modules WLED, modules.py : lecture, validation, diff et écriture de modules.json, Tâche 3 : requête mDNS, Tâche 4 : client WLED, liste des modules et fusion
 
-### Community 283 - "images/macbook-pro-space-gray-on-the-wooden-table."
+### Community 291 - "quinled-an-penta/quinled-an-penta.cpp"
 Cohesion: 0.22
 Nodes (10): Mockup MacBook Pro : interface web WLED sur ordinateur, Roue de couleur, curseurs et palette Default, Liste d'effets (Solid, Android, Blink, Bouncing Balls, Breathe, Candle, Chase), Onglets Power, Timer, Sync, Peek, Info, Config, PC Mode, Interface web WLED (thème sombre, vue bureau), Mockup iPhone : interface mobile WLED, Barre du bas Colors, Effects, Segments, Favorites, Roue de couleur, 3 slots de couleur, palette Default (+2 more)
 
-### Community 286 - "pixels_dice_tray/BLE_REQUIREMENT.md"
+### Community 294 - "FourLineDisplayUsermod::readFromConfig"
+Cohesion: 0.19
+Nodes (5): FourLineDisplayUsermod::addToConfig(), FourLineDisplayUsermod::loop(), FourLineDisplayUsermod::readFromConfig(), FourLineDisplayUsermod::setup(), FourLineDisplayUsermod::startDisplay()
+
+### Community 295 - "wled00/wled.h"
 Cohesion: 0.20
 Nodes (9): pixels_dice_tray BLE_REQUIREMENT notice, ESP32 BLE support requirement, custom_usermods = * auto-include (usermods environment), Environments t_qt_pro_8MB_dice and esp32s3dev_8MB_qspi_dice, Platform requirements (ESP32-S3 or BLE ESP32, not ESP8266 or ESP32-S2), platformio_override.ini.sample, Tasmota Arduino ESP32 platform lacks Arduino BLE library, pixels_dice_tray usermod README (+1 more)
 
-### Community 287 - "Wemos_D1_mini+Wemos32_mini_shield/readme.md"
+### Community 296 - "CONTRIBUTING.md WLED Contribution Guide"
+Cohesion: 0.29
+Nodes (8): check_roll(), GetLastRollForSegment(), pulse_roll(), running_copy(), simple_roll(), mode_blends(), mode_breath(), mode_gravcenter()
+
+### Community 297 - "wled00/bus_manager.h"
 Cohesion: 0.20
 Nodes (10): u8g2 library (olikraus, v2.28+), srg74 WLED-wemos-shield DIY board link, Wemos D1 mini and Wemos32 mini shield README, BME280 sensor (usermod_bme280.cpp), Heltec WiFi-Kit-8 controller choice (DIY with OLED), Copy and replace usermod file in wled00, platformio.ini lib_deps_external (U8g2, DallasTemperature, OneWire, BME280), Relay for saving energy (+2 more)
 
-### Community 288 - "data/index.js"
+### Community 298 - "ChannelSettings"
+Cohesion: 0.17
+Nodes (9): ChannelSettings, decimals, isEnabled, multiplier, mux, name, offset, settingName (+1 more)
+
+### Community 299 - "Community 291"
 Cohesion: 0.27
 Nodes (10): applyCfg(), cTheme(), filterFocus(), sCol(), size(), tglHex(), tglLabels(), tglRgb() (+2 more)
 
-### Community 289 - "data/index.js"
+### Community 300 - "BH1750_v2.cpp"
 Cohesion: 0.22
 Nodes (10): bname(), btype(), clearErrorToast(), displayRover(), getRuntimeStr(), inforow(), loadNodes(), makeWS() (+2 more)
 
-### Community 290 - "CRGBPalette16"
-Cohesion: 0.20
-Nodes (10): SlowTransitionData, currentCCT, currentPalette, currentWhite, endCCT, endPalette, endWhite, startCCT (+2 more)
+### Community 301 - "pixels_dice_tray BLE_REQUIREMENT notice"
+Cohesion: 0.27
+Nodes (11): mode_2Doctopus(), getSunriseUTC(), acos_t(), asin_t(), atan2_t(), atan_t(), cos_approx(), floor_t() (+3 more)
 
-### Community 291 - "wled00/pin_manager.h"
-Cohesion: 0.24
-Nodes (7): allocatePin(), deallocatePin(), managed_pin_type, PinManager::deallocateMultiplePins(), PinManagerPinType, isOutput, pin
+### Community 302 - "BH1750_v2/BH1750_v2.h"
+Cohesion: 0.22
+Nodes (8): EspalexaDeviceProperty, bri, ct, hs, none, off, on, xy
 
-### Community 292 - "ArduinoJson noyau"
+### Community 303 - "pixels_dice_tray/BLE_REQUIREMENT.md"
 Cohesion: 0.20
 Nodes (5): BoundedReader<TSource*,
                      typename enable_if<IsCharOrVoid<TSource>::value>::type>, IteratorReader, _end, _ptr, Reader<TSource, typename void_<typename TSource::const_iterator>::type>
 
-### Community 293 - "workflows/wled-ci.yml"
+### Community 304 - "Systeme de particules 1D"
+Cohesion: 0.31
+Nodes (6): acces_web / acces_barre / acces_repli / acces_icone, Sortie : créer les presets, Modules protégés (settingsPIN, otaLock, otaSameSubnet), Sauvegardes et restauration cfg.json / presets.json, Sécurité de l'annuaire (jeton, cookie, --local), /upload et /edit
+
+### Community 305 - "Configurateur et simulateur (port 7811)"
+Cohesion: 0.25
+Nodes (9): cartes.json (catalogue des cartes), Configurateur et simulateur (port 7811), CONTROLEURS_LED_WLED.md, env wled-s3-N16R8, Hyperion (couleurs de l'image TV, DDP temps réel), Mode Effets WLED, Mode Image TV (imitation d'Hyperion), Module Ambilight Meuble TV (+1 more)
+
+### Community 306 - "data/index.js"
+Cohesion: 0.28
+Nodes (8): /json/info (pwr, maxpwr, mac, uptime, release), Outil mémoire et partitions, POST /update (multipart firmware.bin), Refus Firmware release name mismatch, Séquence compiler, sauvegarder, téléverser, vérifier, skipValidation=1, Téléversement par câble (pio run, nobuild, erase_upload), Téléversement par le réseau (POST /update par morceaux)
+
+### Community 307 - "ArduinoJson noyau"
 Cohesion: 0.22
 Nodes (8): jobs, wled_build, name, on, pull_request, push, branches, uses
 
-### Community 294 - "ADS1115_v2/library.json"
+### Community 308 - "network.cpp"
+Cohesion: 0.20
+Nodes (5): blockRouterAdvertisements(), findWiFi(), installIPv6RABlocker(), isWiFiConfigured(), WiFiEvent()
+
+### Community 309 - "Animated_Staircase/Animated_Staircase.cpp"
+Cohesion: 0.43
+Nodes (5): mode_2Dscrollingtext(), dayShortStr(), dayStr(), monthShortStr(), monthStr()
+
+### Community 310 - "FauxSocket"
 Cohesion: 0.28
 Nodes (8): Adafruit ADS1X15, Adafruit BusIO, build, libArchive, dependencies, Adafruit ADS1X15@https://github.com/adafruit/Adafruit_..., Adafruit BusIO@https://github.com/adafruit/Adafruit_..., name
 
-### Community 295 - "quinled-an-penta/library.json"
+### Community 311 - "ADS1115_v2/library.json"
 Cohesion: 0.28
 Nodes (8): olikraus/U8g2, build, libArchive, dependencies, olikraus/U8g2@~2.28.8, robtillaart/SHT85@~0.3.3, robtillaart/SHT85, name
 
-### Community 298 - "EleksTube_IPS/readme.md"
+### Community 314 - "PIR_sensor_switch/readme.md"
 Cohesion: 0.22
 Nodes (8): EleksTube IPS Clock usermod README, Background SK6812 lighting running WLED effects, EleksTube IPS clock usermod, EleksTubeHAX by SmittyHalibut, Clockface image formats (BMP 1/4/8/24 bpp, RGB565 .bin and .clk), LVGL image converter tool, NixieThemes clockface repository, RTC usermod integration
 
-### Community 299 - "PIR_sensor_switch/readme.md"
+### Community 315 - "pixels_dice_tray/tft_menu.h"
 Cohesion: 0.22
 Nodes (9): PIR sensor switch README, Usermod settings (on-preset, off-preset, mqtt-only, off-only, override, domoticz-idx, PIR_SENSOR_MAX_SENSORS), PIRsensorEnabled / EnablePIRsensor API and UsermodManager lookup, Home Assistant autodiscovery (PIR), MQTT motion topic (on/off), Nighttime-only triggering using sunrise/sunset from NTP, latitude and longitude, Off timer (PIR_SENSOR_OFF_SEC, ten minutes by default), PIR sensor switch usermod (+1 more)
 
-### Community 300 - "pixels_dice_tray/tft_menu.h"
+### Community 316 - "pixels_dice_tray/README.md"
 Cohesion: 0.22
 Nodes (5): GetRollName(), ButtonType, DOUBLE, LONG, SINGLE
 
-### Community 302 - "docs/securecode.instructions.md"
-Cohesion: 0.32
-Nodes (8): CI/CD Conventions for GitHub Actions Workflows, Third-Party Action Pinning, Least-Privilege Workflow Permissions, Pull Request Workflows and pull_request_target, Script Injection via Workflow Expressions, Workflow Structure, Triggers, Runners and Caching, SC3 Workflow Script Injection, SC1 and SC2 Dependency Risk and Workflow Hardening
+### Community 317 - "Controleurs ESP32 / ESP32-S3 pour WLED et rubans LED 5 V ou 12 V"
+Cohesion: 0.29
+Nodes (10): Controleurs ESP32 / ESP32-S3 pour WLED et rubans LED 5 V ou 12 V, Athom (procedure contrefacon de marque), Choix final : Waveshare S3, SLWF-03 ou QuinLED Dig-Quad selon le besoin, 2-Port ESP32 ETH0 WLED Controller (CNX 2025), Carte ESP32 nue (DevKit), ESP32-WROOM-32E-N4 (4 Mo), Fusible de protection sur la sortie ruban, Gledopto ESP32 (Mini, Elite 4 canaux) (+2 more)
 
-### Community 303 - "annuaire_wled/apercu-controle.png"
+### Community 318 - "images/wled_logo_akemi.png"
+Cohesion: 0.28
+Nodes (7): allocatePin(), deallocatePin(), managed_pin_type, PinManager::deallocateMultiplePins(), PinManagerPinType, isOutput, pin
+
+### Community 319 - "Attentes pour les pull requests"
+Cohesion: 0.28
+Nodes (7): Attentes pour les pull requests, Gabarit d'issue Feature request, Gabarit de pull request, Déclaration d'assistance IA dans la PR, Logos Akemi supplémentaires, README WLED, CONTRIBUTING.md et AGENTS.md
+
+### Community 322 - "usermod_rotary_brightness_color/usermod_rotary_bri"
+Cohesion: 0.25
+Nodes (6): Annuaire WLED, lot 1 (socle, modules, détection) : plan d'implémentation, Global Constraints, Review Focus, Task 2 : faux module WLED, Task 7 : page de l'annuaire et bloc Modules, Task 8 : lancement par VS Code et finitions
+
+### Community 323 - "platformio_wled_cenv.ini (un env par carte)"
+Cohesion: 0.29
+Nodes (7): env wled-esp32-cuisine, env wled-esp32-tv, env wled-waveshare-s3-rs485, Module Ambilight TV, Module LEDs de Cuisine, wled00/my_config.h (une section par carte), platformio_wled_cenv.ini (un env par carte)
+
+### Community 324 - "ChunkPrint"
+Cohesion: 0.25
+Nodes (5): ChunkPrint, _destination, _pos, _to_skip, _to_write
+
+### Community 326 - "INA226_v2/README.md"
 Cohesion: 0.29
 Nodes (8): Mode PC : cycle de presets et slots de chargement, Panneau Segments (Segment 0, Add segment), Capture : onglet 3 Contrôle des LED, Actions : Ouvrir l'interface WLED du module, Redémarrer, Avis Hyperion DDP : réglages d'effets ignorés tant que le flux arrive, bouton Couper le temps réel, Ruban réel (aperçu en direct /json/live), Presets Hyperion, Cinéma doux, Arc-en-ciel, Veilleuse, Segments Bas et Droite : activation, effet, palette, vitesse, intensité, couleur
 
-### Community 304 - "images/wled_logo_akemi.png"
+### Community 327 - "pixels_dice_tray/roll_info.h"
 Cohesion: 0.32
 Nodes (8): Logo WLED Akemi (pixel art), Câbles reliant les personnages et coeurs, Personnage carte ESP32 bleue (antenne WiFi, prise USB), LED W (rouge), L (orange), E (jaune), D (vert), Ancien logo WLED (lettrage pixel sur nuage de mots-clés), Nuage de mots-clés de fonctionnalités (ESP32, ESP8266, WS2812B, SK2812, Alexa, Hue, MQTT, E1.31, Adalight, Hyperion, Blynk, OTA, UDP, presets, palettes), Grand lettrage pixel blanc (lecture WLED incertaine), Disposition Hyperion (Haut 38, Bas 38, Gauche 22, Droite 22, départ bas gauche, horaire), réception DDP, reprise des effets après 2,5 s
 
-### Community 306 - "annuaire_wled/apercu-annuaire.png"
+### Community 329 - "wled00/FX.cpp"
 Cohesion: 0.32
 Nodes (8): Module Ambilight Meuble TV (wled-s3-N16R8, non trouvée, hors ligne), Module Ambilight TV (wled-waveshare-s3-rs485, 192.168.0.91, v16.0.0, Hyperion actif), Module détecté wled-5f21a0 (192.168.0.103, v15.1.0, absent de la liste, bouton Ajouter), Module LEDs de Cuisine (wled-slwf03, 192.168.0.87, v16.0.0, en ligne), Tableau des modules (outils_wled/modules.json, détection mDNS et /json/nodes), Choix des envs et cibles (wled-waveshare-s3-rs485 par réseau 192.168.0.91, wled-slwf03 par réseau 192.168.0.87, wled-s3-N16R8 sur COM11), Projet ambilight-tv.json, module Ambilight TV (192.168.0.91), carte Waveshare ESP32-S3-RS485-WLED, Module Ambilight TV (192.168.0.91) : v16.0.0, ESP32-S3, RSSI -58 dBm, uptime 3 j 4 h, luminosité 180, interrupteur marche
 
-### Community 308 - "BME280_v2/README.md"
+### Community 331 - "oscillator"
 Cohesion: 0.25
 Nodes (8): Usermod BME280 README, BME280/BMP280 sensor, BME280 library (finitespace), getTemperatureC / getHumidity / getPressure / getDewPoint / getHeatIndex API, Home Assistant Discovery (BME280), Temperature, humidity, pressure, heat index and dew point outputs, MQTT topics per measurement type, Serial TX logging warning (GPIO1 on ESP8266)
 
-### Community 310 - "INA226_v2/README.md"
+### Community 333 - "PRNG"
 Cohesion: 0.25
 Nodes (7): Usermod INA226 README, INA226_* compile-time defaults via build flags, Home Assistant Discovery (INA226), INA226 current, voltage and power sensor, MQTT publish and publish-always options, INASamples and INAConversionTime combinations, ShuntResistor, CurrentRange and CurrentOffset settings
 
-### Community 311 - "pixels_dice_tray/roll_info.h"
+### Community 334 - "ChunkPrint"
 Cohesion: 0.46
 Nodes (7): PrintRoll0(), PrintRoll1(), PrintRoll2(), PrintRoll3(), PrintRoll4(), PrintRoll5(), PrintRollInfo()
 
-### Community 312 - "pixels_dice_tray/tft_menu.h"
-Cohesion: 0.25
-Nodes (3): InfoMenu, MenuBase, settings
-
-### Community 313 - "PS_Comet/README.md"
+### Community 335 - "Boutons, telecommande, LED"
 Cohesion: 0.25
 Nodes (8): PS Comet usermod README, Custom color palettes (default Fire), custom_usermods = ps_comet installation entry, Fire particle simulation for comet trails, Matrix effect (reference comparison), Parameters (Falling Speed, Comet Frequency, Large Comet Probability, Comet Length), PS Comet 2D falling comet effect, Small (1px) and large (3px) comets
 
-### Community 314 - "wled00/FX.cpp"
+### Community 336 - "TimeLib.h"
 Cohesion: 0.25
 Nodes (8): Cell, alive, edgeCell, faded, oscillatorCheck, spaceshipCheck, toggleStatus, unused
 
-### Community 315 - "wled00/FX.cpp"
+### Community 337 - "MAX17048_v2/library.json"
 Cohesion: 0.25
 Nodes (6): oscillator, dir, pos, size, speed, WS2812FX::setupEffectData()
 
-### Community 316 - "wled00/FX.cpp"
+### Community 338 - "usermod_v2_animartrix/library.json"
 Cohesion: 0.32
 Nodes (8): mode_morsecode(), morse_addchar(), morse_put(), MorseData, bits, hash, length, words
 
-### Community 319 - "ArduinoJson chaines"
+### Community 339 - "dow_t"
 Cohesion: 0.25
-Nodes (8): Code, EmptyInput, IncompleteInput, InvalidInput, NoMemory, Ok, TooDeep, DeserializationError()
+Nodes (8): dow_t, Fri, Mon, Sat, Sun, Thu, Tue, Wed
 
-### Community 321 - "MAX17048_v2/library.json"
+### Community 341 - "xml.cpp"
+Cohesion: 0.46
+Nodes (5): appendGPIOinfo(), extractPin(), fillUMPins(), fillWLEDVersion(), XML_response()
+
+### Community 342 - "mpu6050_imu/library.json"
+Cohesion: 0.25
+Nodes (8): BusDriver, BitBang, DMA, I2S, PARLIO, PARSPI, RMT, UART
+
+### Community 344 - "rgb-rotary-encoder/library.json"
+Cohesion: 0.18
+Nodes (9): String, _data, bufToString(), djb2_hash_runtime(), findWledMetadata(), normalizeReleaseName(), shouldAllowOTA(), dmxProcessor() (+1 more)
+
+### Community 345 - "ota_update.h"
+Cohesion: 0.29
+Nodes (4): OTAResultStatus, Ready, Replied, TryAgain
+
+### Community 346 - "Temperature/library.json"
+Cohesion: 0.33
+Nodes (6): Limite ABL par sortie, API WLED côté module, Sortie : envoyer au module, /json/cfg, /json/live, /json/state
+
+### Community 347 - "my92xx_model_t"
+Cohesion: 0.29
+Nodes (5): my92xx_cmd_t, my92xx_model_t, MY92XX_MODEL_MY9231, MY92XX_MODEL_MY9291, my92xx::my92xx()
+
+### Community 348 - "usermod_v2_RF433/library.json"
 Cohesion: 0.33
 Nodes (6): Adafruit_MAX1704X, build, libArchive, dependencies, Adafruit_MAX1704X@https://github.com/adafruit/Adafruit_..., name
 
-### Community 322 - "usermod_v2_animartrix/library.json"
+### Community 349 - "usermod_v2_four_line_display_ALT/library.json"
 Cohesion: 0.33
 Nodes (6): Animartrix, build, libArchive, dependencies, Animartrix@https://github.com/netmindz/animartri..., name
 
-### Community 323 - "BME68X_v2/library.json"
+### Community 350 - "usermod_v2_RF433/library.json"
 Cohesion: 0.33
 Nodes (6): boschsensortec/BSEC Software Library, build, libArchive, dependencies, boschsensortec/BSEC Software Library@^1.8.1492, name
 
-### Community 324 - "BH1750_v2/library.json"
+### Community 351 - "INA226_v2/library.json"
 Cohesion: 0.33
 Nodes (6): claws/BH1750, build, libArchive, dependencies, claws/BH1750@^1.2.0, name
 
-### Community 325 - "DHT/library.json"
+### Community 352 - "wireguard/library.json"
 Cohesion: 0.33
 Nodes (6): DHT_nonblocking, build, libArchive, dependencies, DHT_nonblocking@https://github.com/alwynallan/DHT_non..., name
 
-### Community 326 - "mpu6050_imu/library.json"
+### Community 353 - "boblight/readme.md"
 Cohesion: 0.33
 Nodes (6): electroniccats/MPU6050, build, libArchive, dependencies, electroniccats/MPU6050@1.0.1, name
 
-### Community 327 - "AHT10_v2/library.json"
+### Community 354 - "assets/screenshot_settings.png"
 Cohesion: 0.33
 Nodes (6): enjoyneering/AHT10, build, libArchive, dependencies, enjoyneering/AHT10@~1.1.0, name
 
-### Community 328 - "rgb-rotary-encoder/library.json"
+### Community 355 - "MAX17048_v2/readme.md"
 Cohesion: 0.33
 Nodes (6): lennarthennigs/ESP Rotary, build, libArchive, dependencies, lennarthennigs/ESP Rotary@^2.1.1, name
 
-### Community 329 - "LD2410_v2/library.json"
+### Community 356 - "Internal Temperature reading (51.4 C) in Info panel"
 Cohesion: 0.33
 Nodes (6): ncmreynolds/ld2410, build, libArchive, dependencies, ncmreynolds/ld2410@^0.1.3, name
 
-### Community 330 - "Temperature/library.json"
+### Community 357 - "mqtt_client/requirements.txt"
 Cohesion: 0.33
 Nodes (6): paulstoffregen/OneWire, build, libArchive, dependencies, paulstoffregen/OneWire@~2.3.8, name
 
-### Community 331 - "VL53L0X_gestures/library.json"
+### Community 358 - "VL53L0X_gestures/library.json"
 Cohesion: 0.33
 Nodes (6): pololu/VL53L0X, build, libArchive, dependencies, pololu/VL53L0X@^1.3.0, name
 
-### Community 332 - "usermod_v2_RF433/library.json"
+### Community 359 - "JsonObject"
 Cohesion: 0.33
 Nodes (6): sui77/rc-switch, build, libArchive, dependencies, sui77/rc-switch@2.6.4, name
 
-### Community 333 - "usermod_v2_four_line_display_ALT/library.json"
+### Community 360 - "RelayBlinds/readme.md"
 Cohesion: 0.33
 Nodes (6): U8g2, build, libArchive, dependencies, U8g2@~2.34.4, name
 
-### Community 334 - "wireguard/library.json"
+### Community 361 - "sd_card/readme.md"
 Cohesion: 0.33
 Nodes (6): WireGuard-ESP32-Arduino, build, libArchive, dependencies, WireGuard-ESP32-Arduino@https://github.com/kienvu58/WireGuard..., name
 
-### Community 335 - "INA226_v2/library.json"
+### Community 362 - "MY9291Usermod"
 Cohesion: 0.33
 Nodes (6): wollewald/INA226_WE, build, libArchive, dependencies, wollewald/INA226_WE@~1.2.9, name
 
-### Community 336 - "BME280_v2/library.json"
+### Community 363 - "BME280_v2/library.json"
 Cohesion: 0.33
 Nodes (6): build, libArchive, dependencies, finitespace/BME280@~3.0.0, finitespace/BME280, name
 
-### Community 337 - "boblight/readme.md"
+### Community 364 - "VL53L0X_gestures/readme.md"
 Cohesion: 0.29
 Nodes (7): boblight usermod README, BOB_PORT default TCP port 19333, BobLight ambilight protocol (TCP, plaintext, limited command set), BobLight usermod, custom_usermods install (boblight), XBMC/Kodi BobLight add-on TV backlight, LED layout clockwise from bottom middle (top, right, bottom, left counts)
 
-### Community 338 - "assets/screenshot_settings.png"
+### Community 365 - "Internal Temperature reading (51.4 C) in Info panel"
 Cohesion: 0.33
 Nodes (6): Internal Temperature info panel screenshot, Internal Temperature reading (51.4 C) in Info panel, WLED Info panel (v0.15.0-b3 Kosen, ESP32-C3), Internal Temperature usermod settings screenshot, Internal Temperature settings (enabled, loop interval 10000 ms), WLED Usermod Setup page (global I2C and SPI GPIOs)
 
-### Community 339 - "MAX17048_v2/readme.md"
+### Community 366 - "workflows/usermods.yml"
 Cohesion: 0.29
 Nodes (7): Adafruit MAX17048 Usermod README, Battery voltage and battery level percentage outputs, getBatteryVoltageV / getBatteryPercent API, Home Assistant Discovery (MAX17048), Adafruit MAX17048 LiPo/LiIon fuel gauge, USERMOD_MAX17048_* monitor interval defines, MQTT batteryVoltage and batteryPercent topics
 
-### Community 340 - "mqtt_client/requirements.txt"
+### Community 368 - "sht/library.json"
 Cohesion: 0.33
 Nodes (7): MQTT API relay/N/command and state publish, pixels_dice_tray mqtt_client requirements.txt, paho-mqtt Python dependency, plotly-express Python dependency, MQTT events dice/roll and dice/roll_label, mqtt_logger.py (logs dice MQTT events to CSV), mqtt_plotter.py (interactive HTML plots from CSV)
 
-### Community 342 - "RelayBlinds/readme.md"
+### Community 370 - "ISSUE_TEMPLATE/config.yml"
 Cohesion: 0.29
 Nodes (7): RelayBlinds usermod README, Alexa and default UI control via presets, index.htm simple Up/Down UI, presets.json (two presets for Up/Down relay actions), RelayBlinds usermod (momentary relay pulses for window blinds), usermod.cpp replacement in wled00 (v1 usermod), userVar0 trigger
 
-### Community 343 - "RTCUsermod"
-Cohesion: 0.29
-Nodes (3): RTCUsermod, disabled, lastTime
-
-### Community 344 - "sd_card/readme.md"
+### Community 371 - "SD-card mod readme"
 Cohesion: 0.33
 Nodes (7): SD-card mod readme, SD build flags (WLED_USE_SD_MMC, WLED_USE_SD_SPI, UM_SD_*), file_onSD(), SD_ADAPTER macro (SD or SD_MMC), SD_PRINT_HOME_DIR test flag, SD_Test.ino, SD SPI pin settings (pinSourceSelect, pinSourceClock, pinPoci, pinPico, sdEnable)
 
-### Community 345 - "sht/library.json"
+### Community 373 - "populateSegments"
 Cohesion: 0.33
 Nodes (6): build, libArchive, dependencies, robtillaart/SHT85@~0.3.3, robtillaart/SHT85, name
 
-### Community 346 - "VL53L0X_gestures/readme.md"
+### Community 374 - "Annuaire WLED, lot 1 (socle, modules, détection)"
 Cohesion: 0.29
 Nodes (7): VL53L0X_gestures usermod README, Hold-hand brightness adjustment mode, USERMOD_VL53L0X_GESTURES build flag and I2C wiring, VL53L0X gestures usermod, WLED macros customization of shortPressAction, Swipe gesture on/off (shortPressAction), VL53L0X time-of-flight distance sensor
 
-### Community 347 - "data/index.js"
+### Community 375 - "particle"
 Cohesion: 0.33
 Nodes (7): clean(), filterFx(), loadPalettes(), populatePalettes(), search(), toggleDialog(), updateSelectedPalette()
 
-### Community 348 - "data/index.js"
+### Community 376 - "audioreactive_v1/library.json"
 Cohesion: 0.29
 Nodes (7): delSeg(), populateSegments(), resetUtil(), segEnter(), setSeg(), tooltip(), updateLen()
 
-### Community 349 - "wled00/FX.cpp"
+### Community 377 - "battery_keypad_controller/README.md"
 Cohesion: 0.29
 Nodes (7): PacManChars, blue, color, direction, eaten, pos, topPos
 
-### Community 350 - "CRGB"
+### Community 378 - "tetris"
 Cohesion: 0.29
 Nodes (7): particle, birth, color, fragment, last, pos, vel
 
-### Community 351 - "wled00/FX.cpp"
+### Community 379 - "PWM_fan/PWM_fan.cpp"
 Cohesion: 0.29
 Nodes (7): spark, col, colIndex, pos, posX, vel, velX
 
-### Community 352 - "wled00/FX.cpp"
+### Community 380 - ".gitpod.yml"
 Cohesion: 0.29
 Nodes (7): spotlight, colorIdx, lastUpdateTime, position, speed, type, width
 
-### Community 353 - "wled00/FX.cpp"
+### Community 381 - "Si7021_MQTT_HA/Si7021_MQTT_HA.cpp"
 Cohesion: 0.29
 Nodes (7): tetris, brick, col, pos, speed, stack, step
 
-### Community 354 - "wled00/NodeStruct.h"
-Cohesion: 0.29
-Nodes (5): NodeStruct, age, build, ip, nodeName
+### Community 382 - "ShtUsermod"
+Cohesion: 0.17
+Nodes (6): NodesMap, NodeStruct, age, build, ip, nodeName
 
-### Community 355 - "En-tetes ADC et DMA"
-Cohesion: 0.29
-Nodes (7): WireBytes, WB_CCT, WB_CCT16, WB_RGB, WB_RGB16, WB_RGBW, WB_RGBW16
+### Community 383 - "ShtUsermod::addToJsonInfo"
+Cohesion: 0.33
+Nodes (3): ShtUsermod::addToJsonInfo(), ShtUsermod::cleanupShtTempHumiditySensor(), ShtUsermod::publishTemperatureAndHumidityViaMqtt()
 
-### Community 356 - "ISSUE_TEMPLATE/config.yml"
+### Community 384 - "ADS1115 16-bit ADC"
+Cohesion: 0.33
+Nodes (6): Ambiances (nom + état des segments), Arborescence outils_wled/, Sortie : enregistrer le projet, fx_wasm/dist (wled-fx.mjs et .wasm), tools/partitions_perso/<env>.csv, projets/<nom>.json
+
+### Community 385 - "audioreactive_v1/library.json"
+Cohesion: 0.33
+Nodes (5): annuaire_lanceur.py (Job Object, consoles), annuaire_outils.py (serveur ThreadingHTTPServer), annuaire_page.py (thème, tuiles), annuaire_registre.py (Outil, Parametre, valide()), Socle repris du fork Tasmota
+
+### Community 386 - "Battery powered controller with keypad"
+Cohesion: 0.47
+Nodes (4): Bloc Modules de l'annuaire, Détection des modules (mDNS _wled._tcp, /json/nodes), /json/nodes, modules.json (liste des modules)
+
+### Community 387 - "TimeLib.h"
 Cohesion: 0.33
 Nodes (5): blank_issues_enabled, contact_links, about, name, url
 
-### Community 357 - ".gitpod.yml"
-Cohesion: 0.33
-Nodes (5): image, tasks, command, vscode, extensions
+### Community 388 - "assets/bat-key-ctrl-1.jpg"
+Cohesion: 0.20
+Nodes (9): image, file, tasks, command, vscode, extensions, UsermodBME68X::loadState(), UsermodBME68X::saveState() (+1 more)
 
-### Community 358 - "INA226_v2.cpp"
+### Community 389 - "InaSettingLookup"
 Cohesion: 0.33
 Nodes (5): InaSettingLookup, avgEnum, avgSamples, convTimeEnum, convTimeUs
 
-### Community 359 - "INA226_v2.cpp"
+### Community 390 - "Plan du lot 2 : serveur de l'outil de build"
 Cohesion: 0.53
 Nodes (4): mqttCreateHassBinarySensor(), mqttCreateHassSensor(), mqttInitialize(), onMqttConnect()
 
-### Community 360 - "WaveformMode"
+### Community 391 - "StaticJsonDocument"
 Cohesion: 0.33
-Nodes (6): WaveformMode, EXPIRES, INFINITE, INIT, UPDATEEXPIRY, UPDATEPHASE
+Nodes (3): StaticJsonDocument, _buffer, _capacity
 
-### Community 361 - "ADS1115_v2/readme.md"
+### Community 392 - "ADS1115 16-bit ADC"
 Cohesion: 0.33
 Nodes (6): ADS1115 Usermod README, ADS1115 16-bit ADC, Per-channel configuration (name, units, multiplier, offset, precision), Default gain 1x (+/-4.096V range), Info tab publication of channel values, ADS1115 input modes (4 single-ended, 4 differential)
 
-### Community 362 - "audioreactive_v1/library.json"
+### Community 393 - "audioreactive_v1/library.json"
 Cohesion: 0.33
 Nodes (5): build, extraScript, libArchive, dependencies, name
 
-### Community 363 - "battery_keypad_controller/README.md"
+### Community 394 - "WLED Font Factory (by @dedehai, WLED-Tools)"
 Cohesion: 0.33
 Nodes (6): battery_keypad_controller README, 3x 18650 cells power (>5A), Battery powered controller with keypad, Festival totem use case, Keypad controls (8 presets, effect, speed, intensity, palette), Potentiometer brightness control
 
-### Community 366 - "pixels_dice_tray/led_effects.h"
-Cohesion: 0.53
-Nodes (4): check_roll(), GetLastRollForSegment(), running_copy(), simple_roll()
-
-### Community 369 - "RotaryEncoderUIUsermod::sortModesAndPalettes"
+### Community 396 - "week_t"
 Cohesion: 0.33
-Nodes (4): RotaryEncoderUIUsermod::findCurrentEffectAndPalette(), re_findModeStrings, RotaryEncoderUIUsermod::sortModesAndPalettes(), getPaletteCount()
+Nodes (6): week_t, First, Fourth, Last, Second, Third
 
-### Community 370 - "mapping1D2D"
-Cohesion: 0.33
-Nodes (6): mapping1D2D, M12_pArc, M12_pBar, M12_pCorner, M12_Pixels, M12_sPinwheel
+### Community 397 - "config_t"
+Cohesion: 0.40
+Nodes (5): config_t, accel_offset, enabled, gyro_offset, interruptPin
 
-### Community 371 - "old fonts/console_font_4x6_showcase.png"
+### Community 398 - "SegmentFontMetadata"
+Cohesion: 0.40
+Nodes (5): SegmentFontMetadata, availableFonts, cachedFontNum, glyphCount, lastFontNum
+
+### Community 400 - "mapping1D2D"
+Cohesion: 0.15
+Nodes (10): mapping1D2D, M12_pArc, M12_pBar, M12_pCorner, M12_Pixels, M12_sPinwheel, ModeData, _data (+2 more)
+
+### Community 402 - "LipoUMBattery"
 Cohesion: 0.47
 Nodes (6): console_font_4x6 showcase, WLED Font Factory (by @dedehai, WLED-Tools), console_font_5x12 showcase, console_font_5x8 showcase, console_font_6x8 showcase, console_font_7x9 showcase
 
-### Community 373 - "principal"
-Cohesion: 0.60
-Nodes (4): serveur(), do_GET(), do_POST(), _rep()
+### Community 403 - "flags_t"
+Cohesion: 0.50
+Nodes (5): Contributor Covenant Code of Conduct, Contributor Covenant v1.4, Maintainer Responsibilities, Our Pledge and Standards, Scope and Enforcement
 
-### Community 374 - "Format des plans suivis (`tasks/plans/<chantier>.md`)"
+### Community 405 - "config_t"
+Cohesion: 0.40
+Nodes (5): A2 : faux module WLED (commit 0759dc7d), A5 : registre, présence et lanceur (commit 114b46fa), A6 : serveur de l'annuaire et routes des modules (commits 4a10657d, 189c5b88), A7 : page de l'annuaire et bloc Modules (commits e9b83869, 320af067), A8 : lancement par VS Code et finitions (commit 7e045a6a)
+
+### Community 406 - "my92xx_cmd_bit_width_t"
 Cohesion: 0.40
 Nodes (4): Format des plans suivis (`tasks/plans/<chantier>.md`), Règles d'usage, Règles de calcul, Squelette
 
-### Community 375 - "Artemis_reciever/readme.md"
+### Community 407 - "Artemis / RGB.NET UDP receiver usermod"
 Cohesion: 0.40
 Nodes (5): Artemis receiver usermod README, Artemis (PC RGB control software), Artemis / RGB.NET UDP receiver usermod, LED count queried via web interface /config, RGB.NET
 
-### Community 378 - "BME68X_v2/BME68X_v2.cpp"
+### Community 410 - "EleksTube_IPS/TFTs.h"
 Cohesion: 0.40
 Nodes (5): flags_t, DeleteCaibration, InitSuccessful, MqttInitialized, SaveState
 
-### Community 379 - "EXAMPLE/library.json"
+### Community 411 - "test_detection.py"
 Cohesion: 0.40
 Nodes (4): build, libArchive, dependencies, name
 
-### Community 380 - "MY9291/MY92xx.h"
+### Community 412 - "boblight/boblight.cpp"
 Cohesion: 0.40
 Nodes (5): my92xx_cmd_bit_width_t, MY92XX_CMD_BIT_WIDTH_12, MY92XX_CMD_BIT_WIDTH_14, MY92XX_CMD_BIT_WIDTH_16, MY92XX_CMD_BIT_WIDTH_8
 
-### Community 381 - "MY9291/MY92xx.h"
+### Community 413 - "rdmAddressChangedCb"
 Cohesion: 0.40
 Nodes (5): my92xx_cmd_frequency_t, MY92XX_CMD_FREQUENCY_DIVIDE_1, MY92XX_CMD_FREQUENCY_DIVIDE_16, MY92XX_CMD_FREQUENCY_DIVIDE_4, MY92XX_CMD_FREQUENCY_DIVIDE_64
 
-### Community 384 - "smartnest/readme.md"
+### Community 416 - "Bibliotheque WS2812FX (fortement modifiee dans WLED)"
 Cohesion: 0.50
 Nodes (5): Smartnest usermod readme, Smartnest MQTT API (lightRgb.ino), WLED MQTT configuration for Smartnest (broker, port, credentials, client ID, topics), smartnest.cz service, Voice assistants (Google Home, Alexa, Siri, Home Assistant)
 
-### Community 385 - "stairway_wipe_basic/readme.md"
+### Community 417 - "HTTP pull et SHA1"
 Cohesion: 0.60
 Nodes (5): Stairway lighting usermod readme, HTTP API U0/U1 commands, userVar0 direction trigger, userVar1 on-time in seconds, Staircase Wipe effect (USERMOD_STAIRCASE_WIPE, STAIRCASE_WIPE_OFF)
 
-### Community 386 - "udp_name_sync/library.json"
+### Community 418 - "Lots 1 et 2 : tâches, tests et leçons"
 Cohesion: 0.40
 Nodes (4): build, libArchive, dependencies, name
 
-### Community 387 - "usermod_v2_klipper_percentage/readme.md"
+### Community 419 - "Effets FX classiques"
 Cohesion: 0.50
 Nodes (5): Klipper Percentage usermod readme, Direction modes (normal, reversed, center), Klipper API polling (virtual_sdcard progress every 10s), Progress fill with secondary segment color, Settings (Enabled, Klipper IP, Direction)
 
-### Community 388 - "word-clock-matrix/word clock stencil.svg"
-Cohesion: 0.50
-Nodes (4): Stencil cut outlines: red rectangles per word inside a 226.8 px square frame, Dimension marks along the stencil top edge, Further time words in the unread part of the SVG (probably PAST, TO, hours, O'CLOCK), English time words: IT IS, HALF, TEN, QUARTER, TWENTY, MINUTES, FIVE
+### Community 420 - "UM_Data_Types"
+Cohesion: 0.70
+Nodes (5): Red cut-out outlines (22 rectangle and polygon word shapes), 80mm dimension label and outer frame (226.77 pt square), English time words: IT IS, HALF, TEN, QUARTER, TWENTY, FIVE, MINUTES, TO, PAST, ONE to TWELVE, O'CLOCK, Word Clock Stencil (80mm square, Illustrator SVG), Word grid layout (8 rows by 4 columns, one word per cut-out)
 
-### Community 389 - "wled00/FX.cpp"
+### Community 421 - "EleksTube_IPS/EleksTube_IPS.cpp"
 Cohesion: 0.40
 Nodes (5): RollingBall, height, lastBounceUpdate, mass, velocity
 
-### Community 390 - "wled00/improv.cpp"
-Cohesion: 0.40
-Nodes (5): ImprovPacketByte, Length, PacketType, RPC_CommandType, Version
-
-### Community 391 - "wled00/improv.cpp"
-Cohesion: 0.40
-Nodes (5): ImprovPacketType, Current_State, Error_State, RPC_Command, RPC_Response
-
-### Community 393 - "ws2812fx/readme.txt"
+### Community 423 - "Leçon 2026-12-09 : adresse réelle recopiée dans des tests portés"
 Cohesion: 0.40
 Nodes (5): Licence MIT de WS2812FX (Harm Aldick 2016), MIT License (WS2812FX, 2016), Readme de la dependance WS2812FX, Depot amont kitesurfer1404/WS2812FX, Bibliotheque WS2812FX (fortement modifiee dans WLED)
 
-### Community 397 - "package.json"
-Cohesion: 0.50
-Nodes (4): scripts, build, dev, test
-
-### Community 401 - "EleksTube_IPS/EleksTube_IPS.cpp"
-Cohesion: 0.50
-Nodes (4): show_t, force, no, yes
-
-### Community 403 - "RTC/readme.md"
-Cohesion: 0.50
-Nodes (3): RTC usermod README, RTC usermod (DS1307/DS3231 real time clock), USERMOD_RTC build flag
-
-### Community 404 - "usermod_v2_brightness_follow_sun/README.md"
-Cohesion: 0.67
-Nodes (4): Brightness Follow Sun usermod readme, Min-max-min brightness mapping (sunrise, zenith, sunset), Plant growth light PWM use case, Options (Enable, Update Interval Sec, Min/Max Brightness, Relax Hour)
-
-### Community 406 - "wizlights/readme.md"
-Cohesion: 0.67
-Nodes (4): Controlling Wiz lights usermod readme, custom_usermods with git URL (platformio_override.ini fragment), eibanez/wled-usermod-wizlights external repository, WiZ lights control over the local network
-
-### Community 407 - "wled00/FX.cpp"
+### Community 426 - "ball"
 Cohesion: 0.50
 Nodes (4): ball, height, impactVelocity, lastBounceTime
 
-### Community 408 - "wled00/FX.cpp"
-Cohesion: 0.50
-Nodes (4): flasher, stateDur, stateOn, stateStart
-
-### Community 409 - "wled00/FX.cpp"
-Cohesion: 0.50
-Nodes (4): julia, xcen, xymag, ycen
-
-### Community 410 - "wled00/FX.cpp"
-Cohesion: 0.50
-Nodes (4): ripple, color, pos, state
-
-### Community 411 - "dmx/LICENSE.md"
-Cohesion: 0.50
-Nodes (4): SparkFun License Information (dependance dmx), Creative Commons BY-SA 4.0 (materiel SparkFun), Dependance dmx (code sous licence SparkFun), MIT License (code SparkFun, 2016)
-
-### Community 412 - "AGENTS.md"
-Cohesion: 1.00
-Nodes (3): DEBUG_PRINT Macros and No-Exception Error Handling, Error Handling, esp_err_t Error Handling and Logging
-
-### Community 414 - "package.json"
+### Community 427 - "Plan d'implémentation : annuaire WLED lot 1 (socle, modules, détection)"
 Cohesion: 0.67
-Nodes (3): directories, lib, test
+Nodes (4): Portage du socle de l'annuaire Tasmota dans le paquet outils_wled, Annuaire d'outils WLED sur le PC (port 7810), Plan d'implémentation : annuaire WLED lot 1 (socle, modules, détection), Sources du portage (dépôt Tasmota, outils_pc, noté TAS)
 
-### Community 415 - "package.json"
+### Community 429 - "AGENTS.md"
+Cohesion: 0.50
+Nodes (4): scripts, build, dev, test
+
+### Community 436 - "PWM_fan/PWM_fan.cpp"
+Cohesion: 0.50
+Nodes (3): RTC usermod README, RTC usermod (DS1307/DS3231 real time clock), USERMOD_RTC build flag
+
+### Community 437 - "BME68X_v2/BME68X_v2.cpp"
 Cohesion: 0.67
-Nodes (3): repository, type, url
+Nodes (4): Brightness Follow Sun usermod readme, Min-max-min brightness mapping (sunrise, zenith, sunset), Plant growth light PWM use case, Options (Enable, Update Interval Sec, Min/Max Brightness, Relax Hour)
 
-### Community 420 - "BME68X_v2/BME68X_v2.cpp"
+### Community 438 - "BME68X_v2/BME68X_v2.cpp"
+Cohesion: 0.67
+Nodes (4): Controlling Wiz lights usermod readme, custom_usermods with git URL (platformio_override.ini fragment), eibanez/wled-usermod-wizlights external repository, WiZ lights control over the local network
+
+### Community 439 - "cvalues_t"
 Cohesion: 0.67
 Nodes (3): cvalues_t, iaqVerbal, staticIaqVerbal
 
-### Community 421 - "BME68X_v2/BME68X_v2.cpp"
+### Community 440 - "my92xx_cmd_reaction_t"
+Cohesion: 0.67
+Nodes (3): my92xx_cmd_reaction_t, MY92XX_CMD_REACTION_FAST, MY92XX_CMD_REACTION_SLOW
+
+### Community 441 - "ripple"
+Cohesion: 0.50
+Nodes (4): ripple, color, pos, state
+
+### Community 443 - "usermod_v2_ping_pong_clock/readme.md"
+Cohesion: 0.50
+Nodes (4): SparkFun License Information (dependance dmx), Creative Commons BY-SA 4.0 (materiel SparkFun), Dependance dmx (code sous licence SparkFun), MIT License (code SparkFun, 2016)
+
+### Community 444 - "DEBUG_PRINT Macros and No-Exception Error Handling"
+Cohesion: 1.00
+Nodes (3): DEBUG_PRINT Macros and No-Exception Error Handling, Error Handling, esp_err_t Error Handling and Logging
+
+### Community 446 - "timer_t"
+Cohesion: 0.67
+Nodes (3): directories, lib, test
+
+### Community 447 - "UsermodBME68X::setup"
+Cohesion: 0.67
+Nodes (3): repository, type, url
+
+### Community 453 - "Configuration personnelle du fork (override, cenv, my_config.h)"
 Cohesion: 0.67
 Nodes (3): timer_t, actual, lastRun
 
-### Community 423 - "MY9291/MY92xx.h"
+### Community 455 - "favicon 16x16 (red ghost)"
 Cohesion: 0.67
 Nodes (3): my92xx_cmd_one_shot_t, MY92XX_CMD_ONE_SHOT_DISABLE, MY92XX_CMD_ONE_SHOT_ENFORCE
 
-### Community 424 - "usermods/readme.md"
+### Community 456 - "Usermods folder readme"
 Cohesion: 0.67
 Nodes (3): Usermods folder readme, Usermod contribution guidelines, v2 usermod API (EXAMPLE_v2, Temperature)
 
-### Community 425 - "usermod_v2_ping_pong_clock/readme.md"
+### Community 457 - "Ping Pong LED Clock usermod readme"
 Cohesion: 1.00
 Nodes (3): Ping Pong LED Clock usermod readme, LED index adjustment for clock size, Ping Pong Ball LED Clock (Instructables)
 
-### Community 427 - "wireguard/readme.md"
+### Community 458 - "pixart/getPixelValues.js"
 Cohesion: 1.00
 Nodes (3): WireGuard VPN usermod readme, WireGuard VPN connection to remote subnet, Not compiling with WLED v17 (library incompatibility, issue 5937)
 
-### Community 429 - "pixart/favicon-16x16.png"
+### Community 460 - "outils_wled/__init__.py"
 Cohesion: 1.00
 Nodes (3): favicon 16x16 (red ghost), Red arcade ghost pixel sprite, favicon 32x32 (red ghost)
 
-### Community 430 - "fastled_slim/LICENSE.txt"
+### Community 461 - "tests/__init__.py"
 Cohesion: 0.67
 Nodes (3): Licence MIT de fastled_slim, Dependance fastled_slim (FastLED modifie par @dedehai), MIT License (FastLED 2013, modifie par @dedehai)
 
 ## Ambiguous Edges - Review These
-- `Ports : annuaire 7810, configurateur 7811, contrôle 7812, build 7813, faux module 7819` → `Ports affichés par la maquette (7610, 7620, 7630) différents des ports retenus`  [AMBIGUOUS]
-  docs/superpowers/specs/2026-12-07-annuaire-outils-wled-design.md · relation: conceptually_related_to
+- `env:wled-s3-N16R8` → `core_dir séparé (C:/Users/fdaub/.platformio-wled)`  [AMBIGUOUS]
+  .doc_for_ai/WLED_BUILD_ENVIRONNEMENTS.md · relation: conceptually_related_to
+- `WLED_MAX_ANALOG_CHANNELS` → `WLED_MAX_BUSSES (sans effet)`  [AMBIGUOUS]
+  .doc_for_ai/WLED_BUILD_ENVIRONNEMENTS.md · relation: conceptually_related_to
 - `Night-time performers with glowing light props` → `Persistence-of-vision display demo (inferred from filename)`  [AMBIGUOUS]
   usermods/pov_display/pov_display.gif · relation: conceptually_related_to
-- `Further time words in the unread part of the SVG (probably PAST, TO, hours, O'CLOCK)` → `word clock stencil.svg`  [AMBIGUOUS]
-  usermods/word-clock-matrix/word clock stencil.svg · relation: conceptually_related_to
+- `GPIO6 et GPIO47 (role non documente)` → `Waveshare ESP32-S3-RS485-WLED (SKU 35580)`  [AMBIGUOUS]
+  outils_docs/materiel/CONTROLEURS_LED_WLED.md · relation: references
+- `SLWF-03 horloge ruban / 2e ruban WS GPIO17` → `SMLIGHT SLWF-03`  [AMBIGUOUS]
+  outils_docs/materiel/CONTROLEURS_LED_WLED.md · relation: references
+- `Taille de flash SLWF-03 inconnue (2 Mo ou 16 Mo)` → `SMLIGHT SLWF-03`  [AMBIGUOUS]
+  outils_docs/materiel/CONTROLEURS_LED_WLED.md · relation: references
+- `Brochage 'REV 2.1' de la page produit SMLIGHT (ecarte)` → `SMLIGHT SLWF-03`  [AMBIGUOUS]
+  outils_docs/materiel/CONTROLEURS_LED_WLED.md · relation: conceptually_related_to
+- `SMLIGHT SLWF-03` → `WS2815 (12 V, ligne de donnees de secours)`  [AMBIGUOUS]
+  outils_docs/materiel/CONTROLEURS_LED_WLED.md · relation: references
 - `Install instruction naming 'ADS1115_v2' in custom_usermods` → `Audioreactive V1 usermod (deprecated)`  [AMBIGUOUS]
   usermods/audioreactive_v1/readme.md · relation: references
 - `setSyncProvider / setSyncInterval (synchro automatique)` → `Time library (distribution WLED : conversions seulement)`  [AMBIGUOUS]
@@ -2075,28 +2257,28 @@ Nodes (3): Licence MIT de fastled_slim, Dependance fastled_slim (FastLED modifie
   usermods/usermod_rotary_brightness_color/README.md · relation: references
 
 ## Knowledge Gaps
-- **2528 isolated node(s):** `_key`, `_size`, `_modeBlend`, `_vHeight`, `_vLength` (+2523 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4263 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **70 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **2611 isolated node(s):** `INFINITE`, `EXPIRES`, `UPDATEEXPIRY`, `UPDATEPHASE`, `INIT` (+2606 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 4500 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **82 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Usermod` connect `wled00/fcn_declare.h` to `mpu6050_imu/usermod_gyro_surge.h`, `Usermod BME68X`, `wled00/um_manager.cpp`, `VL53L0X_gestures/VL53L0X_gestures.cpp`, `sensors_to_mqtt/sensors_to_mqtt.cpp`, `Usermod Animartrix`, `usermod_v2_ping_pong_clock/usermod_v2_ping_pong_cl`, `Internal_Temperature_v2/Internal_Temperature_v2.cp`, `BuzzerUsermod`, `LDR_Dusk_Dawn_v2/LDR_Dusk_Dawn_v2.cpp`, `pixels_dice_tray/pixels_dice_tray.cpp`, `usermod_v2_klipper_percentage/usermod_v2_klipper_p`, `udp_name_sync/udp_name_sync.cpp`, `wireguard/wireguard.cpp`, `ShtUsermod`, `Usermod QuinLED An-Penta`, `seven_segment_display_reloaded/seven_segment_displ`, `Usermod afficheur 4 lignes`, `Cronixie/Cronixie.cpp`, `Usermod batterie`, `Usermod escalier anime`, `seven_segment_display/seven_segment_display.cpp`, `Fix_unreachable_netservices_v2/usermod_Fix_unreach`, `BH1750_v2/BH1750_v2.h`, `Usermod MPU6050`, `BasicJsonDocument`, `usermod_rotary_brightness_color/usermod_rotary_bri`, `PIR_sensor_switch/PIR_sensor_switch.cpp`, `Usermod encodeur rotatif`, `Analog_Clock/Analog_Clock.cpp`, `boblight/boblight.cpp`, `sd_card/sd_card.cpp`, `rgb-rotary-encoder/rgb-rotary-encoder.cpp`, `EleksTube_IPS/EleksTube_IPS.cpp`, `BME280_v2/BME280_v2.cpp`, `usermod_v2_brightness_follow_sun/usermod_v2_bright`, `PWM_fan/PWM_fan.cpp`, `SN_Photoresistor/SN_Photoresistor.h`, `MAX17048_v2/MAX17048_v2.cpp`, `multi_relay/multi_relay.cpp`, `Smartnest`, `usermod_v2_RF433/usermod_v2_RF433.cpp`, `word-clock-matrix/word-clock-matrix.cpp`, `MY9291/MY9291.cpp`, `HTTP pull et SHA1`, `RTCUsermod`, `ADS1115_v2/ADS1115_v2.cpp`, `LD2410_v2/LD2410_v2.cpp`, `AHT10_v2/AHT10_v2.cpp`, `EXAMPLE/usermod_v2_example.cpp`, `pwm_outputs/pwm_outputs.cpp`, `DHT/DHT.cpp`, `Si7021_MQTT_HA/Si7021_MQTT_HA.cpp`, `ST7789_display/ST7789_display.cpp`, `Temperature/UsermodTemperature.h`, `stairway_wipe_basic/stairway_wipe_basic.cpp`, `usermod_v2_word_clock/usermod_v2_word_clock.cpp`, `deep_sleep/deep_sleep.cpp`, `usermod_v2_auto_save/usermod_v2_auto_save.cpp`, `pov_display/pov_display.cpp`, `INA226_v2/INA226_v2.cpp`, `AsyncCallbackJsonWebHandler`?**
-  _High betweenness centrality (0.086) - this node is a cross-community bridge._
+- **Why does `Usermod` connect `e131/ESPAsyncE131.h` to `toki/Toki.h`, `user_fx/README.md`, `Effets FX classiques`, `fabrique_gestionnaire`, `modules.py`, `wled00/ir.cpp`, `audioreactive_v1/audio_source.h`, `WireguardUsermod`, `Systeme de particules 1D`, `Wire`, `BME68X_v2/BME68X_v2.cpp`, `data/index.js`, `Annuaire des outils WLED`, `wled00/bus_manager.h`, `Roll Report bar chart (roll value vs game time, colored by label)`, `Systeme de particules 1D`, `workflows/build.yml`, `wled00/FX.h`, `FloatTraits<T, 4 /*32bits*/>`, `ShtUsermod`, `delay`, `Battery/Battery.cpp`, `principal`, `package.json`, `bus_wrapper.h`, `Selecteur couleur iro.js`, `fastled_slim.h`, `ArduinoJson iterateurs`, `audioreactive_v1/audio_source.h`, `AsyncCallbackJsonWebHandler`, `CRGB`, `pixelforge/omggif.js`, `stateUpdated`, `with`, `AGENTS.md WLED AI Coding Agent Reference`, `Usermod escalier anime`, `wled00/FX.h`, `Analog_Clock/Analog_Clock.cpp`, `values_t`, `CRGB`, `JsonObject`, `icons-ui/demo.html`, `PWMFanUsermod`, `Temperature/UsermodTemperature.h`, `LegacyField`, `IteratorReader`, `data/index.js`, `HTTP pull et SHA1`, `data/common.js`, `wled00/fcn_declare.h`, `.coderabbit.yaml`, `my92xx`, `usermod_v2_word_clock/usermod_v2_word_clock.cpp`, `MY9291Usermod`, `Systeme de particules 1D`, `test_detection.py`, `timezone/ReadMe.md`, `deep_sleep/deep_sleep.cpp`, `JackState`, `colors.cpp`, `shutil`, `DiceStatusMenu`?**
+  _High betweenness centrality (0.090) - this node is a cross-community bridge._
 - **Are the 20 inferred relationships involving `String` (e.g. with `.addToJsonInfo()` and `BobLightUsermod::pollBob()`) actually correct?**
   _`String` has 20 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `_key`, `_size`, `_modeBlend` to the rest of the system?**
-  _2528 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `ArduinoJson noyau` be split into smaller, more focused modules?**
-  _Cohesion score 0.022657603625216582 - nodes in this community are weakly interconnected._
-- **Why does `String` connect `AsyncWebServerRequest` to `HTTP pull et SHA1`, `ArduinoJson noyau`, `ArduinoJson tableaux`, `Usermod BME68X`, `EspalexaDevice`, `wled00/ir.cpp`, `ArduinoJson chaines`, `sensors_to_mqtt/sensors_to_mqtt.cpp`, `ArduinoJson iterateurs`, `pixels_dice_tray/pixels_dice_tray.cpp`, `usermod_v2_klipper_percentage/usermod_v2_klipper_p`, `Classe Bus`, `ADC et efuse util`, `wled_ADCmanager/wled_ADCmanager.h`, `Usermod QuinLED An-Penta`, `BH1750_v2/BH1750_v2.h`, `usermod_v2_four_line_display_ALT/usermod_v2_four_l`, `seven_segment_display_reloaded/seven_segment_displ`, `wled00/bus_config.h`, `BME280_v2/BME280_v2.cpp`, `delay`, `BME68X_v2/BME68X_v2.cpp`, `Usermod afficheur 4 lignes`, `Boutons, telecommande, LED`, `wled00/bus_manager.h`, `Battery/Battery.cpp`, `Gestionnaire de polices`, `seven_segment_display/seven_segment_display.cpp`, `strncmp_P`, `BH1750_v2/BH1750_v2.h`, `PIR_sensor_switch/PIR_sensor_switch.cpp`, `BasicJsonDocument`, `INA226_v2/INA226_v2.cpp`, `espalexa/Espalexa.h`, `Artemis_reciever/usermod.cpp`, `Analog_Clock/Analog_Clock.cpp`, `boblight/boblight.cpp`, `BME280_v2/BME280_v2.cpp`, `ota_update.cpp`, `usermod_v2_four_line_display_ALT/usermod_v2_four_l`, `MAX17048_v2/MAX17048_v2.cpp`, `wled.cpp`, `AsyncJsonResponse`, `Smartnest`, `usermod_v2_RF433/usermod_v2_RF433.cpp`, `bufferPrint`, `delay`, `HTTP pull et SHA1`, `ota_update.h`, `ADS1115_v2/ADS1115_v2.cpp`, `LD2410_v2/LD2410_v2.cpp`, `AHT10_v2/AHT10_v2.cpp`, `EXAMPLE/usermod_v2_example.cpp`, `wled00/NodeStruct.h`, `BootloaderImageSizer`, `BME68X_v2/BME68X_v2.cpp`, `INA226_v2.cpp`, `e131/ESPAsyncE131.h`, `Si7021_MQTT_HA/Si7021_MQTT_HA.cpp`, `ST7789_display/ST7789_display.cpp`, `wled00/bus_manager.h`, `multi_relay/multi_relay.cpp`, `WebSocket et JSON API`, `wled00/bus_config.h`, `TimeLib.h`, `quinled-an-penta/quinled-an-penta.cpp`, `AsyncCallbackJsonWebHandler`?**
-  _High betweenness centrality (0.070) - this node is a cross-community bridge._
+- **What connects `INFINITE`, `EXPIRES`, `UPDATEEXPIRY` to the rest of the system?**
+  _2611 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `Segment et donnees FX` be split into smaller, more focused modules?**
+  _Cohesion score 0.022948882103811682 - nodes in this community are weakly interconnected._
+- **Why does `String` connect `rgb-rotary-encoder/library.json` to `ShtUsermod`, `AsyncWebServerRequest`, `FORCE_INLINE`, `toki/Toki.h`, `Effets FX classiques`, `Plan du lot 2 : serveur de l'outil de build`, `wled00/um_manager.cpp`, `fabrique_gestionnaire`, `VariantSlot`, `os`, `I2SSource`, `MemoryPool`, `WireguardUsermod`, `wled00/bus_manager.h`, `Systeme de particules 1D`, `handleSettingsSet`, `workflows/stale.yml`, `delay`, `.c_str`, `Battery/Battery.cpp`, `seven_segment_display/seven_segment_display.cpp`, `ChannelSettings`, `principal`, `Multi Relay usermod`, `ArduinoJson iterateurs`, `audioreactive_v1/audio_source.h`, `Usermod_BH1750`, `CRGB`, `stateUpdated`, `cvalues_t`, `Animated_Staircase/Animated_Staircase.cpp`, `EleksTube_IPS/readme.md`, `AGENTS.md WLED AI Coding Agent Reference`, `Artemis_reciever/usermod.cpp`, `Analog_Clock/Analog_Clock.cpp`, `PixelBus`, `wled00/FX.h`, `timezone/Timezone.h`, `icons-ui/demo.html`, `PWMFanUsermod`, `attributes`, `seven_segment_display_reloaded/readme.md`, `MorseData`, `LegacyField`, `data/index.js`, `ArduinoJson iterateurs`, `audioreactive_v1/readme.md`, `wled00/pin_manager.h`, `ota_update.cpp`, `wled00/fcn_declare.h`, `BME68X_v2.cpp`, `.coderabbit.yaml`, `UM_Data_Types`, `EspalexaDevice`, `test_build_sauvegarde.py`, `usermod_v2_word_clock/usermod_v2_word_clock.cpp`, `boblight/boblight.cpp`, `bus_wrapper.h`, `JackState`, `timezone/ReadMe.md`, `workflows/build.yml`, `Effets FX classiques`?**
+  _High betweenness centrality (0.085) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
 
-- **What is the exact relationship between `Ports : annuaire 7810, configurateur 7811, contrôle 7812, build 7813, faux module 7819` and `Ports affichés par la maquette (7610, 7620, 7630) différents des ports retenus`?**
+- **What is the exact relationship between `env:wled-s3-N16R8` and `core_dir séparé (C:/Users/fdaub/.platformio-wled)`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
-- **What is the exact relationship between `Night-time performers with glowing light props` and `Persistence-of-vision display demo (inferred from filename)`?**
+- **What is the exact relationship between `WLED_MAX_ANALOG_CHANNELS` and `WLED_MAX_BUSSES (sans effet)`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._

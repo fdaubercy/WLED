@@ -48,7 +48,7 @@ def main():
             echecs.append(nom)
             lignes = sortie.splitlines()
             ko = [ligne for ligne in lignes if ligne.startswith("KO") or "Traceback" in ligne]
-            print("\n".join("    " + ligne for ligne in ko + ["..."] + lignes[-30:]), flush=True)
+            print("\n".join("    " + ligne for ligne in ko + (["..."] if ko else []) + lignes[-30:]), flush=True)
     print()
     print("VERT" if not echecs else f"ROUGE : {len(echecs)} echec(s)")
     return 0 if not echecs else 1

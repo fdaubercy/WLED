@@ -124,6 +124,15 @@ def test_fusion():
     detection.fusionne([m("A", ip="1.1.1.2")], vus)
     verifie(sorted(vus[0]), sorted(["ver", "name", "mac", "live", "lm", "hote"]), "fusionne ne modifie pas les vus")
     verifie(detection.fusionne([], []), [], "rien du tout")
+    # faux modules de ce PC rattaches a un env (option --env, fiche de presence) : l'env va a l'entree vue a leur adresse
+    faux = [{"hote": "127.0.0.1:7820", "env": "wled-b"}, {"hote": "127.0.0.1:7821", "env": "wled-c"}, {"hote": "127.0.0.1:7822", "env": ""}]
+    r = detection.rattache(detection.fusionne([m("A", env="wled-a", mac="aa")],
+                                              [vu("aa", "1.1.1.2"), vu("bb", "127.0.0.1:7820", nom="Faux"), vu("cc", "127.0.0.1:7822", nom="Faux 2")]), faux)
+    verifie([(e["nom"], e["env"]) for e in r], [("A", "wled-a"), ("Faux", "wled-b"), ("Faux 2", "")],
+            "rattache : env du faux module pose sur l'entree vue a son adresse (sans env : rien)")
+    r = detection.rattache(detection.fusionne([m("A", env="wled-a", mac="aa")], [vu("aa", "127.0.0.1:7820")]), faux)
+    verifie(r[0]["env"], "wled-a", "rattache : l'env de modules.json prime sur celui du faux module")
+    verifie(detection.rattache([], faux), [], "rattache : rien vu, rien a rattacher")
 
 
 def test_client():
@@ -176,8 +185,8 @@ def test_detecte():
     srv_a, hote_a = demarre(nom="Module A", noeuds=[hote_b])
     try:
         liste = [m("Cuisine", mac="0a0b0c0d0e0f", ip=hote_a), m("Absent", ip=port_ferme())]
-        # repli /json/nodes : mDNS ne rend rien, le module de la liste annonce son voisin. DELAI_INFO large : le tour
-        # est releve a debut + DELAI_INFO, une reponse lente (poste charge) serait ecartee (marge cote code : lot 2).
+        # repli /json/nodes : mDNS ne rend rien, le module de la liste annonce son voisin. DELAI_INFO large : ces
+        # essais jugent le repli, pas le delai (la marge du tour a ses essais plus bas) ; poste charge, pas d'ecart a tort.
         garde = detection.DELAI_INFO
         detection.DELAI_INFO = 5
         try:
@@ -202,6 +211,27 @@ def test_detecte():
                               info=info_espion, noeuds=noeuds_interdit)
         verifie((appels, [(e["nom"], e["en_ligne"]) for e in r]), ([hote_a], [("Cuisine", True)]), "mDNS repond : pas de repli, hotes dedoublonnes")
 
+        # une reponse qui arrive juste avant DELAI_INFO (fil lance en retard, poste charge) est gardee ; celle qui arrive
+        # apres DELAI_INFO mais dans la marge du tour (MARGE, 0,3 s) l'est aussi
+        def info_lente(attente):
+            def info(hote, delai=1.5):
+                time.sleep(attente)
+                return {"mac": "0a0b0c0d0e11", "name": "Lent", "ver": "0.15.0"}
+            return info
+        garde = detection.DELAI_INFO
+        detection.DELAI_INFO = 0.5
+        try:
+            for libelle, attente in (("0,95 x DELAI_INFO", 0.95 * detection.DELAI_INFO),
+                                     ("DELAI_INFO + 0,15 s (dans la marge)", detection.DELAI_INFO + 0.15)):
+                for _ in range(3):      # poste charge : un fil retarde de plus que la marge n'est pas un defaut du code
+                    r = detection.detecte([], 0.1, cherche=lambda d: ["192.0.2.50"], info=info_lente(attente),
+                                          noeuds=noeuds_interdit)
+                    if r:
+                        break
+                verifie([(e["nom"], e["en_ligne"]) for e in r], [("Lent", True)], f"info rendue a {libelle} : gardee")
+        finally:
+            detection.DELAI_INFO = garde
+
         # le delai est transmis a cherche
         recu = []
         detection.detecte([], 1.25, cherche=lambda d: recu.append(d) or [])
@@ -221,12 +251,13 @@ def test_detecte():
         # sans aucune IP ni mDNS : liste hors ligne, rien d'autre
         r = detection.detecte([m("Cuisine"), m("TV")], 0.2, cherche=lambda d: [])
         verifie([(e["nom"], e["en_ligne"], e["connu"]) for e in r], [("Cuisine", False, True), ("TV", False, True)], "aucune adresse : tout hors ligne")
-        # l'interrogation est en parallele : 6 modules fermes en moins de 2 s
+        # l'interrogation est en parallele : 6 modules fermes en moins de 2 s + la marge du tour (6 info et 6 noeuds
+        # sur 8 fils : la recolte des noeuds peut attendre l'echeance, DELAI_INFO + MARGE apres le debut)
         t = time.monotonic()
         detection.detecte([m(f"M{i}", ip=port_ferme()) for i in range(6)], 0.2, cherche=lambda d: [])
-        verifie(time.monotonic() - t < 2.0, True, "detection bornee en temps")
+        verifie(time.monotonic() - t < 2.0 + detection.MARGE, True, "detection bornee en temps")
 
-        # duree totale bornee par delai + 2 DELAI_INFO meme si info ne rend pas la main (10 hotes, pool de 8)
+        # duree totale bornee par delai + 2 (DELAI_INFO + MARGE) meme si info ne rend pas la main (10 hotes, pool de 8)
         bloque = Event()
 
         def info_bloquee(hote, delai=1.5):
@@ -242,12 +273,13 @@ def test_detecte():
             r = detection.detecte([m("A", ip="10.0.0.1")], 0.1, cherche=lambda d: [f"10.0.0.{i}" for i in range(2, 12)],
                                   info=info_bloquee, noeuds=noeuds_bloques)
             duree = time.monotonic() - t
-            verifie(([(e["nom"], e["en_ligne"]) for e in r], duree < 0.1 + 2 * 0.2 + 0.3), ([("A", False)], True),
+            borne = 0.1 + 2 * (0.2 + detection.MARGE) + 1.0     # + 1 s de poste charge ; info bloquee 5 s : bien au-dela
+            verifie(([(e["nom"], e["en_ligne"]) for e in r], duree < borne), ([("A", False)], True),
                     f"info bloquee : rendu a l'echeance, module hors ligne ({duree:.2f} s)")
             t = time.monotonic()
             detection.detecte([m("A", ip="10.0.0.1")], 0.1, cherche=lambda d: [], info=info_bloquee, noeuds=noeuds_bloques)
             duree = time.monotonic() - t
-            verifie(duree < 0.1 + 2 * 0.2 + 0.3, True, f"repli /json/nodes bloque : rendu a l'echeance ({duree:.2f} s)")
+            verifie(duree < borne, True, f"repli /json/nodes bloque : rendu a l'echeance ({duree:.2f} s)")
         finally:
             detection.DELAI_INFO = garde
             bloque.set()

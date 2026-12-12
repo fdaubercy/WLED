@@ -8,7 +8,8 @@ import time
 
 from outils_wled.commun import client_wled, mdns
 
-DELAI_INFO = 1.5        # delai passe a info() et noeuds() ; chaque tour d'interrogation dure au plus autant
+DELAI_INFO = 1.5        # delai passe a info() et noeuds()
+MARGE = 0.3             # s : ecart tolere a chaque tour (fil lance en retard, poste charge) avant de relever les reponses
 PARALLELE = 8
 
 
@@ -60,8 +61,18 @@ def _recolte(taches, echeance):
     return {taches[f]: f.result() for f in finies}
 
 
+def rattache(trouves, faux):
+    """Pose l'env de chaque faux module ({hote, env}, fiche de presence) sur l'entree vue a son adresse, si elle n'en a pas
+    (modules.json prime). Modifie et rend `trouves`."""
+    envs = {f["hote"]: f["env"] for f in faux if f.get("env")}
+    for entree in trouves:
+        if not entree["env"] and entree["hote"] in envs:
+            entree["env"] = envs[entree["hote"]]
+    return trouves
+
+
 def detecte(liste, delai=2.0, cherche=mdns.cherche, info=client_wled.info, noeuds=client_wled.noeuds, hotes_en_plus=()):
-    """Modules de `liste` fusionnes avec ceux trouves sur le reseau ; duree bornee par `delai` + 2 DELAI_INFO.
+    """Modules de `liste` fusionnes avec ceux trouves sur le reseau ; duree bornee par `delai` + 2 (DELAI_INFO + MARGE).
 
     hotes_en_plus : adresses interrogees en plus (avec :port, comme le faux module de ce PC, absent de mDNS).
 
@@ -76,13 +87,13 @@ def detecte(liste, delai=2.0, cherche=mdns.cherche, info=client_wled.info, noeud
     debut = time.monotonic()
     pool = ThreadPoolExecutor(PARALLELE)
     try:
-        # repli si mDNS n'a rien rendu : noeuds() part en meme temps qu'info() pour tenir dans 2 DELAI_INFO
+        # repli si mDNS n'a rien rendu : noeuds() part en meme temps qu'info() pour tenir dans 2 (DELAI_INFO + MARGE)
         taches_info = _lance(pool, info, hotes)
         taches_noeuds = _lance(pool, noeuds, hotes) if not trouves else {}
-        reponses = _recolte(taches_info, debut + DELAI_INFO)
-        voisins = _recolte(taches_noeuds, debut + DELAI_INFO)
+        reponses = _recolte(taches_info, debut + DELAI_INFO + MARGE)
+        voisins = _recolte(taches_noeuds, debut + DELAI_INFO + MARGE)
         nouveaux = [n for h in hotes if reponses.get(h) for n in voisins.get(h, []) if n not in hotes]
-        reponses.update(_recolte(_lance(pool, info, list(dict.fromkeys(nouveaux))), debut + 2 * DELAI_INFO))
+        reponses.update(_recolte(_lance(pool, info, list(dict.fromkeys(nouveaux))), debut + 2 * (DELAI_INFO + MARGE)))
     finally:
         pool.shutdown(wait=False, cancel_futures=True)
     return fusionne(liste, [{**r, "hote": h} for h, r in reponses.items() if r])

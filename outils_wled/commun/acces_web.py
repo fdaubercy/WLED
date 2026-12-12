@@ -35,7 +35,7 @@ quand l'outil est arrete : acces_repli.py) et la barre « Annuaire ». Routes pu
 Integration dans un outil :
     acces_web.ajoute_options(parser)                       # --local, --sans-navigateur
     acces = acces_web.Acces(args.http, args.local, "Controle WLED")
-    serveur = ThreadingHTTPServer((acces.hote, args.http), ...)
+    srv = serveur.cree(acces.hote, args.http, Gestionnaire)   # outils_wled.commun.serveur : adresse exclusive, delai de socket
     acces.annonce(not args.sans_navigateur)                # liens + ouverture du navigateur
     # en tete de do_GET et do_POST :
     if not acces.controle(self): return
@@ -116,6 +116,14 @@ def est_local(adresse):
     return ip.startswith("127.") or ip == "::1"
 
 
+def hote_autorise(handler, port):
+    """Client de ce PC : Host doit nommer la boucle locale et notre port (parade au DNS rebinding). Autre appareil : True (jeton)."""
+    if not est_local(handler.client_address):
+        return True
+    hote = (handler.headers.get("Host", "") or "").strip().lower()
+    return hote in {f"127.0.0.1:{port}", f"localhost:{port}", f"[::1]:{port}"}
+
+
 def dossier_donnees():
     """Dossier de donnees des outils : OUTILS_WLED_DOSSIER, sinon %LOCALAPPDATA%\\outils_wled."""
     force = os.environ.get("OUTILS_WLED_DOSSIER")
@@ -172,6 +180,7 @@ class Acces:
         self.partage = bool(re.fullmatch(r"[A-Za-z0-9_-]{16,}", commun))   # jeton de l'annuaire, commun a ses outils
         self.jeton = commun if self.partage else secrets.token_urlsafe(18)
         self.cookie = f"jeton_{self.port}"      # les cookies ignorent le port : un nom par outil
+        self.presence_en_plus = {}              # champs ajoutes a la fiche de presence (env d'un faux module)
 
     def lien_local(self, chemin="/"):
         return f"http://127.0.0.1:{self.port}{chemin}"
@@ -202,10 +211,10 @@ class Acces:
         """Depose la fiche de presence (atomique : .tmp puis replace) ; n'empeche jamais l'outil de demarrer."""
         try:
             fiche = self._fiche()
-            contenu = {"nom": self.nom, "port": self.port, "pid": os.getpid(),
+            contenu = {**self.presence_en_plus, "nom": self.nom, "port": self.port, "pid": os.getpid(),
                        "debut": datetime.now().strftime("%Y-%m-%dT%H:%M:%S"),
                        "jeton": None if self.local else self.jeton, "local": self.local,
-                       "lance_par": os.environ.get("OUTILS_WLED_LANCE_PAR", "")}
+                       "lance_par": os.environ.get("OUTILS_WLED_LANCE_PAR", "")}     # presence_en_plus en tete : il n'ecrase aucune cle commune
             tmp = fiche.with_name(fiche.name + ".tmp")
             tmp.write_text(json.dumps(contenu, ensure_ascii=False), encoding="utf-8")
             os.replace(tmp, fiche)

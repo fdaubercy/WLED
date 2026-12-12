@@ -12,8 +12,8 @@ réunit tout ce qu'il faut pour préparer, régler et déployer des rubans de LE
 
 | Module | Usage | Carte prévue (env) |
 |---|---|---|
-| LEDs de Cuisine | éclairage, effets WLED | SMLIGHT SLWF-03 (`wled-slwf03`) |
-| Ambilight TV | couleurs venues de l'image de la TV par Hyperion | Waveshare ESP32-S3-RS485-WLED (`wled-waveshare-s3-rs485`) |
+| LEDs de Cuisine | éclairage, effets WLED | ESP32 classique en service (`wled-esp32-cuisine`, ex-`wled-slwf03`) |
+| Ambilight TV | couleurs venues de l'image de la TV par Hyperion | ESP32 classique en service (`wled-esp32-tv`, relevé le 2026-12-12), à remplacer par la Waveshare ESP32-S3-RS485-WLED (`wled-waveshare-s3-rs485`) |
 | Ambilight Meuble TV | idem, bande sous l'écran | ESP32-S3 N16R8 (`wled-s3-N16R8`) |
 
 Le prochain ruban est un WS2812 (5 V), mais l'outil doit accepter tous les types de ruban que WLED pilote.
@@ -234,9 +234,13 @@ ouvert).
 - Liste des envs de `platformio_wled_cenv.ini`, avec module associé (`modules.json`) et cible : réseau (IP détectée)
   ou port COM (liste pyserial, ou `serial.tools.list_ports` du penv).
 - Actions dans l'ordre, par env : compiler → sauvegarder `cfg.json` + `presets.json` (si module joignable) →
-  téléverser → vérifier la version (`/json/info` champ `ver`). Un échec arrête l'env, les suivants continuent.
-- Compiler / téléverser par câble : `pio run -e <env> [-t upload --upload-port COMx]`, lancé avec
-  `subprocess` sans passer par Git Bash ; suivi en direct, RAM/flash lus dans la sortie.
+  téléverser → vérifier. Un échec arrête l'env, les suivants continuent.
+- Vérification (corrigée après relevé du firmware) : `ver` vient de `package.json` et ne change pas d'un build à
+  l'autre, il ne prouve rien. La preuve est un module vu muet puis revenu avec un `uptime` plus petit qu'avant l'envoi
+  (augmenté du temps écoulé), et un `release` égal à celui du binaire. Après un effacement, rien n'est vérifié.
+- Compiler / téléverser par câble : `pio run -e <env>`, puis `pio run -e <env> -t nobuild -t upload|erase_upload
+  --upload-port COMx`, lancé avec `subprocess` sans passer par Git Bash (environnement sans `MSYSTEM`) ; suivi en
+  direct, RAM/flash lus dans la sortie.
 - Téléverser par le réseau : `POST /update` multipart (`firmware.bin`), envoi par morceaux (`http.client`, comme
   `build_ota_http.py::_poste` côté Tasmota), attente du retour, vérification de la version.
 - Le module refuse un firmware dont le nom de release diffère du sien (`wled00/wled_metadata.cpp:157-162`,
@@ -244,15 +248,19 @@ ouvert).
   `ESP32-S3_16MB_opi`) ; le firmware d'usine d'une carte achetée peut en porter un autre. Règle (choix du
   constructeur) : **premier flash d'une carte neuve par câble** ; si le réseau renvoie ce refus, l'outil l'affiche
   tel quel et propose de forcer (`skipValidation=1`, `wled00/ota_update.cpp:248`) seulement après confirmation.
-- Modules protégés : `settingsPIN` conditionne `/json/cfg`, `/upload`, `/edit` et `/update` ; `otaLock` et
-  `otaSameSubnet` peuvent refuser la mise à jour. L'outil demande le PIN dans la page quand le module répond 401,
-  le garde en mémoire de la page seulement (jamais dans un fichier), et affiche le motif d'un refus d'OTA
-  (choix du constructeur).
+- Modules protégés (corrigé après relevé du firmware) : `settingsPIN` conditionne `POST /json[/cfg]`,
+  `POST /upload`, `/edit` et `POST /update` ; `GET /cfg.json`, `GET /presets.json` et `GET /json/cfg` restent
+  lisibles sans PIN (la sauvegarde n'en a pas besoin). Le PIN est global au module et se reverrouille au démarrage.
+  `otaLock` et `otaSameSubnet` peuvent refuser la mise à jour. La page porte un champ PIN (`type=password`) envoyé
+  avec le lancement ou la restauration, vidé ensuite, jamais écrit dans un fichier, un journal ni le navigateur ;
+  l'outil affiche le motif d'un refus d'OTA.
 - « Effacer puis téléverser » : câble seulement (`-t erase_upload`).
 - Arrêt après l'env en cours, arrêt immédiat (avertissement : module à moitié flashé).
-- Sauvegardes : `outils_wled/sauvegardes/<module>/<date>_cfg.json` et `_presets.json`, lues par `/cfg.json` et
-  `/presets.json` du module ; onglet « Sauvegarde configuration » pour les lister, comparer et restaurer
-  (`/upload`).
+- Sauvegardes (corrigé : rangées par env, unique par module dans `modules.json`, et non par nom de module) :
+  `outils_wled/sauvegardes/<env>/<AAAAMMJJ-HHMMSS>_<origine>_cfg.json` et `_presets.json`, origine `manuelle`,
+  `avant-flash` ou `avant-restauration`, lues par `/cfg.json` et `/presets.json` du module ; onglet « Sauvegarde
+  configuration » pour les lister, comparer et restaurer (`/upload`). `cfg.json` ne contient ni les mots de passe
+  (Wi-Fi, MQTT, OTA, dans `wsec.json` que le module ne sert pas) ni le PIN : une restauration ne les rétablit pas.
 
 ### 6.8 Mémoire et partitions (maquette `apercu-partitions.png`)
 

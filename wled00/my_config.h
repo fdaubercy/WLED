@@ -38,13 +38,23 @@
   #define I2S_WSPIN -1
   #define I2S_CKPIN -1
 
-#elif defined(WLED_CARTE_SLWF03)
-  // SMLIGHT SLWF-03 : brochage de la FAQ SMLIGHT.
-  #define DATA_PINS 16
-  #define BTNPIN 26
-  #define BTNTYPE 3       // BTN_TYPE_PUSH_ACT_HIGH : TTP223 à l'état haut au toucher (réglage d'usine supposé, non vérifié)
-  #define IRPIN 4
-  #define IRTYPE 1        // shortcut: télécommande 24 touches supposée ; à changer dans Config > Sync si autre modèle
-  // Micro I2S ICS-43432 sur WS 15 / SCK 14 / SD 32 : ce sont déjà les défauts de l'usermod audioreactive.
+#elif defined(WLED_CARTE_ESP32_CUISINE)
+  // LEDs de Cuisine (ESP32 classique) : valeurs relevées dans le cfg.json du module en service le 2026-12-09.
+  // Bouton GPIO0 poussoir (type 2) et pas d'IR : ce sont les défauts de WLED, rien à poser.
+  #define DATA_PINS 2        // le défaut ESP32 est 16
+  #define PIXEL_COUNTS 42    // WS2812 RGB (type 22, défaut de LED_TYPES)
+  #define RLYPIN 12          // relais actif à l'état haut (RLYMDE 1, défaut)
+  #define SERVERNAME "WLED-CUISINE-FOND"
+  #define MDNS_NAME "wled-cuisine"
+
+#elif defined(WLED_CARTE_ESP32_TV)
+  // Ambilight TV, module actuel (ESP32 classique, avant la carte Waveshare) : valeurs relevées dans le cfg.json du module en service le 2026-12-12.
+  // Pas d'IR ni de relais : défauts de WLED. MQTT, Hue, E1.31 et Alexa n'ont pas de macro : restaurer cfg.json.
+  #define DATA_PINS 2              // le défaut ESP32 est 16
+  #define PIXEL_COUNTS 204         // WS2812 RGB (type 22, défaut de LED_TYPES), ordre GRB (défaut)
+  #define BTNPIN -1                // aucun bouton (le défaut est GPIO0)
+  #define ABL_MILLIAMPS_DEFAULT 0  // limiteur de courant désactivé sur le module (ledma 0)
+  #define SERVERNAME "WLED-TV"
+  #define MDNS_NAME "wled-tv"
 
 #endif
