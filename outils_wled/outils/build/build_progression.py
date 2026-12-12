@@ -6,7 +6,8 @@ elles sont mesurees par la serie d'actions. `lit_memoire` lit le bilan RAM et Fl
 
 Les expressions suivent les formats de PlatformIO, SCons et esptool 5.2.0 (celui de la plateforme WLED), portees de l'outil
 Tasmota (esptool 5.4) puis verifiees sur la vraie sortie d'une compilation de wled-esp32-cuisine (309 `Compiling`, `Linking`,
-`RAM:` et `Flash:`, `[SUCCESS]`). Avant la premiere compilation, `npm ci`, `npm run build` et le gestionnaire de bibliotheques
+`RAM:` et `Flash:`, `[SUCCESS]`) et d'un vrai envoi par cable (2026-12-12 : quatre zones de 0 a 100 %, `Writing at` sans nom de
+zone). Avant la premiere compilation, `npm ci`, `npm run build` et le gestionnaire de bibliotheques
 ne produisent aucun evenement : l'etape reste « Pré-build ». WLED ne construit jamais de systeme de fichiers (pas de `buildfs`).
 """
 

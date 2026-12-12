@@ -58,6 +58,9 @@ MAX_EVENEMENTS = 50000
 FIN_SORTIE = 400                    # lignes gardees de la sortie de pio pour le bilan memoire (RAM et Flash sont tout pres du [SUCCESS])
 DELAI_TASKKILL = 15.0
 INCONNU = 2 ** 31                   # uptime d'avant inconnu : le premier uptime relu est plus petit
+# incident de la plateforme tasmota 2026.05.50 (penv_setup.py : import d'esptool au-dela de 5 s sur poste charge, reinstallation
+# expiree, builder/main.py:52 plante) : avant SCons et toute cible, rien n'est compile ni flashe ; un pio qui l'ecrit est relance une fois
+SIGNATURES_PENV = ("Error in package configuration: TimeoutExpired", "cannot unpack non-iterable NoneType")
 HERITEES = ("MSYSTEM", "PLATFORMIO_UPLOAD_PORT", "PLATFORMIO_EXTRA_SCRIPTS")     # MSYSTEM : idf_tools.py refuse MSYS ; les autres : empreinte du projet
 ETAPE_PORT, ETAPE_SAUVEGARDE, ETAPE_VERIFICATION = "Port", "Sauvegarde", "Vérification"
 ETAPES_OTA = {"controle": "Contrôle du module", "deverrouillage": "Déverrouillage", "envoi": build_progression.ETAPE_ENVOI,
@@ -408,8 +411,9 @@ class Serie:
 
     # -- un fils pio ------------------------------------------------------------------------------------
 
-    def _pio(self, ligne, action, cibles):
-        """Un `pio run -e <env>` avec ses cibles ; _Echec s'il echoue, InterruptedError s'il ne part pas (arret immediat)."""
+    def _pio(self, ligne, action, cibles, essai=1):
+        """Un `pio run -e <env>` avec ses cibles ; _Echec s'il echoue, InterruptedError s'il ne part pas (arret immediat).
+        Echec sur SIGNATURES_PENV au premier essai, sans arret demande : relance unique (journal suivant, -2.log)."""
         env = ligne.env
         args = ["run", "-e", env] + [x for cible in cibles for x in ("-t", cible)]
         envoi = next((c for c in cibles if c in TELEVERSEMENTS), None)
@@ -455,6 +459,10 @@ class Serie:
             finally:
                 with self.verrou:
                     self._proc = None
+        if code != 0 and essai == 1 and not self._immediat_demande() and any(s in "".join(fin_sortie) for s in SIGNATURES_PENV):
+            self._ajoute("etape", env, action=action, etape=etape, pourcent=None,
+                         detail="incident connu de la plateforme (vérification d'esptool expirée) : pio relancé une fois")
+            return self._pio(ligne, action, cibles, essai=2)
         if code != 0:
             motif = ("arrêt immédiat : arbre de processus pio tué" + (", le module peut être à moitié flashé" if envoi else "")
                      if self._immediat_demande() else f"pio a échoué (code de sortie {code})")

@@ -384,6 +384,23 @@ def essai_memoire_et_journaux():
         verifie((b"\x1b[K" in brut, b"\r" in brut), (True, True), "journal : la sortie brute, avec ses couleurs ANSI et ses \\r")
 
 
+def essai_relance_penv():
+    """Incident de la plateforme (verification d'esptool expiree, builder/main.py:52) : un seul pio relance, une seule fois."""
+    incident = {"lignes": ["Error in package configuration: TimeoutExpired", "TypeError: cannot unpack non-iterable NoneType object"],
+                "code": 1}
+    cable = Ligne(A, "cable", "COM7")
+    for libelle, cas, debuts, resultat in (("incident puis succes", {"essais": [incident, {}]}, 2, "succes"),
+                                           ("incident deux fois", {"essais": [incident, incident]}, 2, "echec"),
+                                           ("erreur de compilation ordinaire", {"lignes": ["src/a.cpp:1: error: boom"], "code": 1}, 1, "echec")):
+        with Banc() as b:
+            b.scenario({A: {"build": cas}})
+            evenements = b.lance(b.serie(), [cable], ["compiler"])
+            relances = [e for e in de_type(evenements, "etape", A) if "relancé une fois" in e["detail"]]
+            verifie((len(b.appels()), fin_env(evenements, A)["resultat"], len(relances)), (debuts, resultat, debuts - 1),
+                    f"relance penv : {libelle} -> {debuts} pio, env {resultat}, {debuts - 1} relance annoncee")
+            verifie(len(list((b.donnees / "journaux").glob(f"*-{A}-compiler*.log"))), debuts, f"relance penv : {libelle}, un journal par essai")
+
+
 if __name__ == "__main__":
     sys.exit(aide.lance_bancs(essai_controle, essai_commandes, essai_ordre, essai_echecs, essai_lance, essai_controle_concurrent,
-                               essai_garde_fou, essai_memoire_et_journaux))
+                               essai_garde_fou, essai_memoire_et_journaux, essai_relance_penv))

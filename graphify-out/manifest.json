@@ -3378,10 +3378,10 @@
     "semantic_hash": "2eee1418f9b6a8a174a30f32f8d51bb1"
   },
   "tasks/plans/annuaire-wled-lot2.md": {
-    "mtime": 1797109881.9922638,
-    "seen": 1797111971.6985383,
-    "ast_hash": "a2ac3cc9b14f3592a4b1d5d38c420d3f",
-    "semantic_hash": "a2ac3cc9b14f3592a4b1d5d38c420d3f"
+    "mtime": 1797114781.3483348,
+    "seen": 1797115676.693622,
+    "ast_hash": "13fb00f050a43cef930d1f65655faded",
+    "semantic_hash": "13fb00f050a43cef930d1f65655faded"
   },
   "outils_wled/commun/serveur.py": {
     "mtime": 1797049587.6535428,
@@ -3432,10 +3432,10 @@
     "semantic_hash": "7959e80f2578f6041dd41d44e2f5594a"
   },
   "outils_wled/tests/faux_pio.py": {
-    "mtime": 1797014912.051548,
-    "seen": 1797108793.2233403,
-    "ast_hash": "12898a0278ed68746b5ca1acdd6917e5",
-    "semantic_hash": "12898a0278ed68746b5ca1acdd6917e5"
+    "mtime": 1797112483.2473042,
+    "seen": 1797115676.687342,
+    "ast_hash": "c8950d40465e335316f458eb1c852109",
+    "semantic_hash": "c8950d40465e335316f458eb1c852109"
   },
   "outils_wled/tests/test_build_progression.py": {
     "mtime": 1797110692.3734045,
@@ -3462,10 +3462,10 @@
     "semantic_hash": "e7e9e3775c9ed1325351164906a19cc5"
   },
   "outils_wled/tests/test_build_serie.py": {
-    "mtime": 1797109817.1665344,
-    "seen": 1797111971.6947446,
-    "ast_hash": "1e4c41333318b470aa921fdd7cef4c67",
-    "semantic_hash": "1e4c41333318b470aa921fdd7cef4c67"
+    "mtime": 1797112526.8355982,
+    "seen": 1797115676.687342,
+    "ast_hash": "5d27574edd176a1ebe90f8cbb22dd827",
+    "semantic_hash": "5d27574edd176a1ebe90f8cbb22dd827"
   },
   "outils_wled/tests/test_build_serie_arret.py": {
     "mtime": 1797108642.9724064,

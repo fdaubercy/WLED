@@ -21,6 +21,8 @@ ou <cible> vaut "build" (pas de -t), "upload" ou "erase_upload", et chaque cas p
   - "code"      : code de sortie (0 par defaut) ;
   - "o"         : nombre de fichiers .o a creer dans .pio/build/<env>/src/ (cwd = racine du depot) ;
   - "petit_fils": lance un processus petit-fils qui dort 60 s (pour verifier que l'arbre est tue) ;
+  - "essais"    : liste de cas, un par appel successif pour cet env et cette cible (rang = nombre de lignes "debut" du journal,
+                  OUTILS_WLED_FAUX_PIO_JOURNAL obligatoire ; le dernier cas sert aux appels suivants) ;
   - "cr"        : sortie nominale seulement, progression d'esptool comme en terminal « smart » (selon TERM) : toutes les mises a
                   jour d'une zone sur une seule ligne, separees par des retours chariot et des codes ANSI.
 Sans cas pour l'env ni pour "*", la sortie nominale d'une compilation WLED est rejouee (pre-build npm, Compiling ...o, Linking,
@@ -125,6 +127,10 @@ def cas(env, cible, cibles=()):
     chemin = os.environ.get(VAR_SCENARIO)
     scenario = json.loads(Path(chemin).read_text(encoding="utf-8")) if chemin else {}
     resultat = dict((scenario.get(env) or {}).get(cible) or (scenario.get("*") or {}).get(cible) or {})
+    if "essais" in resultat:           # un cas par appel successif pour cet env et cette cible (compte des "debut" du journal)
+        vus = [json.loads(l) for l in Path(os.environ[VAR_JOURNAL]).read_text(encoding="utf-8").splitlines() if l.strip()]
+        rang = sum(1 for e in vus if e.get("type") == "debut" and e.get("env") == env and e.get("cible") == cible) - 1
+        resultat = dict(resultat["essais"][min(rang, len(resultat["essais"]) - 1)])
     if "lignes" not in resultat:
         envoi = {"upload": _PORT + _envoi(resultat.get("cr")), "erase_upload": _PORT + _EFFACEMENT + _envoi(resultat.get("cr"))}.get(cible, [])
         compilation = [] if "nobuild" in cibles else _COMPILE       # firmware deja compile : ni compilation ni bilan

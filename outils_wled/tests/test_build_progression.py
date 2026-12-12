@@ -4,7 +4,8 @@ Lancement depuis la racine du depot : python -m outils_wled.tests.test_build_pro
 Les lignes d'essai suivent PlatformIO, SCons et esptool 5.2.0, celui de la plateforme WLED (« Writing at 0x... [barre]  42.1% n/m
 bytes... » puis « Wrote N bytes (...) at 0x... », sans nom de zone), pas esptool 5.4 de Tasmota. Le journal d'une vraie compilation
 de wled-esp32-cuisine (.superpowers/sdd/.../ref, hors du code livre, non permanent) sert de preuve s'il existe, sinon le cas est
-affiche « SAUTE ... non verifie ». Le faux pio est lance comme le fera la serie, par [sys.executable, "-S", "-u", chemin] ; aucun vrai pio, reseau ou adresse."""
+affiche « SAUTE ... non verifie ». test_envoi_cable_reel rejoue un extrait (colle dans le banc) du journal d'un vrai envoi par cable du
+2026-12-12 (esptool v5.2.0, plateforme 2026.05.50 ; port COM5 remplace par COM7). Le faux pio est lance comme le fera la serie, par [sys.executable, "-S", "-u", chemin] ; aucun vrai pio, reseau ou adresse."""
 import json
 import os
 import subprocess
@@ -148,6 +149,69 @@ def test_retours_chariot():
     verifie(bp.Suivi("upload").ligne(ligne), {"etape": "Téléversement", "pourcent": 42, "detail": ""}, "retours chariot : la derniere mise a jour compte")
     s = bp.Suivi("compiler", 4)
     verifie((s.ligne("Compiling a.o\rCompiling b.o\r\n")["detail"], s.nb_o), ("2/4 fichiers", 2), "retours chariot : chaque morceau est lu")
+
+
+def progres(adresse, pleins, pourcent, fait, total):
+    """Ligne de progression d'esptool 5.2.0 telle que le journal d'un vrai envoi la porte (code ANSI de pio en tete, barre de 30)."""
+    return f"{ESC}[0mWriting at 0x{adresse:08x} [{'█' * pleins}{'░' * (30 - pleins)}] {pourcent:>5}% {fait}/{total} bytes... "
+
+
+def zones_de_la_page(evenements):
+    """Pourcentages par zone, comptes comme build_page_suivi.etape : une zone de plus quand le pourcentage recule (par cable)."""
+    zones, dernier = [], None
+    for ev in evenements:
+        if ev["etape"] != "Téléversement" or ev["pourcent"] is None:
+            continue
+        if dernier is None or ev["pourcent"] < dernier:
+            zones.append([])
+        dernier = ev["pourcent"]
+        zones[-1].append(ev["pourcent"])
+    return zones
+
+
+# Extrait du journal d'un vrai envoi par cable de wled-esp32-cuisine (2026-12-12, esptool v5.2.0), quelques mises a jour par zone ;
+# le port reel est remplace par COM7, ni MAC ni adresse. Les lignes vides et les « ESC[0m » sont ceux du journal de pio.
+SORTIE_ENVOI_CABLE = [
+    "Configuring upload protocol...", f"{ESC}[0mLooking for upload port...",
+    f"{ESC}[0mUploading .pio\\build\\wled-esp32-cuisine\\firmware.bin", f"{ESC}[0mesptool v5.2.0", f"{ESC}[0mSerial port COM7:",
+    "Connecting......", "Connected to ESP32 on COM7:", f"{ESC}[0mUploading stub flasher...", f"{ESC}[0mStub flasher running.",
+    "Flash will be erased from 0x00001000 to 0x00005fff...", "Compressed 16688 bytes to 11494...", f"{ESC}[0m",
+    progres(0x1000, 0, "0.0", 0, 11494), "", progres(0x5130, 30, "100.0", 11494, 11494),
+    "Wrote 16688 bytes (11494 compressed) at 0x00001000 in 1.4 seconds (96.2 kbit/s).", "Verifying written data...",
+    f"{ESC}[0mHash of data verified.",
+    "Flash will be erased from 0x00008000 to 0x00008fff...", "Compressed 3072 bytes to 128...", f"{ESC}[0m",
+    progres(0x8000, 0, "0.0", 0, 128), "", progres(0x8c00, 30, "100.0", 128, 128),
+    "Wrote 3072 bytes (128 compressed) at 0x00008000 in 0.1 seconds (293.0 kbit/s).", "Verifying written data...",
+    f"{ESC}[0mHash of data verified.",
+    "Flash will be erased from 0x0000e000 to 0x0000ffff...", "Compressed 8192 bytes to 47...", f"{ESC}[0m",
+    progres(0xe000, 0, "0.0", 0, 47), "", progres(0x10000, 30, "100.0", 47, 47),
+    "Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.1 seconds (460.5 kbit/s).", "Verifying written data...",
+    f"{ESC}[0mHash of data verified.",
+    "Flash will be erased from 0x00010000 to 0x00156fff...", "Compressed 1335792 bytes to 964558...", f"{ESC}[0m",
+    progres(0x10000, 0, "0.0", 0, 964558), "", progres(0x16f04, 0, "1.7", 16384, 964558), "",
+    progres(0xcdbda, 17, "57.8", 557056, 964558), "", progres(0x1509f8, 29, "98.5", 950272, 964558), "",
+    progres(0x1561f0, 30, "100.0", 964558, 964558),
+    "Wrote 1335792 bytes (964558 compressed) at 0x00010000 in 89.7 seconds (119.2 kbit/s).", "Verifying written data...",
+    f"{ESC}[0mHash of data verified.", f"{ESC}[0m", f"{ESC}[0mHard resetting via RTS pin...",
+    f"{ESC}[0m======================== [{ESC}[32m{ESC}[1mSUCCESS{ESC}[0m] Took 250.41 seconds ========================{ESC}[0m",
+]
+
+
+def test_envoi_cable_reel():
+    """Non-regression sur un vrai envoi par cable : quatre zones comptees, 100 % seulement au [SUCCESS], aucune zone fantome."""
+    s = bp.Suivi("upload")
+    evenements = [ev for ev in (s.ligne(t + "\n") for t in SORTIE_ENVOI_CABLE) if ev]
+    verifie({ev["etape"] for ev in evenements}, {"Téléversement"}, "envoi reel : une seule etape, Televersement")
+    verifie(zones_de_la_page(evenements), [[0, 99], [0, 99], [0, 99], [0, 1, 57, 98, 99, 100]],
+            "envoi reel : quatre zones (0 a 99 chacune), la derniere finit par le 100 % du [SUCCESS]")
+    verifie([ev["pourcent"] for ev in evenements if ev["detail"] != "terminé"][-1], 99, "envoi reel : 100.0 % d'esptool plafonne a 99")
+    verifie([ev["detail"] for ev in evenements if ev["pourcent"] == 100], ["terminé"], "envoi reel : 100 % seulement avec le [SUCCESS]")
+    verifie(evenements[-1], {"etape": "Téléversement", "pourcent": 100, "detail": "terminé"}, "envoi reel : dernier evenement")
+    verifie((s.resultat, s.pourcent, s.extrait_erreur, s.zone), ("succes", 100, [], ""), "envoi reel : succes, aucune fausse erreur, zone sans nom")
+    # un envoi sans le dernier [SUCCESS] (pio coupe) reste a 99 : pas de zone ni de 100 % inventes
+    s = bp.Suivi("upload")
+    evenements = [ev for ev in (s.ligne(t + "\n") for t in SORTIE_ENVOI_CABLE[:-1]) if ev]
+    verifie((len(zones_de_la_page(evenements)), evenements[-1]["pourcent"], s.resultat), (4, 99, None), "envoi reel : sans [SUCCESS], 4 zones et 99 %")
 
 
 def test_succes_et_echec():
@@ -432,7 +496,7 @@ def test_faux_pio_petit_fils():
 
 
 def main():
-    for t in (test_ansi_et_chemins, test_compilation, test_cache, test_liens, test_envoi, test_retours_chariot, test_succes_et_echec, test_actions,
+    for t in (test_ansi_et_chemins, test_compilation, test_cache, test_liens, test_envoi, test_retours_chariot, test_envoi_cable_reel, test_succes_et_echec, test_actions,
               test_effacement, test_memoire, test_journal_reel, test_faux_pio_arguments, test_faux_pio_nominal,
               test_faux_pio_scenario, test_faux_pio_sans_tampon, test_faux_pio_journal, test_faux_pio_petit_fils):
         try:
