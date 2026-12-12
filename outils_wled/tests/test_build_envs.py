@@ -346,6 +346,21 @@ def teste_builds():
             ["wled-esp32-cuisine"], "builds_wled : sans noms (comme le fait la serie), les envs du vrai depot")
 
 
+def teste_builds_bloquants():
+    """Avant un lancement, la serie refuse aussi les pio run des autres projets (paquets de ~/.platformio partages)."""
+    def bloquants(*lignes):
+        return build_envs.builds_bloquants(NOMS, fabrique_processus(*lignes))
+
+    verifie(bloquants(f"{PIO} run -e tasmota32", f"{PIO} run -e wled-s3-N16R8 -t upload"), ["wled-s3-N16R8", "tasmota32 (autre projet)"],
+            "builds_bloquants : les envs du depot d'abord, puis les autres projets")
+    verifie(bloquants(f"{PIO} run", rf"{PIO} run -d C:\autre -e wled-esp32-cuisine", f"{PIO} run -e tasmota32", f"{PIO} run -e tasmota32"),
+            ["pio run (autre projet)", "wled-esp32-cuisine (autre projet)", "tasmota32 (autre projet)"],
+            "builds_bloquants : pio run sans -e ni -d, -d vers un autre dossier ; chaque nom une fois")
+    verifie(bloquants((500, os.getpid(), f"{PIO} run -e tasmota32"), (501, 1, f"{PIO} device monitor"), (502, 1, f"{PIO} home")), [],
+            "builds_bloquants : ni un pio de ce processus, ni monitor, ni pio home")
+    verifie(build_envs.builds_bloquants(NOMS, leve(OSError("powershell introuvable"))), None, "builds_bloquants : requete en echec = None")
+
+
 def teste_builds_arbre():
     """Les pio lances par l'outil lui-meme (descendants de ce processus) ne comptent pas."""
     verifie(builds((500, os.getpid(), f"{PIO} run -e wled-esp32-cuisine"), (501, 500, r"C:\Python\python.exe -m platformio run -e wled-esp32-cuisine"),
@@ -415,7 +430,7 @@ def main():
             shutil.rmtree(depot, ignore_errors=True)
     teste_vrai_depot()
     teste_ports()
-    for essai in (teste_builds, teste_builds_arbre, teste_builds_dossiers, teste_requete_cim):
+    for essai in (teste_builds, teste_builds_bloquants, teste_builds_arbre, teste_builds_dossiers, teste_requete_cim):
         essai()
     print()
     print("VERT" if not ECHECS else f"ROUGE : {len(ECHECS)} echec(s)")

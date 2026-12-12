@@ -110,6 +110,8 @@ def section_routes():
     verifie(bool(re.search(r"opération impossible : ", PAGE)), True, "502 : libelle neutre « opération impossible : … »")
     verifie(("b.zone++" in build_page_suivi.JS, '" · zone " + ' in build_page_suivi.JS, "e.pourcent < b.dernier" in build_page_suivi.JS), (True, True, True),
             "envoi par cable : le suivi ouvre la zone suivante quand le pourcentage redescend, et l'affiche")
+    verifie(("b.arret = e.arret === true" in build_page_suivi.JS, '(b.arret || b.statut === "arrete"' in build_page_suivi.JS), (True, True),
+            "arret : l'echec marque arret s'affiche sans « Échec : » des son arrivee, avant fin_env")
     verifie(bool(re.search(r"release différente", PAGE)), True, "refus de release reconnu pour proposer de forcer")
     verifie(("forcer: forcer" in PAGE, "[l.env])" in PAGE), (True, True), "forcer : l'env est envoye dans la liste `forcer`")
 

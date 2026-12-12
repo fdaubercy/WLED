@@ -2,7 +2,7 @@
 
 Les envs viennent de platformio.ini et de ses extra_configs (configparser SANS l'interpolation de PlatformIO) : `extends` et
 les `${section.option}` sont resolus a la main, dans l'ordre de PlatformIO (project/config.py, walk_options). Lecture seule,
-aucun appel a pio ; seul `builds_wled` lance une requete PowerShell (injectable). Utilise par la page de l'outil build.
+aucun appel a pio ; seuls `builds_wled` et `builds_bloquants` lancent une requete PowerShell (injectable). Utilise par la page de l'outil build.
 shortcut: les extra_configs d'un extra_config ne sont pas suivis (PlatformIO le fait) ; aucun n'en declare, a ajouter si besoin.
 shortcut: `${sysenv.X}` et `${this.__env__}` se resolvent en vide (`${this.option}` est resolu) ; aucun .ini du depot n'en
 utilise, a ajouter si besoin.
@@ -228,6 +228,20 @@ def builds_wled(noms=None, processus=None, racine=None):
     un `pio run -e <env de ce depot>` est compte quand meme, par prudence ; un autre projet qui compile un env de meme nom
     sans -d bloque donc a tort. A lever en lisant le dossier courant du processus si cela arrive.
     """
+    vus = _pio_en_cours(noms, processus, racine)
+    return None if vus is None else vus[0]
+
+
+def builds_bloquants(noms=None, processus=None, racine=None):
+    """`builds_wled`, suivi des `pio run` des autres projets (Tasmota...), « <env> (autre projet) » ou « pio run (autre projet) » :
+    ils partagent les paquets de ~/.platformio, qu'un build peut installer ou mettre a jour pendant que l'autre les lit.
+    Utilise par la serie avant un lancement (une seule requete CIM)."""
+    vus = _pio_en_cours(noms, processus, racine)
+    return None if vus is None else vus[0] + [f"{env} (autre projet)" for env in vus[1]]
+
+
+def _pio_en_cours(noms, processus, racine):
+    """(envs de `noms` en cours, autres `pio run` hors de ce processus) ou None : voir builds_wled."""
     racine = Path(racine) if racine else RACINE_DEPOT
     try:
         toutes = _sections(racine)[0]
@@ -237,13 +251,13 @@ def builds_wled(noms=None, processus=None, racine=None):
         return None
     noms = _noms(toutes) if noms is None else noms
     parents = {pid: ppid for pid, ppid, _ in lignes}
-    en_cours = {}
+    en_cours, autres = {}, {}
     for pid, _, ligne in lignes:
         if not PIO_RUN.search(ligne) or _descend(pid, parents, os.getpid()):
             continue
         dossier = _dossier_projet(ligne)
-        if dossier and not _meme_dossier(dossier, racine):
-            continue
-        envs = ENV_PIO.findall(ligne) or (defauts if dossier else [])
-        en_cours.update(dict.fromkeys(env for env in envs if env in noms))
-    return list(en_cours)
+        ici = not dossier or _meme_dossier(dossier, racine)
+        envs = ENV_PIO.findall(ligne) or (defauts if dossier and ici else [])
+        en_cours.update(dict.fromkeys(env for env in envs if ici and env in noms))
+        autres.update(dict.fromkeys([env for env in envs if not ici or env not in noms] or ([] if envs else ["pio run"])))
+    return list(en_cours), list(autres)

@@ -7,7 +7,8 @@ Wi-Fi, MQTT ou OTA ni PIN (ils sont dans wsec.json, que le module ne sert pas ; 
 une restauration ne les retablit pas. Il porte le reseau, les broches et les reglages d'usermods : le dossier par defaut
 reste ignore par git.
 
-  prend      lit /cfg.json puis /presets.json du module (404 = pas de presets) ; une prise automatique lance `purge`
+  prend      lit /cfg.json puis /presets.json du module (404 = pas de presets ; cfg.json en 404, module flashe apres effacement :
+             ModuleVierge, une RuntimeError) ; une prise automatique lance `purge`
              (`purger=False` : sans, pour restaure, dont la purge pourrait effacer la sauvegarde restauree)
   liste      sauvegardes d'un env, la plus recente d'abord
   compare    ecarts d'une sauvegarde avec une autre ou avec le module en ligne (jamais enregistre) : cles « a.b[2].c » du
@@ -15,7 +16,7 @@ reste ignore par git.
              `presets.<n>...`) ne sont compares que si les deux cotes en ont ; les mots de passe (psk, pass, pwd, secret,
              token) sont masques dans les ecarts, car un reglage d'usermod peut en porter
   restaure   prend « avant-restauration », deverrouille, envoie presets.json puis cfg.json par POST /upload, attend le
-             retour du module, rend les ecarts restants
+             retour du module (a l'IP fixe de la sauvegarde s'il y en a une : hote_apres), rend les ecarts restants
   supprime   efface des sauvegardes ; tous les noms sont controles avant d'en effacer une
   purge      automatiques au-dela des GARDE_NOMBRE plus recentes de chaque origine ET de plus de GARDE_JOURS jours ; jamais une manuelle
 
@@ -54,6 +55,11 @@ _VERROU = threading.RLock()     # reentrant : restaure appelle prend, compare et
 
 class PinRefuse(PermissionError):
     """Refus venu du module (statut 401, PIN absent ou faux) : la seule PermissionError qui sort de ce module."""
+
+
+class ModuleVierge(RuntimeError):
+    """GET /cfg.json en 404 : module flashe apres effacement, qui n'a encore rien ecrit. `prend` le refuse, `compare` le
+    voit vide, `restaure` continue sans sauvegarde d'avant."""
 
 
 def _exclusif(operation):
@@ -109,6 +115,8 @@ def liste(dossier, env):
 def _lit_module(hote):
     """(cfg.json, presets.json ou None) du module, en octets tels que rendus ; RuntimeError sur un statut inattendu."""
     statut, cfg = build_http.requete(hote, "GET", "/cfg.json", delai=DELAI)
+    if statut == 404:
+        raise ModuleVierge("le module n'a pas encore de cfg.json (flash effacée) : rien à sauvegarder")
     if statut != 200:
         raise RuntimeError(f"GET /cfg.json : statut {statut} inattendu")
     statut, presets = build_http.requete(hote, "GET", "/presets.json", delai=DELAI)
@@ -220,7 +228,10 @@ def compare(dossier, env, nom, autre="", hote=""):
     if autre:
         ailleurs = _objets(*_lit_sauvegarde(d, autre))
     elif hote:
-        ailleurs = _objets(*_lit_module(hote))
+        try:
+            ailleurs = _objets(*_lit_module(hote))
+        except ModuleVierge:
+            ailleurs = ({}, None)                   # rien d'ecrit sur le module : toute la sauvegarde est en ecart
     else:
         raise ValueError("une autre sauvegarde ou un module en ligne est attendu")
     return _ecarts(ici, ailleurs)
@@ -262,26 +273,54 @@ def _attend_retour(hote, uptime_avant, attente):
                            else f"le module n'a pas redémarré en {attente[0]:g} s (uptime pas redescendu)")
 
 
+def _ip(valeur):
+    """« a.b.c.d » d'un tableau de 4 octets non tous nuls (forme de cfg.json), sinon None."""
+    if isinstance(valeur, list) and len(valeur) == 4 and all(type(o) is int and 0 <= o <= 255 for o in valeur) and any(valeur):
+        return ".".join(map(str, valeur))
+    return None
+
+
+def hote_apres(hote, cfg):
+    """Adresse du module apres l'envoi de `cfg` (dict) : son IP fixe s'il en porte une (ip et passerelle non nulles, comme
+    wled.cpp), port de `hote` garde ; sinon `hote`.
+    shortcut: seule la premiere entree de nw.ins est lue, alors que WLED choisit selon le reseau vu ; a revoir avec le multi-Wi-Fi."""
+    nw = cfg.get("nw")
+    ins = nw.get("ins") if isinstance(nw, dict) else None
+    wifi = ins[0] if isinstance(ins, list) and ins and isinstance(ins[0], dict) else {}
+    ip = _ip(wifi.get("ip"))
+    if not ip or not _ip(wifi.get("gw")):
+        return hote
+    _, deux_points, port = hote.rpartition(":")
+    return ip + (":" + port if deux_points else "")
+
+
 @_exclusif
 def restaure(dossier, env, nom, hote, pin, attente=(90.0, 2.0)):
     """Restaure la sauvegarde `nom` sur le module `hote` -> ecarts restants (liste de compare, relue sur le module).
 
     Ordre : sauvegarde controlee, prise « avant-restauration » (sans purge : elle pourrait effacer `nom`), deverrouillage,
-    lecture de l'uptime, presets.json (s'il y en a un), cfg.json (le module redemarre), attente du retour. Toute erreur
-    apres la prise cite la sauvegarde d'avant. Mots de passe et PIN du module ne sont pas retablis (wsec.json)."""
+    lecture de l'uptime, presets.json (s'il y en a un), cfg.json (le module redemarre), attente du retour et relecture a
+    `hote_apres` (l'IP fixe de la sauvegarde, s'il y en a une). Module sans cfg.json (flash effacee) : pas de sauvegarde
+    d'avant. Toute erreur apres la prise cite la sauvegarde d'avant. Mots de passe et PIN du module ne sont pas retablis (wsec.json)."""
     d = _dossier(dossier, env)
     cfg, presets = _lit_sauvegarde(d, nom)
-    _objets(cfg, presets)                           # un fichier illisible n'ecrase jamais la configuration du module
-    avant = prend(dossier, env, hote, "avant-restauration", purger=False)["nom"]
+    apres = hote_apres(hote, _objets(cfg, presets)[0])     # un fichier illisible n'ecrase jamais la configuration du module
+    try:
+        avant = prend(dossier, env, hote, "avant-restauration", purger=False)["nom"]
+    except ModuleVierge:
+        avant = "aucune (module sans cfg.json)"
     try:
         _ouvre(hote, pin)
         uptime = build_http.info_module(hote)["uptime"]    # avant le premier envoi : un echec ici ne laisse rien de moitie restaure
         if presets is not None:
             _envoie(hote, "/presets.json", presets)
         _envoie(hote, "/cfg.json", cfg, coupure_permise=True)
-        _attend_retour(hote, uptime, attente)
         try:
-            return compare(dossier, env, nom, hote=hote)
+            _attend_retour(apres, uptime, attente)
+        except RuntimeError as erreur:
+            raise RuntimeError(f"{erreur} à {apres}, l'IP fixe de la sauvegarde" if apres != hote else str(erreur)) from None
+        try:
+            return compare(dossier, env, nom, hote=apres)
         except (RuntimeError, OSError) as erreur:
             raise RuntimeError(f"configuration envoyée, mais relecture impossible : {erreur}") from None
     except PinRefuse as erreur:

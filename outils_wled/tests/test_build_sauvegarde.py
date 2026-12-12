@@ -158,8 +158,8 @@ def essai_prend():
         verifie((fiche["presets"], fiche["origine"], fichiers(sans)), (False, "avant-flash", [f"{fiche['nom']}_cfg.json"]),
                 "prend : presets.json absent (404) -> sauvegarde sans presets ; un module a PIN se lit sans PIN (GET non protege)")
     rien = "essai-rien"
-    cas = [("cfg.json absent", lambda e: e["fichiers"].pop("/cfg.json")),
-           ("cfg.json qui n'est pas du JSON", lambda e: e["fichiers"].update({"/cfg.json": b"<html>"})),
+    # cfg.json absent (404) : essai_module_vierge
+    cas = [("cfg.json qui n'est pas du JSON", lambda e: e["fichiers"].update({"/cfg.json": b"<html>"})),
            ("cfg.json qui n'est pas un objet", lambda e: e["fichiers"].update({"/cfg.json": b"[1]"})),
            ("cfg.json vide", lambda e: e["fichiers"].update({"/cfg.json": b""})),
            ("presets.json tronque", lambda e: e["fichiers"].update({"/presets.json": b'{"0":{'})),
@@ -360,6 +360,50 @@ def essai_restaure_echecs():
         verifie((type(erreur), etat["requetes"], fichiers(env)), (RuntimeError, [], avant), "restaure : sauvegarde illisible -> refusee avant tout envoi et toute prise")
 
 
+def essai_module_vierge():
+    """Module tout juste flashe apres effacement : GET /cfg.json en 404 tant qu'il n'a rien ecrit (recette du 2026-12-12)."""
+    env = "essai-vierge"
+    with module() as (hote, _):
+        b1 = bs.prend(SAUV, env, hote, "manuelle")["nom"]
+    with module(fichiers={}) as (hote, etat):
+        erreur = issue(lambda: bs.prend(SAUV, env, hote, "manuelle"))
+        verifie((type(erreur), "cfg.json" in str(erreur), len(bs.liste(SAUV, env))), (bs.ModuleVierge, True, 1),
+                "prend : module sans cfg.json (404) -> ModuleVierge, rien d'ecrit")
+        ecarts = issue(lambda: bs.compare(SAUV, env, b1, hote=hote))
+        verifie(isinstance(ecarts, list) and {"cle": "id.name", "avant": "Cuisine", "apres": None} in ecarts, True,
+                "compare : module sans cfg.json -> vu vide, les cles de la sauvegarde en ecart")
+        ecarts = issue(lambda: restaure(env, hote, etat, b1, pin=""))
+        verifie((ecarts, etat["fichiers"].get("/cfg.json"), [f["origine"] for f in bs.liste(SAUV, env)]), ([], octets(CFG1), ["manuelle"]),
+                "restaure : module sans cfg.json -> restaure, sans sauvegarde d'avant (rien a sauvegarder)")
+
+
+def essai_restaure_ip_fixe():
+    """Sauvegarde qui donne au module une IP fixe : il revient a cette adresse, pas a celle d'avant (recette du 2026-12-12)."""
+    def avec(wifi):
+        return {**CFG1, "nw": {"ins": [{"ssid": "Maison", "pskl": 13, **wifi}]}}
+
+    fixe = {"ip": [192, 0, 2, 20], "gw": [192, 0, 2, 1], "sn": [255, 255, 255, 0]}
+    cas = [("192.0.2.10", avec(fixe)), ("192.0.2.10:8080", avec(fixe)), ("192.0.2.10", avec({**fixe, "gw": [0, 0, 0, 0]})),
+           ("192.0.2.10", avec({**fixe, "ip": [0, 0, 0, 0]})), ("192.0.2.10", {}), ("192.0.2.10", avec({**fixe, "ip": [192, 0, 2, "x"]})),
+           ("192.0.2.10", avec({**fixe, "ip": [192, 0, 2, 300]})), ("192.0.2.10", {"nw": {"ins": "rien"}}), ("192.0.2.10", {"nw": []})]
+    verifie([bs.hote_apres(h, c) for h, c in cas],
+            ["192.0.2.20", "192.0.2.20:8080"] + ["192.0.2.10"] * 7,
+            "hote_apres : IP fixe si ip et passerelle non nulles (port garde), sinon l'adresse d'avant ; valeurs illisibles ignorees")
+    env = "essai-ip-fixe"
+    with module(cfg=avec({"ip": [127, 0, 0, 1], "gw": [127, 0, 0, 254], "sn": [255, 0, 0, 0]})) as (hote, etat):
+        nom = bs.prend(SAUV, env, hote, "manuelle")["nom"]
+        ancien = "localhost:" + hote.rpartition(":")[2]       # le module joint par un autre nom revient a l'IP fixe de la sauvegarde
+        vus, reel = [], build_http.attend_retour
+
+        def note(h, *a, **k):
+            vus.append(h)
+            return reel(h, *a, **k)
+
+        with mock.patch.object(build_http, "attend_retour", note):
+            ecarts = issue(lambda: restaure(env, ancien, etat, nom, pin=""))
+        verifie((ecarts, vus), ([], [hote]), "restaure : sauvegarde a IP fixe -> retour attendu et relecture a cette adresse, port garde")
+
+
 def essai_supprime():
     env = "essai-supprime"
     for nom in ("20261201-000000_manuelle", "20261202-000000_avant-flash", "20261203-000000_manuelle"):
@@ -436,7 +480,7 @@ def essai_verrou():
 
 def main():
     try:
-        for essai in (essai_prend, essai_liste_et_noms, essai_compare, essai_restaure, essai_restaure_echecs, essai_supprime, essai_purge, essai_verrou):
+        for essai in (essai_prend, essai_liste_et_noms, essai_compare, essai_restaure, essai_restaure_echecs, essai_module_vierge, essai_restaure_ip_fixe, essai_supprime, essai_purge, essai_verrou):
             essai()
     finally:
         shutil.rmtree(DOSSIER_BANC, ignore_errors=True)
