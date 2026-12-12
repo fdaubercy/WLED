@@ -1626,9 +1626,9 @@
     "semantic_hash": "acdf0705fc6213d8c14d55afbba70f6e"
   },
   "wled00/my_config.h": {
-    "mtime": 1797100613.8732789,
-    "seen": 1797102535.423918,
-    "ast_hash": "d584779fbc8050fac31ca5ed9727b4a6",
+    "mtime": 1797103005.060581,
+    "seen": 1797105684.9404023,
+    "ast_hash": "599da664a64cd49ba96c4557ca0455f9",
     "semantic_hash": ""
   },
   "wled00/my_config_sample.h": {
@@ -1704,10 +1704,10 @@
     "semantic_hash": "1c4a77eda3efb04cd335ca93ca098dfb"
   },
   "wled00/presets.cpp": {
-    "mtime": 1796587478.0349896,
-    "seen": 1796666493.2208803,
-    "ast_hash": "0f9d4c24b744880b9243c5190ba2cc49",
-    "semantic_hash": "0f9d4c24b744880b9243c5190ba2cc49"
+    "mtime": 1797103003.7216663,
+    "seen": 1797105684.9404023,
+    "ast_hash": "2f1ba8f15c650fb60e4b55663b8fdb41",
+    "semantic_hash": ""
   },
   "wled00/prng.h": {
     "mtime": 1796587478.0392377,

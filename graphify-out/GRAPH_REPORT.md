@@ -1,7 +1,7 @@
 # Graph Report - WLED  (2026-12-12)
 
 ## Corpus Check
-- 520 files · ~668,785 words
+- 520 files · ~668,905 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 104 file(s) not represented in the graph (top: .htm 29, .csv 14, (none) 13)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4b4ba863`
+- Built from commit: `1c9bfa0e`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 

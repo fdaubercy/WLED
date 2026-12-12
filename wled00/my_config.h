@@ -52,6 +52,9 @@
   #define WLED_MQTT_ENABLED true
   #define WLED_MQTT_TOPIC "wled/cuisine/fond"
   #define WLED_MQTT_CLIENTID "WLED-CUISINE-FOND"
+  // Dernier preset appliqué = preset de démarrage (presets.cpp, ajout du fork ; une écriture de cfg.json par changement).
+  // Appui court : preset 11 « Preset suivant » ({"ps":"1~10~"}), réglé le 2026-12-12 dans cfg.json et presets.json.
+  #define WLED_RETIENT_PRESET
 
 #elif defined(WLED_CARTE_ESP32_TV)
   // Ambilight TV, module actuel (ESP32 classique, avant la carte Waveshare) : valeurs relevées dans le cfg.json du module en service le 2026-12-12.

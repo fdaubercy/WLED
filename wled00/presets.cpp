@@ -185,6 +185,10 @@ void handlePresets()
 
   //HTTP API commands
   const char* httpwin = fdo["win"];
+  #ifdef WLED_RETIENT_PRESET
+  // fork : un preset d'etat (pas une commande : win, ps de cycle, playlist) devient le preset de demarrage
+  const bool presetEtat = !httpwin && fdo["ps"].isNull() && fdo[F("playlist")].isNull();
+  #endif
   if (httpwin) {
     String apireq = "win"; // reduce flash string usage
     apireq += F("&IN&"); // internal call
@@ -199,6 +203,12 @@ void handlePresets()
     deserializeState(fdo, CALL_MODE_NO_NOTIFY, tmpPreset); // may change presetToApply by calling applyPreset()
   }
   if (!errorFlag && tmpPreset < 255 && changePreset) currentPreset = tmpPreset;
+  #ifdef WLED_RETIENT_PRESET
+  if (!errorFlag && tmpPreset < 255 && changePreset && presetEtat && bootPreset != tmpPreset) {
+    bootPreset = tmpPreset;     // le demarrage (CALL_MODE_INIT) reapplique bootPreset : egal, rien n'est reecrit
+    configNeedsWrite = true;    // cfg.json reecrit par la boucle (wled.cpp), une fois par changement de preset
+  }
+  #endif
 
   #if defined(ARDUINO_ARCH_ESP32)
   //Aircoookie recommended not to delete buffer
