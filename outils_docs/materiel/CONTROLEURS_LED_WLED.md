@@ -166,8 +166,8 @@ modification de ce fichier de l'amont). Flash : `npm ci` une fois, puis `pio run
 |---|---|---|
 | `wled-s3-N16R8` | `esp32s3dev_16MB_opi`, COM11 | `WLED_CARTE_S3_N16R8` : micro désactivé, son par le réseau |
 | `wled-waveshare-s3-rs485` | `esp32s3dev_16MB_opi` | `DATA_PINS 2,16`, `BTNPIN 0`, `SR_DMTYPE 254` (son reçu par le réseau), `I2S_SDPIN/WSPIN/CKPIN -1` |
-| `wled-esp32-cuisine` | `esp32dev` (4 Mo) | `WLED_CARTE_ESP32_CUISINE`, relevé le 2026-12-09 sur le module en service (WLED 0.13.0-b6, 192.168.0.11, mDNS `wled-cuisine`) : `DATA_PINS 2`, `PIXEL_COUNTS 42`, `RLYPIN 12`, bouton GPIO0 et pas d'IR (défauts), `SERVERNAME`, `MDNS_NAME` |
-| `wled-esp32-tv` | `esp32dev` (4 Mo) | `WLED_CARTE_ESP32_TV`, module actuel de l'Ambilight TV (avant la carte Waveshare), relevé le 2026-12-12 sur le module en service (WLED 0.13.0-b6, 192.168.0.7, mDNS `wled-tv`) : `DATA_PINS 2`, `PIXEL_COUNTS 204`, `BTNPIN -1`, `ABL_MILLIAMPS_DEFAULT 0`, `SERVERNAME`, `MDNS_NAME`. Table de partitions Arduino par défaut sur le module (app 1,25 Mo) : premier flash par câble |
+| `wled-esp32-cuisine` | `esp32dev` (4 Mo) | `WLED_CARTE_ESP32_CUISINE`, relevé le 2026-12-09 sur le module en service (WLED 0.13.0-b6, 192.168.0.11, mDNS `wled-cuisine`) : `DATA_PINS 2`, `PIXEL_COUNTS 42`, `RLYPIN 12`, `-D ABL_MILLIAMPS_DEFAULT=0` (build_flags), `WLED_AP_SSID`, bouton GPIO0 et pas d'IR (défauts), `SERVERNAME`, `MDNS_NAME`. Passage depuis la 0.13 par câble (bootloader remplacé, FS conservé) |
+| `wled-esp32-tv` | `esp32dev` (4 Mo) | `WLED_CARTE_ESP32_TV`, module actuel de l'Ambilight TV (avant la carte Waveshare), relevé le 2026-12-12 sur le module en service (WLED 0.13.0-b6, 192.168.0.7, mDNS `wled-tv`) : `DATA_PINS 2`, `PIXEL_COUNTS 204`, `BTNPIN -1`, `-D ABL_MILLIAMPS_DEFAULT=0` (build_flags), `SERVERNAME`, `MDNS_NAME`. Table de partitions Arduino par défaut sur le module (app 1,25 Mo) : premier flash par câble |
 
 Renommage du 2026-12-09 : l'env `wled-slwf03` est devenu `wled-esp32-cuisine` ; le module de la cuisine est un ESP32 classique, pas une SLWF-03. Brochage de la SLWF-03, si une carte est achetée : section 4 (FAQ SMLIGHT : LED 16, bouton 26 actif haut, IR 4).
 

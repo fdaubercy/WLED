@@ -9,7 +9,7 @@
  * - Une section par carte, choisie par le -D WLED_CARTE_<NOM> de son env dans platformio_wled_cenv.ini.
  * - Les broches (DATA_PINS, BTNPIN, IRPIN, I2S_*) ne servent qu'au PREMIER démarrage, tant que cfg.json
  *   n'existe pas (wled00/cfg.cpp:296-330). Ensuite cfg.json fait foi (interface web, ou Backup/Restore).
- * - Aucun secret ici : CLIENT_SSID / CLIENT_PASS / DEFAULT_OTA_PASS vont dans my_config_secrets.h (ignoré par git).
+ * - Aucun secret ici : CLIENT_SSID / CLIENT_PASS / WLED_OTA_PASS vont dans my_config_secrets.h (ignoré par git).
  * - Brochages et sources : outils_docs/materiel/CONTROLEURS_LED_WLED.md §5.
  */
 
@@ -44,6 +44,7 @@
   #define DATA_PINS 2        // le défaut ESP32 est 16
   #define PIXEL_COUNTS 42    // WS2812 RGB (type 22, défaut de LED_TYPES)
   #define RLYPIN 12          // relais actif à l'état haut (RLYMDE 1, défaut)
+  #define WLED_AP_SSID "WLED-CUISINE-AP"  // mot de passe AP : défaut wled1234 (pskl 8)
   #define SERVERNAME "WLED-CUISINE-FOND"
   #define MDNS_NAME "wled-cuisine"
 
@@ -53,7 +54,6 @@
   #define DATA_PINS 2              // le défaut ESP32 est 16
   #define PIXEL_COUNTS 204         // WS2812 RGB (type 22, défaut de LED_TYPES), ordre GRB (défaut)
   #define BTNPIN -1                // aucun bouton (le défaut est GPIO0)
-  #define ABL_MILLIAMPS_DEFAULT 0  // limiteur de courant désactivé sur le module (ledma 0)
   #define SERVERNAME "WLED-TV"
   #define MDNS_NAME "wled-tv"
 
