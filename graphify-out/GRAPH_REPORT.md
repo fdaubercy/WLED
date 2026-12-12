@@ -1,7 +1,7 @@
 # Graph Report - WLED  (2026-12-12)
 
 ## Corpus Check
-- 520 files · ~668,674 words
+- 520 files · ~668,785 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 104 file(s) not represented in the graph (top: .htm 29, .csv 14, (none) 13)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `914de1e5`
+- Built from commit: `4b4ba863`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2235,10 +2235,6 @@ Nodes (3): Licence MIT de fastled_slim, Dependance fastled_slim (FastLED modifie
   .doc_for_ai/WLED_BUILD_ENVIRONNEMENTS.md · relation: conceptually_related_to
 - `WLED_MAX_ANALOG_CHANNELS` → `WLED_MAX_BUSSES (sans effet)`  [AMBIGUOUS]
   .doc_for_ai/WLED_BUILD_ENVIRONNEMENTS.md · relation: conceptually_related_to
-- `Night-time performers with glowing light props` → `Persistence-of-vision display demo (inferred from filename)`  [AMBIGUOUS]
-  usermods/pov_display/pov_display.gif · relation: conceptually_related_to
-- `GPIO6 et GPIO47 (role non documente)` → `Waveshare ESP32-S3-RS485-WLED (SKU 35580)`  [AMBIGUOUS]
-  outils_docs/materiel/CONTROLEURS_LED_WLED.md · relation: references
 - `SLWF-03 horloge ruban / 2e ruban WS GPIO17` → `SMLIGHT SLWF-03`  [AMBIGUOUS]
   outils_docs/materiel/CONTROLEURS_LED_WLED.md · relation: references
 - `Taille de flash SLWF-03 inconnue (2 Mo ou 16 Mo)` → `SMLIGHT SLWF-03`  [AMBIGUOUS]
@@ -2246,6 +2242,10 @@ Nodes (3): Licence MIT de fastled_slim, Dependance fastled_slim (FastLED modifie
 - `Brochage 'REV 2.1' de la page produit SMLIGHT (ecarte)` → `SMLIGHT SLWF-03`  [AMBIGUOUS]
   outils_docs/materiel/CONTROLEURS_LED_WLED.md · relation: conceptually_related_to
 - `SMLIGHT SLWF-03` → `WS2815 (12 V, ligne de donnees de secours)`  [AMBIGUOUS]
+  outils_docs/materiel/CONTROLEURS_LED_WLED.md · relation: references
+- `Night-time performers with glowing light props` → `Persistence-of-vision display demo (inferred from filename)`  [AMBIGUOUS]
+  usermods/pov_display/pov_display.gif · relation: conceptually_related_to
+- `GPIO6 et GPIO47 (role non documente)` → `Waveshare ESP32-S3-RS485-WLED (SKU 35580)`  [AMBIGUOUS]
   outils_docs/materiel/CONTROLEURS_LED_WLED.md · relation: references
 - `Install instruction naming 'ADS1115_v2' in custom_usermods` → `Audioreactive V1 usermod (deprecated)`  [AMBIGUOUS]
   usermods/audioreactive_v1/readme.md · relation: references
@@ -2273,7 +2273,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `Segment et donnees FX` be split into smaller, more focused modules?**
   _Cohesion score 0.022948882103811682 - nodes in this community are weakly interconnected._
 - **Why does `String` connect `rgb-rotary-encoder/library.json` to `ShtUsermod`, `AsyncWebServerRequest`, `FORCE_INLINE`, `toki/Toki.h`, `Effets FX classiques`, `Plan du lot 2 : serveur de l'outil de build`, `wled00/um_manager.cpp`, `fabrique_gestionnaire`, `VariantSlot`, `os`, `I2SSource`, `MemoryPool`, `WireguardUsermod`, `wled00/bus_manager.h`, `Systeme de particules 1D`, `handleSettingsSet`, `workflows/stale.yml`, `delay`, `.c_str`, `Battery/Battery.cpp`, `seven_segment_display/seven_segment_display.cpp`, `ChannelSettings`, `principal`, `Multi Relay usermod`, `ArduinoJson iterateurs`, `audioreactive_v1/audio_source.h`, `Usermod_BH1750`, `CRGB`, `stateUpdated`, `cvalues_t`, `Animated_Staircase/Animated_Staircase.cpp`, `EleksTube_IPS/readme.md`, `AGENTS.md WLED AI Coding Agent Reference`, `Artemis_reciever/usermod.cpp`, `Analog_Clock/Analog_Clock.cpp`, `PixelBus`, `wled00/FX.h`, `timezone/Timezone.h`, `icons-ui/demo.html`, `PWMFanUsermod`, `attributes`, `seven_segment_display_reloaded/readme.md`, `MorseData`, `LegacyField`, `data/index.js`, `ArduinoJson iterateurs`, `audioreactive_v1/readme.md`, `wled00/pin_manager.h`, `ota_update.cpp`, `wled00/fcn_declare.h`, `BME68X_v2.cpp`, `.coderabbit.yaml`, `UM_Data_Types`, `EspalexaDevice`, `test_build_sauvegarde.py`, `usermod_v2_word_clock/usermod_v2_word_clock.cpp`, `boblight/boblight.cpp`, `bus_wrapper.h`, `JackState`, `timezone/ReadMe.md`, `workflows/build.yml`, `Effets FX classiques`?**
-  _High betweenness centrality (0.085) - this node is a cross-community bridge._
+  _High betweenness centrality (0.086) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
