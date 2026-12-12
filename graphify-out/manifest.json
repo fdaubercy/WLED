@@ -25,9 +25,9 @@
   },
   ".claude/settings.json": {
     "mtime": 1796593478.509573,
-    "seen": 1797108793.2223423,
+    "seen": 1797109422.2484653,
     "ast_hash": "8d873c4feaa5a56138985f11d3f34f0b",
-    "semantic_hash": ""
+    "semantic_hash": "8d873c4feaa5a56138985f11d3f34f0b"
   },
   ".coderabbit.yaml": {
     "mtime": 1796587473.716784,
@@ -1627,9 +1627,9 @@
   },
   "wled00/my_config.h": {
     "mtime": 1797108664.4947217,
-    "seen": 1797108793.2263477,
+    "seen": 1797109422.2524655,
     "ast_hash": "fcad5631e0d5a1489edfde18a5c8083d",
-    "semantic_hash": ""
+    "semantic_hash": "fcad5631e0d5a1489edfde18a5c8083d"
   },
   "wled00/my_config_sample.h": {
     "mtime": 1796587477.9415152,
@@ -1705,9 +1705,9 @@
   },
   "wled00/presets.cpp": {
     "mtime": 1797108664.502725,
-    "seen": 1797108793.2263477,
+    "seen": 1797109422.2524655,
     "ast_hash": "2f1ba8f15c650fb60e4b55663b8fdb41",
-    "semantic_hash": ""
+    "semantic_hash": "2f1ba8f15c650fb60e4b55663b8fdb41"
   },
   "wled00/prng.h": {
     "mtime": 1796587478.0392377,
@@ -2083,9 +2083,9 @@
   },
   "wled00/wled.h": {
     "mtime": 1797108664.5067236,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "ca49cbcb058365bcbcf1fc168f65f8bd",
-    "semantic_hash": ""
+    "semantic_hash": "ca49cbcb058365bcbcf1fc168f65f8bd"
   },
   "wled00/wled_boards.h": {
     "mtime": 1796587479.206299,
@@ -2149,51 +2149,51 @@
   },
   ".claude/agents/analyste-journaux-build.md": {
     "mtime": 1796593762.112006,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "180ee7b94f487528e89eb8f7ce3ec6ef",
-    "semantic_hash": ""
+    "semantic_hash": "180ee7b94f487528e89eb8f7ce3ec6ef"
   },
   ".claude/agents/controleur-secrets.md": {
     "mtime": 1796600887.9656668,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "b1a1c33f0d5be7dd1dd510cbe81cbbc6",
-    "semantic_hash": ""
+    "semantic_hash": "b1a1c33f0d5be7dd1dd510cbe81cbbc6"
   },
   ".claude/agents/preparateur-push.md": {
     "mtime": 1796600887.970904,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "5df7b4d7bbe79876cf59ab1a0e7ddef0",
-    "semantic_hash": ""
+    "semantic_hash": "5df7b4d7bbe79876cf59ab1a0e7ddef0"
   },
   ".claude/agents/relecteur-docs.md": {
     "mtime": 1796600887.973905,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "9c9e90cd8bc3b15160bf8bcfd4ac1e53",
-    "semantic_hash": ""
+    "semantic_hash": "9c9e90cd8bc3b15160bf8bcfd4ac1e53"
   },
   ".claude/commands/commite.md": {
     "mtime": 1796600887.9749079,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "bad572b2cfe90c68ce487dd49b667631",
-    "semantic_hash": ""
+    "semantic_hash": "bad572b2cfe90c68ce487dd49b667631"
   },
   ".claude/commands/fin-de-session.md": {
     "mtime": 1796593886.319566,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "66bb95b5aa510e6ed85a32e6028ea675",
-    "semantic_hash": ""
+    "semantic_hash": "66bb95b5aa510e6ed85a32e6028ea675"
   },
   ".doc_for_ai/README.md": {
     "mtime": 1796594859.9664004,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "08c21c46aba4b90d3db54c7c2134a5a5",
-    "semantic_hash": ""
+    "semantic_hash": "08c21c46aba4b90d3db54c7c2134a5a5"
   },
   ".doc_for_ai/WLED_BUILD_ENVIRONNEMENTS.md": {
     "mtime": 1797070860.1038659,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "3083f586151e2072c5906c4dbc5a3467",
-    "semantic_hash": ""
+    "semantic_hash": "3083f586151e2072c5906c4dbc5a3467"
   },
   ".doc_for_ai/WLED_LED_GPIO_USERMODS.md": {
     "mtime": 1796594989.8764966,
@@ -2287,9 +2287,9 @@
   },
   "docs/superpowers/specs/2026-12-07-annuaire-outils-wled-design.md": {
     "mtime": 1797072361.661178,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "b2cedd9d1a4fd353c89bce17d850b2ea",
-    "semantic_hash": ""
+    "semantic_hash": "b2cedd9d1a4fd353c89bce17d850b2ea"
   },
   "docs/web.instructions.md": {
     "mtime": 1796587473.9856918,
@@ -2305,9 +2305,9 @@
   },
   "outils_docs/annuaire_wled/maquettes_annuaire_wled.html": {
     "mtime": 1796796548.347337,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "796081abc0592295d84444e29e6e07cf",
-    "semantic_hash": ""
+    "semantic_hash": "796081abc0592295d84444e29e6e07cf"
   },
   "outils_docs/environnement/VIGILANCES_BUILD.md": {
     "mtime": 1797070866.332496,
@@ -2317,9 +2317,9 @@
   },
   "outils_docs/materiel/CONTROLEURS_LED_WLED.md": {
     "mtime": 1797081313.267676,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "b5a9a1af4854f58f8064ab730be55bf8",
-    "semantic_hash": ""
+    "semantic_hash": "b5a9a1af4854f58f8064ab730be55bf8"
   },
   "readme.md": {
     "mtime": 1796587474.2836456,
@@ -2335,9 +2335,9 @@
   },
   "tasks/lessons.md": {
     "mtime": 1797068174.3580866,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "6073f72e81760d74a127368923f58251",
-    "semantic_hash": ""
+    "semantic_hash": "6073f72e81760d74a127368923f58251"
   },
   "tools/wbf-to-header-bidirectional-fontconverter.html": {
     "mtime": 1796587474.3886485,
@@ -3151,9 +3151,9 @@
   },
   "docs/superpowers/plans/2026-12-07-annuaire-wled-lot1-socle.md": {
     "mtime": 1796796548.3388898,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "a1e3a21d4000eb7b7627bed74edd8b7d",
-    "semantic_hash": ""
+    "semantic_hash": "a1e3a21d4000eb7b7627bed74edd8b7d"
   },
   "tasks/plans/_FORMAT.md": {
     "mtime": 1796796474.5559764,
@@ -3163,9 +3163,9 @@
   },
   "tasks/plans/annuaire-wled-lot1.md": {
     "mtime": 1796843315.8266597,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "82dccfc8f6462bcbca432069660248b7",
-    "semantic_hash": ""
+    "semantic_hash": "82dccfc8f6462bcbca432069660248b7"
   },
   "usermods/word-clock-matrix/word clock stencil.svg": {
     "mtime": 1796587477.3565202,
@@ -3205,9 +3205,9 @@
   },
   "outils_wled/commun/acces_web.py": {
     "mtime": 1797078328.138195,
-    "seen": 1797108793.2233403,
+    "seen": 1797109422.2494633,
     "ast_hash": "7ae410a16280259cb31ca4bc265b646a",
-    "semantic_hash": ""
+    "semantic_hash": "7ae410a16280259cb31ca4bc265b646a"
   },
   "outils_wled/tests/__init__.py": {
     "mtime": 1796796474.344455,
@@ -3235,9 +3235,9 @@
   },
   "outils_wled/outils/faux_module/faux_module.py": {
     "mtime": 1797070654.0993102,
-    "seen": 1797108793.2233403,
+    "seen": 1797109422.2494633,
     "ast_hash": "455e060cc08791c256d72031f857dfc5",
-    "semantic_hash": ""
+    "semantic_hash": "455e060cc08791c256d72031f857dfc5"
   },
   "outils_wled/tests/test_faux_module.py": {
     "mtime": 1797070694.0807333,
@@ -3355,9 +3355,9 @@
   },
   "outils_wled/annuaire/annuaire_page_modules.py": {
     "mtime": 1796845774.3521464,
-    "seen": 1797108793.2233403,
+    "seen": 1797109422.2494633,
     "ast_hash": "158cf9d40c3f3f52807aa116a7f2443d",
-    "semantic_hash": ""
+    "semantic_hash": "158cf9d40c3f3f52807aa116a7f2443d"
   },
   "outils_wled/tests/test_annuaire_page.py": {
     "mtime": 1796796474.381623,
@@ -3373,15 +3373,15 @@
   },
   "docs/superpowers/plans/2026-12-09-annuaire-wled-lot2-build.md": {
     "mtime": 1796845842.177316,
-    "seen": 1797108793.2273402,
+    "seen": 1797109422.2534618,
     "ast_hash": "2eee1418f9b6a8a174a30f32f8d51bb1",
-    "semantic_hash": ""
+    "semantic_hash": "2eee1418f9b6a8a174a30f32f8d51bb1"
   },
   "tasks/plans/annuaire-wled-lot2.md": {
-    "mtime": 1797108642.996821,
-    "seen": 1797108793.2273402,
-    "ast_hash": "9abec164fd830f5d2fb8b53144587fe6",
-    "semantic_hash": ""
+    "mtime": 1797108844.7750952,
+    "seen": 1797109422.2534618,
+    "ast_hash": "9bf3285aa79d6360c1a68aa37f8d708b",
+    "semantic_hash": "9bf3285aa79d6360c1a68aa37f8d708b"
   },
   "outils_wled/commun/serveur.py": {
     "mtime": 1797049587.6535428,
@@ -3391,9 +3391,9 @@
   },
   "outils_wled/tests/test_annuaire_routes.py": {
     "mtime": 1797077365.7626572,
-    "seen": 1797108793.2233403,
+    "seen": 1797109422.2494633,
     "ast_hash": "4ea03c4b46ba5831815de840a80a1d2a",
-    "semantic_hash": ""
+    "semantic_hash": "4ea03c4b46ba5831815de840a80a1d2a"
   },
   "outils_wled/tests/test_serveur_commun.py": {
     "mtime": 1797078431.4147475,
@@ -3403,33 +3403,33 @@
   },
   "outils_wled/tests/test_build_metadonnees.py": {
     "mtime": 1796879592.6629107,
-    "seen": 1797108793.2233403,
+    "seen": 1797109422.2494633,
     "ast_hash": "d9f73569f99638b3ff10a1d9808ffca2",
-    "semantic_hash": ""
+    "semantic_hash": "d9f73569f99638b3ff10a1d9808ffca2"
   },
   "outils_wled/outils/faux_module/faux_module_routes.py": {
     "mtime": 1796879751.6906607,
-    "seen": 1797108793.2233403,
+    "seen": 1797109422.2494633,
     "ast_hash": "ce1348c48a7867e20b5a32c161d511f0",
-    "semantic_hash": ""
+    "semantic_hash": "ce1348c48a7867e20b5a32c161d511f0"
   },
   "outils_wled/tests/aide_firmware.py": {
     "mtime": 1796879583.2708755,
-    "seen": 1797108793.2233403,
+    "seen": 1797109422.2494633,
     "ast_hash": "fa9e745fa316db10f4d38800b41a01ef",
-    "semantic_hash": ""
+    "semantic_hash": "fa9e745fa316db10f4d38800b41a01ef"
   },
   "outils_wled/tests/test_build_http.py": {
     "mtime": 1797077811.543654,
-    "seen": 1797108793.2233403,
+    "seen": 1797109422.2494633,
     "ast_hash": "3ad18c0f755043a1b6bc26b43e0b8062",
-    "semantic_hash": ""
+    "semantic_hash": "3ad18c0f755043a1b6bc26b43e0b8062"
   },
   "outils_wled/tests/test_build_envs.py": {
     "mtime": 1797108642.9512944,
-    "seen": 1797108793.2233403,
+    "seen": 1797109422.2494633,
     "ast_hash": "7959e80f2578f6041dd41d44e2f5594a",
-    "semantic_hash": ""
+    "semantic_hash": "7959e80f2578f6041dd41d44e2f5594a"
   },
   "outils_wled/tests/faux_pio.py": {
     "mtime": 1797014912.051548,
@@ -3445,15 +3445,15 @@
   },
   "outils_wled/tests/test_build_sauvegarde.py": {
     "mtime": 1797108642.9608166,
-    "seen": 1797108793.2233403,
+    "seen": 1797109422.2494633,
     "ast_hash": "2b0712ad2895b44d4aa5f6fb436bdb5a",
-    "semantic_hash": ""
+    "semantic_hash": "2b0712ad2895b44d4aa5f6fb436bdb5a"
   },
   "outils_wled/tests/test_build_ota.py": {
     "mtime": 1796974580.1294017,
-    "seen": 1797108793.2233403,
+    "seen": 1797109422.2494633,
     "ast_hash": "37e7e5eaa06e34bd8d490ab742dc5921",
-    "semantic_hash": ""
+    "semantic_hash": "37e7e5eaa06e34bd8d490ab742dc5921"
   },
   "outils_wled/tests/aide_serie.py": {
     "mtime": 1797012681.188627,
@@ -3463,15 +3463,15 @@
   },
   "outils_wled/tests/test_build_serie.py": {
     "mtime": 1797108642.9684043,
-    "seen": 1797108793.2233403,
+    "seen": 1797109422.2494633,
     "ast_hash": "dabeafed2a8f27dd39c3c011e8d47fd4",
-    "semantic_hash": ""
+    "semantic_hash": "dabeafed2a8f27dd39c3c011e8d47fd4"
   },
   "outils_wled/tests/test_build_serie_arret.py": {
     "mtime": 1797108642.9724064,
-    "seen": 1797108793.2233403,
+    "seen": 1797109422.2494633,
     "ast_hash": "18b0171c838a16e09e11566477702133",
-    "semantic_hash": ""
+    "semantic_hash": "18b0171c838a16e09e11566477702133"
   },
   "outils_wled/tests/test_build_serie_reseau.py": {
     "mtime": 1797095038.4356387,
@@ -3487,9 +3487,9 @@
   },
   "outils_wled/tests/test_build_web.py": {
     "mtime": 1797098310.2106388,
-    "seen": 1797108793.2233403,
+    "seen": 1797109422.2494633,
     "ast_hash": "9de02717957782b608f40a56d022ae3a",
-    "semantic_hash": ""
+    "semantic_hash": "9de02717957782b608f40a56d022ae3a"
   },
   "outils_wled/tests/test_build_web_sauvegarde.py": {
     "mtime": 1797076437.2315383,
@@ -3499,14 +3499,8 @@
   },
   "outils_wled/tests/test_build_page.py": {
     "mtime": 1797108642.9562945,
-    "seen": 1797108793.2233403,
+    "seen": 1797109422.2494633,
     "ast_hash": "be170972c2074b8629bb9600ab0f43ab",
-    "semantic_hash": ""
-  },
-  "package-lock.json": {
-    "mtime": 1796587474.2056408,
-    "seen": 1797108793.2293415,
-    "ast_hash": "7d882238f78f71bb6d4c6b5e3c06cba4",
-    "semantic_hash": ""
+    "semantic_hash": "be170972c2074b8629bb9600ab0f43ab"
   }
 }
