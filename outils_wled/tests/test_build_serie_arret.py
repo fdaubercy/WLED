@@ -89,8 +89,9 @@ def essai_arret_immediat_pio():
         verifie(time.monotonic() - debut < 10, True, "arret immediat : la serie finit vite")
         verifie((attend_mort(pid_pio), attend_mort(pid_fils)), (True, True), "arret immediat : le pio et son petit-fils sont morts (arbre tue)")
         fin = de_type(evenements, "fin")[0]
-        verifie(([(e["action"], e["motif"]) for e in de_type(evenements, "echec")], fin_env(evenements, A)["resultat"], fin_env(evenements, A)["statuts"]),
-                ([("compiler", "arrêt immédiat : arbre de processus pio tué")], "arrete", {"compiler": "echec"}), "arret immediat : env « arrete », motif en clair")
+        verifie(([(e["action"], e["motif"], e["arret"]) for e in de_type(evenements, "echec")], fin_env(evenements, A)["resultat"], fin_env(evenements, A)["statuts"]),
+                ([("compiler", "arrêt immédiat : arbre de processus pio tué", True)], "arrete", {"compiler": "echec"}),
+                "arret immediat : env « arrete », motif en clair, echec marque arret (la page n'ecrit pas « Échec : »)")
         verifie((fin["resultat"], fin["arretes"], fin["echecs"], fin["non_lances"]), ("arrete", [A], [], [B]), "arret immediat : fin, l'env suivant n'est pas lance")
         verifie(s.en_cours(), False, "arret immediat : en_cours() faux a la fin")
     with Banc() as b:

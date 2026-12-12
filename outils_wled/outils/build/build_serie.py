@@ -115,7 +115,7 @@ def _parametres(pins, forcer):
 
 
 class Serie:
-    def __init__(self, racine, dossier, *, pio=None, builds=build_envs.builds_wled, port_libre=build_envs.port_libre,
+    def __init__(self, racine, dossier, *, pio=None, builds=build_envs.builds_bloquants, port_libre=build_envs.port_libre,
                  ota=build_ota.envoie_firmware, sauvegarde=build_sauvegarde.prend, info=client_wled.info,
                  dossier_sauvegardes=None, retour=RETOUR):
         self.racine, self.dossier = Path(racine), Path(dossier)
@@ -298,8 +298,9 @@ class Serie:
             self._etapes(ligne, actions, statuts, avertissements)
         except _Echec as echec:
             statuts[echec.action] = "echec"
-            self._ajoute("echec", env, action=echec.action, motif=echec.motif, extrait=echec.extrait)
             resultat = "arrete" if self._immediat_demande() else "echec"
+            # arret : la page montre le motif tel quel des cet evenement, sans « Échec : » en attendant fin_env
+            self._ajoute("echec", env, action=echec.action, motif=echec.motif, extrait=echec.extrait, arret=resultat == "arrete")
         except InterruptedError:                 # arret immediat avant une etape : rien a signaler, le reste est « annulee »
             resultat = "arrete"
         except Exception as erreur:              # noqa: BLE001 - garde-fou : un env qui plante n'empeche ni les suivants ni `fin`

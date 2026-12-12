@@ -199,8 +199,9 @@ def essai_echecs():
         b.scenario({A: {"build": {"lignes": ["Compiling x.o", "src/a.cpp:1: error: boom", "[FAILED] Took 1 seconds"], "code": 1}}})
         trace, sauvegarde, ota = espions(b)
         evenements = b.lance(b.serie(sauvegarde=sauvegarde, ota=ota), [reseau(A), reseau(B)], ["compiler", "upload"])
-        verifie([(e["action"], e["motif"], e["extrait"]) for e in de_type(evenements, "echec")],
-                [("compiler", "pio a échoué (code de sortie 1)", ["src/a.cpp:1: error: boom"])], "echec de compilation : motif et extrait d'erreur de pio")
+        verifie([(e["action"], e["motif"], e["extrait"], e["arret"]) for e in de_type(evenements, "echec")],
+                [("compiler", "pio a échoué (code de sortie 1)", ["src/a.cpp:1: error: boom"], False)],
+                "echec de compilation : motif et extrait d'erreur de pio, pas un arret")
         verifie((fin_env(evenements, A)["resultat"], fin_env(evenements, A)["statuts"]), ("echec", {"compiler": "echec", "upload": "annulee"}),
                 "echec de compilation : l'env echoue, l'envoi est annule")
         verifie([(t[0], t[1]) for t in trace], [("sauvegarde", B), ("ota", B)], "echec de compilation : ni sauvegarde ni envoi pour cet env, l'env suivant continue")

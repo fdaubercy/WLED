@@ -134,7 +134,7 @@ function dessine(b) {
   b.echec.textContent = "";
   b.forcer = null;
   if (b.motif) {
-    b.echec.appendChild(h("strong", {texte: (b.statut === "arrete" || b.statut === "interrompu" ? "" : "Échec : ") + b.motif}));      // motif d'un arret ou d'une interruption : tel quel
+    b.echec.appendChild(h("strong", {texte: (b.arret || b.statut === "arrete" || b.statut === "interrompu" ? "" : "Échec : ") + b.motif}));      // motif d'un arret ou d'une interruption : tel quel
     if (b.extrait.length) b.echec.appendChild(h("pre", {"class": "extrait", texte: b.extrait.join("\n")}));
     if (b.forcable) {
       b.forcer = h("button", {"class": "btn o", type: "button", texte: "Forcer malgré la release…", onclick: function () { force(b); }});
@@ -208,7 +208,7 @@ function traite(e) {
     else if (e.type === "etape") etape(b, e);
     else if (e.type === "ligne") { planifieSortie(b); return; }
     else if (e.type === "echec") {
-      b.motif = e.motif; b.extrait = e.extrait || []; b.forcable = /^release différente/.test(e.motif);
+      b.motif = e.motif; b.extrait = e.extrait || []; b.arret = e.arret === true; b.forcable = /^release différente/.test(e.motif);
       if (b.phases.length) b.phases[b.phases.length - 1].echec = true;
     } else if (e.type === "memoire") b.memoire = e;
     else if (e.type === "fin_env") {
