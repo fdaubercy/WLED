@@ -47,6 +47,14 @@
   #define WLED_AP_SSID "WLED-CUISINE-AP"  // mot de passe AP : défaut wled1234 (pskl 8)
   #define SERVERNAME "WLED-CUISINE-FOND"
   #define MDNS_NAME "wled-cuisine"
+  // MQTT relevé le 2026-12-12 (cfg.json) ; broker, utilisateur et mot de passe : my_config_secrets.h. Bouton (court 0,
+  // long preset 2, double preset 8, publié en MQTT) : cfg.json et presets.json, gardés par l'envoi par câble (même table).
+  #define WLED_MQTT_ENABLED true
+  #define WLED_MQTT_TOPIC "wled/cuisine/fond"
+  #define WLED_MQTT_CLIENTID "WLED-CUISINE-FOND"
+  // Dernier preset appliqué = preset de démarrage (presets.cpp, ajout du fork ; une écriture de cfg.json par changement).
+  // Appui court : preset 11 « Preset suivant » ({"ps":"1~10~"}), réglé le 2026-12-12 dans cfg.json et presets.json.
+  #define WLED_RETIENT_PRESET
 
 #elif defined(WLED_CARTE_ESP32_TV)
   // Ambilight TV, module actuel (ESP32 classique, avant la carte Waveshare) : valeurs relevées dans le cfg.json du module en service le 2026-12-12.
