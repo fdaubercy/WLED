@@ -238,9 +238,12 @@ ouvert).
 - Vérification (corrigée après relevé du firmware) : `ver` vient de `package.json` et ne change pas d'un build à
   l'autre, il ne prouve rien. La preuve est un module vu muet puis revenu avec un `uptime` plus petit qu'avant l'envoi
   (augmenté du temps écoulé), et un `release` égal à celui du binaire. Après un effacement, rien n'est vérifié.
-- Compiler / téléverser par câble : `pio run -e <env>`, puis `pio run -e <env> -t nobuild -t upload|erase_upload
-  --upload-port COMx`, lancé avec `subprocess` sans passer par Git Bash (environnement sans `MSYSTEM`) ; suivi en
-  direct, RAM/flash lus dans la sortie.
+- Compiler / téléverser par câble : `pio run -e <env>` si « compiler » est coché, puis `pio run -e <env> -t
+  upload|erase_upload --upload-port COMx` (sans `nobuild`, qui fait perdre à write-flash ses adresses et ses images
+  annexes avec la plateforme tasmota 2026.05.50). Sans « compiler », l'envoi reconstruit lui-même ce qui est périmé :
+  un `pio run` de moins (coût fixe de 160 à 210 s mesuré le 2026-12-12), pas de bilan RAM/flash. Par le réseau, la
+  compilation précède toujours l'envoi. Lancé avec `subprocess` sans passer par Git Bash (environnement sans
+  `MSYSTEM`) ; suivi en direct, RAM/flash lus dans la sortie.
 - Téléverser par le réseau : `POST /update` multipart (`firmware.bin`), envoi par morceaux (`http.client`, comme
   `build_ota_http.py::_poste` côté Tasmota), attente du retour, vérification de la version.
 - Le module refuse un firmware dont le nom de release diffère du sien (`wled00/wled_metadata.cpp:157-162`,

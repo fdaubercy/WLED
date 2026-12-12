@@ -4,12 +4,13 @@ Un lancement = des lignes (env, methode "cable" ou "reseau", port COM, hote du m
 upload / erase_upload (upload ou erase_upload, pas les deux ; erase_upload par cable seulement). Les envs passent l'un apres
 l'autre, un seul fils pio a la fois, dans un fil de la serie. Ordre fixe par env (spec 6.7), un echec arrete CET env (actions
 suivantes « annulee ») et les envs suivants continuent :
-  1  `pio run -e <env>` (toujours quand un envoi est coche : le firmware envoye est celui des sources, pio ne refait que le necessaire)
+  1  `pio run -e <env>` si « compiler » est coche, et toujours avant un envoi par le reseau (l'OTA envoie firmware.bin) ; par
+     cable sans « compiler », pas de pio ici : celui de l'envoi reconstruit ce qui est perime (un pio de moins, pas de bilan memoire)
   2  sauvegarde « avant-flash » (build_sauvegarde.prend) : par cable, module sans hote ou injoignable = avertissement et on
      continue ; par le reseau, l'env echoue avant tout envoi
   3  envoi : par cable `pio run -e <env> -t <cible> --upload-port <COM>` (sans nobuild : avec lui, la plateforme tasmota 2026.05.50
-     n'ajoute ni l'adresse 0x10000 ni bootloader, partitions et boot_app0, esptool v5 refuse ; pio ne recompile rien, le firmware
-     vient d'etre compile) ; par le reseau build_ota.envoie_firmware
+     n'ajoute ni l'adresse 0x10000 ni bootloader, partitions et boot_app0, esptool v5 refuse ; apres l'etape 1, pio ne recompile
+     rien) ; par le reseau build_ota.envoie_firmware
      avec le PIN de l'env (`pins`) et `forcer` (autre release)
   4  verification par cable : module vu muet puis revenu (build_http.attend_retour), uptime plus petit que celui d'avant l'envoi
      (lu avant le pio d'envoi, augmente du temps ecoule comme build_ota) et release egale a celle du binaire. Sans hote, ou apres
@@ -316,8 +317,11 @@ class Serie:
     def _etapes(self, ligne, actions, statuts, avertissements):
         env, cable = ligne.env, ligne.methode == "cable"
         televerse = next((a for a in TELEVERSEMENTS if a in actions), None)
-        self._action = "compiler" if "compiler" in actions else televerse
-        self._pio(ligne, self._action, ())
+        # par cable sans « compiler » coche, le pio d'envoi reconstruit lui-meme ce qui est perime : un pio de moins (cout fixe de
+        # 160 a 210 s par pio run, mesure du 2026-12-12), mais pas de bilan memoire ; par le reseau, l'OTA envoie le firmware compile
+        if "compiler" in actions or not cable:
+            self._action = "compiler" if "compiler" in actions else televerse
+            self._pio(ligne, self._action, ())
         if "compiler" in actions:
             statuts["compiler"] = "succes"
         if televerse is None:

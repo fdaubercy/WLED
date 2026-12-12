@@ -134,10 +134,10 @@ def essai_commandes():
         envoi = lambda cible: ["run", "-e", A, "-t", cible, "--upload-port", "COM7"]
         cable = Ligne(A, "cable", "COM7")
         verifie(commandes([cable], ["compiler"]), [compile_], "commande : compiler seul = run -e <env>, sans port")
-        verifie(commandes([cable], ["upload"]), [compile_, envoi("upload")], "commande : upload par cable = compilation puis upload + --upload-port (sans nobuild)")
-        verifie(commandes([cable], ["compiler", "upload"]), [compile_, envoi("upload")], "commande : compiler + upload = les memes deux appels")
-        verifie(commandes([cable], ["erase_upload"]), [compile_, envoi("erase_upload")], "commande : erase_upload par cable")
-        verifie(commandes([Ligne(A, "cable", "COM12"), Ligne(B, "cable", "COM3")], ["upload"]),
+        verifie(commandes([cable], ["upload"]), [envoi("upload")], "commande : upload par cable sans compiler = un seul pio, upload + --upload-port (sans nobuild)")
+        verifie(commandes([cable], ["compiler", "upload"]), [compile_, envoi("upload")], "commande : compiler + upload par cable = compilation puis upload")
+        verifie(commandes([cable], ["erase_upload"]), [envoi("erase_upload")], "commande : erase_upload par cable sans compiler = un seul pio")
+        verifie(commandes([Ligne(A, "cable", "COM12"), Ligne(B, "cable", "COM3")], ["compiler", "upload"]),
                 [compile_, envoi("upload")[:-1] + ["COM12"], ["run", "-e", B], ["run", "-e", B, "-t", "upload", "--upload-port", "COM3"]],
                 "commande : un env apres l'autre, chacun avec son port")
         _, sauvegarde, ota = espions(b)
@@ -159,9 +159,12 @@ def essai_commandes():
         verifie(build_serie.commande_pio("C:/x/pio.exe"), ["C:/x/pio.exe"], "commande_pio : un executable part tel quel")
         verifie(build_serie.commande_pio(), [str(build_serie.PIO_PENV)], "commande_pio : par defaut le pio du penv")
         for action, etape in (("upload", "Téléversement"), ("erase_upload", "Effacement de la flash")):
-            evenements = b.lance(b.serie(), [cable], [action])
+            evenements = b.lance(b.serie(), [cable], ["compiler", action])
             verifie([e["etape"] for e in de_type(evenements, "etape", A) if "commande" in e], ["Pré-build", etape],
                     f"depart des fils pio ({action}) : la compilation part en « Pré-build », l'envoi ne s'annonce pas comme un pre-build")
+            evenements = b.lance(b.serie(), [cable], [action])
+            verifie([e["etape"] for e in de_type(evenements, "etape", A) if "commande" in e], [etape],
+                    f"depart des fils pio ({action} sans compiler) : un seul fils pio, celui de l'envoi")
         verifie([d["erreur"] for d in b.debuts()], [None] * len(b.debuts()), "commandes : le faux pio (liste blanche des cibles) n'a refuse aucun appel")
 
 
